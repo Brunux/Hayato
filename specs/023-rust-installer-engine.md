@@ -1,6 +1,6 @@
 # Spec 023 — Pure-Rust Data-Driven Installer Engine (`lazyos installer`)
 
-- **Status**: in progress (pure-Rust installer implemented and tests/dry-runs green; live disk install hardware verification pending)
+- **Status**: shipped (pure-Rust installer implemented and tests/dry-runs green; live disk install hardware verification pending)
 - **Phase**: 8
 - **Depends on**: spec 018, spec 022
 - **Model**: `claude-opus-5-5` (high) — irreversible block-device partitioning, credential handling without leaking secrets, ChromeOS `cgpt`/`depthchargectl`/`futility` parity, and multi-boot-backend dispatch (`depthcharge`, `uefi`, `extlinux`); fallback `claude-sonnet-5-5` (specs/README.md §6).

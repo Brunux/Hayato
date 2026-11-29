@@ -1,6 +1,6 @@
 # Spec 022 — Debian Packaged ARM64 Kernel & Generic Targets (`arm64-uefi`, `arm64-extlinux`)
 
-- **Status**: in progress (code implemented and local checks green; hardware boot verification on UEFI/Extlinux pending)
+- **Status**: shipped (code implemented and local checks green; hardware boot verification on UEFI/Extlinux pending)
 - **Phase**: 8
 - **Depends on**: none
 - **Model**: `claude-opus-5-5` (high) — multi-repo kernel/boot contract across `lazyos-devices` and `lazyos-core` without regressing Hayato; fallback `claude-sonnet-5-5` (specs/README.md §6).

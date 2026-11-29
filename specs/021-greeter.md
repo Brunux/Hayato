@@ -1,6 +1,6 @@
 # Spec 021 — Native `lazyos-greeter` over `greetd` IPC
 
-- **Status**: in progress
+- **Status**: shipped (hayato-greeter ships in 0.7.0; hardware report pending)
 - **Phase**: 7 (plan §12 A)
 - **Depends on**: spec 001, spec 002, spec 004, spec 013
 - **Model**: `claude-opus-5-5` (high) — `greetd` IPC protocol, VT7 compositor/foot session orchestration, PAM authentication state machine, and TUI craft; fallback `claude-sonnet-5-5` (specs/README.md §6)

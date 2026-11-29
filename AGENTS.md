@@ -13,7 +13,7 @@ old monorepo context) before updating submodule pins here.
 | Website (`site/`), release notes (`docs/releases/`), hardware test logs (`reports/`), design specs (`specs/`), root `./build.sh` wrapper | `.` (`Brunux/Hayato`) | This file |
 
 ## Quick Routing Rules
-- **UI, Rust binary (`hayato`), theme, Waybar, Sway bindings, or manual pages (`01`–`07`)**:
+- **UI, Rust binary (`hayato`), theme, Waybar, Sway bindings, or manual pages (`01`–`10`)**:
   Work exclusively inside `desktop/`. Pin Cargo builds/Clippy/tests on 8-core ARM64 hosts to big
   cores: `taskset -c 4-7 cargo <cmd> --manifest-path desktop/rust/Cargo.toml -j 4`.
 - **Adding a new ARM mainline board or updating kernel config/patches/board quirks**:
@@ -47,5 +47,14 @@ old monorepo context) before updating submodule pins here.
   merging unified `SHA256SUMS`, generating signed APT metadata (`hayato-apt build-repo`), archiving
   all `<target>.img.xz` and `*.deb` packages on GitHub Releases, and pushing `*.deb` packages to
   the Cloudsmith APT repository (`debian/forky`) when `CLOUDSMITH_API_KEY` is configured.
+- Release `verify` also requires the README title to carry `VERSION`; `rust-gate` (fmt + `cargo test
+  --locked` on `desktop/rust`) must be green before any image build starts; a published release must
+  carry a PGP-signed `InRelease` and `Release.gpg` (the `publish` job fails otherwise).
+- CI runs `shellcheck -S error` over every shell script in all four repos (raise to `warning` once
+  the backlog is clean); `00-deps.sh` installs shellcheck so the same command answers before a push.
+- Spec states are `draft`, `approved`, `in progress`, `shipped` (code merged and released, hardware
+  report pending), `merged` (witnesses passed on hardware) and `dropped`; every spec file is
+  numbered (`specs/NNN-*.md`) so the Specs workflow gates it.
+- A checkout made without `--recursive` needs `git submodule init` once; the README documents it.
 - Use HTTPS URLs in `.gitmodules` for unauthenticated `git clone --recursive` and CI checkouts.
 - Never force-push `main`, and never commit host build state (`REVISION`, `*.img*`, `*.nmconnection`).

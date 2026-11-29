@@ -105,6 +105,10 @@ jobs:
                 exit 1
               fi
             done
+            if ! grep -qF "# Hayato (\`${tag#v}\`)" README.md; then
+              echo "README.md title does not carry ${tag#v}"
+              exit 1
+            fi
             if [ ! -f "docs/releases/$tag.md" ]; then
               echo "docs/releases/$tag.md is missing (it is the release body)"
               exit 1
@@ -116,8 +120,26 @@ jobs:
           echo "should_publish=$should_publish" >> "$GITHUB_OUTPUT"
           echo "release_tag=$tag" >> "$GITHUB_OUTPUT"
 
-  build-desktop:
+  rust-gate:
     needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - name: Install Rust test dependencies
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libnotify-bin dbus libgtk-4-dev libwebkitgtk-6.0-dev libasound2-dev libopus-dev
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/rust
+      - name: Rust tests must be green before any image is built or tagged
+        working-directory: desktop/rust
+        run: |
+          cargo fmt --all -- --check
+          cargo test --workspace --all-targets --locked
+
+  build-desktop:
+    needs: [verify, rust-gate]
     if: ${{ github.event.inputs.reuse_run_id == '' && github.event.inputs.reuse_desktop_run_id == '' }}
     runs-on: ubuntu-24.04-arm
     container:
@@ -177,7 +199,7 @@ jobs:
           retention-days: 7
 
   build-mt81-kernel:
-    needs: verify
+    needs: [verify, rust-gate]
     if: ${{ needs.verify.outputs.need_mt81_kernel == 'true' && github.event.inputs.reuse_run_id == '' && github.event.inputs.reuse_kernel_run_id == '' }}
     runs-on: ubuntu-24.04-arm
     container:
@@ -311,6 +333,15 @@ jobs:
           fi
           chmod +x ./core/scripts/hayato-apt.sh
           ./core/scripts/hayato-apt.sh build-repo release-files
+          # A published release must carry signed APT metadata: an unsigned
+          # InRelease would ship a repository clients cannot verify.
+          if [ "${{ needs.verify.outputs.should_publish }}" = "true" ]; then
+            if [ ! -s release-files/InRelease ] || ! grep -q -- '-----BEGIN PGP SIGNED MESSAGE-----' release-files/InRelease || ! grep -q -- '-----BEGIN PGP SIGNATURE-----' release-files/InRelease; then
+              echo "release-files/InRelease is missing or has no PGP signature (is HAYATO_APT_GPG_PRIVATE_KEY set?)"
+              exit 1
+            fi
+            [ -s release-files/Release.gpg ] || { echo "release-files/Release.gpg is missing"; exit 1; }
+          fi
           # Recompute clean combined SHA256SUMS across all shipped images, .debs, and APT metadata
           (
             cd release-files

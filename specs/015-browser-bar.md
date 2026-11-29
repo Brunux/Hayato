@@ -1,6 +1,6 @@
 # Spec 015 — Browser optimization: vertical tabs and compact density
 
-- **Status**: in progress (policies deployed, tests and witnesses verified; hardware report pending)
+- **Status**: shipped (policies deployed, tests and witnesses verified; hardware report pending)
 - **Note**: The original prototype evaluated driving Firefox through Marionette (TCP port 2828)
   and hiding chrome with `userChrome.css`. That approach was **dropped** (§*Alternatives*, §*Risks*)
   because Marionette triggers an intrusive automated-testing banner, lacks multi-tab synchronization,
