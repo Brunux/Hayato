@@ -1,6 +1,6 @@
 <p align="center"><img src="desktop/brand/social-preview.png" width="720" alt="Hayato_ - Debian for ARM Chromebooks &amp; Mainline ARM64. Keyboard first. Light. Fast. Fun."></p>
 
-# Hayato (`0.6.0`)
+# Hayato (`0.7.0`)
 
 **Website:** [brunux.github.io/Hayato](https://brunux.github.io/Hayato/) · **Brand:** [`desktop/brand/`](https://github.com/Brunux/hayato-desktop/tree/main/brand)
 
@@ -40,6 +40,33 @@ Useful `./build.sh` targets:
 - `./build.sh release [DIR]` — Build sanitized, compressed `<target>.img.xz` release image and `SHA256SUMS`
 - `./build.sh check` — Run modular health verification (`10-core.sh` + `20-device.sh` + `30-desktop.sh`)
 - `./build.sh validate` — Validate devices, Kconfig fragments, shell scripts, and umbrella paths
+
+## Develop Without Building an Image
+
+An image build needs root, debootstrap and 6-8 GiB. Most changes do not: run the same checks CI runs.
+
+```sh
+git submodule update --init --recursive     # first time, or `git submodule init && git submodule update` on a plain clone
+sudo ./core/scripts/00-deps.sh              # installs the Rust toolchain, clippy, rustfmt and shellcheck (apt/apk)
+./build.sh validate                         # shell syntax, device manifests, core + devices unit tests
+cargo fmt --all --manifest-path desktop/rust/Cargo.toml -- --check
+cargo clippy --manifest-path desktop/rust/Cargo.toml --workspace --all-targets --locked -- -D warnings
+cargo test --manifest-path desktop/rust/Cargo.toml --workspace --locked
+python3 -m unittest discover -s desktop/scripts/tests -p 'test_*.py'
+shellcheck -S error core/scripts/*.sh core/boot/*.sh desktop/scripts/*.sh devices/scripts/*.sh
+```
+
+The `taskset -c 4-7` / `-j 4` pinning in `AGENTS.md` only applies to 8-core MT8192 hosts; on x86
+run the commands as written. Every user-facing change ships three witnesses (a `check-*.sh` probe
+plus unit tests, a manual page in `desktop/uis/sway/files/usr/share/doc/hayato/`, and a rule in the
+owning repository's `AGENTS.md`).
+
+## Submodule Pins
+
+A checkout made with plain `git clone` into the submodule paths (instead of `--recursive`) has no
+`submodule.*` keys, so `git submodule status/foreach/update` act as if the repos were missing. Run
+`git submodule init` once, then `git submodule status` to compare each pin with its checkout. Commit
+inside the owning repository first, then bump the gitlink here.
 
 ## Flashing a Release Image
 

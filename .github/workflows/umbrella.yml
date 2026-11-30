@@ -40,7 +40,12 @@ jobs:
           check_profile arm64-extlinux debian-pkg debian-pkg extlinux 8192
           [ "$(cat VERSION)" = "$(cat core/VERSION)" ]
           [ "$(cat VERSION)" = "$(cat desktop/VERSION)" ]
+          grep -qF "# Hayato (\`$(tr -d ' \t\r\n' < VERSION)\`)" README.md || { echo "README.md title does not carry VERSION"; exit 1; }
           rm -rf "$TMP"
+      - name: ShellCheck (errors)
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends shellcheck
+          shellcheck -S error build.sh core/scripts/*.sh core/boot/*.sh devices/scripts/*.sh desktop/scripts/*.sh
       - name: Verify Pages assembly paths
         run: |
           test -f site/index.html

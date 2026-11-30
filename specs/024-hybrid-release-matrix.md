@@ -1,6 +1,6 @@
 # Spec 024 — Hybrid Matrix Release Pipeline & Umbrella Integration
 
-- **Status**: in progress (workflows, build flags, and umbrella checks ready; remote CI matrix verification pending)
+- **Status**: shipped (the matrix built the v0.7.0 release; the hardware report is pending)
 - **Phase**: 8
 - **Depends on**: spec 022, spec 023
 - **Model**: `claude-sonnet-5-5` (high) — multi-stage GitHub Actions release matrix, artifact tarball permission preservation, umbrella cross-profile checks, and submodule integration; fallback `claude-opus-5-5` (specs/README.md §6).

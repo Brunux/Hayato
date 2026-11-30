@@ -1,9 +1,42 @@
-# Hayato Connect — Architecture & UI/UX Specification
+# Spec 027 — Hayato Connect
 
-> **Status:** Draft Specification (Pre-Implementation Design Gate)  
+- **Status**: in progress (code shipped in 0.7.0: `hayato connect`, Waybar `custom/connect`, root-menu row; P1/P2 phases, hardware report and acceptance ticks pending)
+- **Phase**: 9
+- **Depends on**: spec 019 (notification daemon), spec 020 (frictionless UX)
+- **Model**: built before this record existed; reviewer `claude-opus-5-5` (high)
+- **Branch**: `spec/027-hayato-connect`
+
 > **Scope:** Extends **Hayato Drop / Share** (`hayato-cli/src/system/share/`) into an **opt-in, zero-daemon, zero-bloat personal device workspace** (`hayato connect` / `hayato share`).
 
----
+## Problem
+
+Share sends one payload to one phone. There is no paired, authenticated, session-scoped workspace
+(clipboard, media, camera, alerts, folder sync) that dies when its window closes. The first drafts
+of this spec said "pre-implementation"; the P0 code has shipped, so the spec now records the gap.
+
+## Scope
+
+**In:** the design below, all three phases (§5). **Out:** a resident daemon, Qt/KDE Frameworks,
+any cloud account.
+
+## Acceptance criteria
+
+- [ ] P0: TLS + WSS control channel, trust store (`0600`), SAS `AuthorizePeer` gate, `ConnectScreen` (observed: unit tests + `desktop/scripts/check-desktop.sh` probes).
+- [ ] P1: MPRIS2 controller and session-scoped phone camera, torn down on exit.
+- [ ] P2: scoped alerts relay and on-demand folder sync, never a background daemon.
+- [ ] Hardware report in `reports/` for the paired-phone flow.
+
+## Tests
+
+`cargo test --workspace` covers SAS derivation, trust-store permissions, WSS auth rejection, the
+clipboard hash loop guard and the `80x24`, `94x30`, `152x45` snapshots; `check-desktop.sh` carries
+the runtime probes. The manual lives in `desktop/uis/sway/files/usr/share/doc/hayato/` and the rule
+in `desktop/AGENTS.md`.
+
+
+## Design
+
+Sections 1-5 below are the design.
 
 ## 1. Design Principles & Hard Constraints
 

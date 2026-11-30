@@ -26,6 +26,7 @@ it. A spec is small enough that:
 | `draft` | written, not reviewed | the spec's author |
 | `approved` | scope and criteria accepted | the maintainer |
 | `in progress` | the branch exists | the builder |
+| `shipped` | the code is merged and released, the hardware report is pending | the builder |
 | `merged` | the PR is merged, witnesses pass on hardware | the maintainer |
 | `dropped` | superseded or rejected, with the reason in the file | the maintainer |
 
@@ -211,28 +212,29 @@ specs.
 | 007 | [`007-menu-ask.md`](007-menu-ask.md) — root menu, palette, Ask strip | 2 | in progress |
 | 008 | [`008-mcp.md`](008-mcp.md) — `hayato mcp` and the OpenCode contract | 2 | in progress |
 | 009 | [`009-search.md`](009-search.md) — files, find, grep | 3 | in progress |
-| 010 | [`010-system-pickers.md`](010-system-pickers.md) — system dialogs | 3 | in progress |
-| 011 | [`011-media-pickers.md`](011-media-pickers.md) — media and utilities | 3 | in progress |
-| 012 | [`012-launcher-reference.md`](012-launcher-reference.md) — launcher, window, run, reference | 4 | in progress |
-| 013 | [`013-themes-greeter.md`](013-themes-greeter.md) — 7 themes, wallpapers, greeter | 5 | in progress |
-| 014 | [`014-perf-witnesses.md`](014-perf-witnesses.md) — budget, ledger, closure | 5 | in progress |
-| 015 | [`015-browser-bar.md`](015-browser-bar.md) — browser chrome optimization: vertical tabs and compact density | - | in progress |
+| 010 | [`010-system-pickers.md`](010-system-pickers.md) — system dialogs | 3 | shipped |
+| 011 | [`011-media-pickers.md`](011-media-pickers.md) — media and utilities | 3 | shipped |
+| 012 | [`012-launcher-reference.md`](012-launcher-reference.md) — launcher, window, run, reference | 4 | shipped |
+| 013 | [`013-themes-greeter.md`](013-themes-greeter.md) — 16 themes, wallpapers, greeter | 5 | shipped |
+| 014 | [`014-perf-witnesses.md`](014-perf-witnesses.md) — budget, ledger, closure | 5 | shipped |
+| 015 | [`015-browser-bar.md`](015-browser-bar.md) — browser chrome optimization: vertical tabs and compact density | - | shipped |
 | 016 | [`016-local-models.md`](016-local-models.md) — a local model, measured and pinned | - | merged |
 | 017 | [`017-remaining-surfaces.md`](017-remaining-surfaces.md) — remaining interactive surfaces: network, places, clean, agents, and utilities | 4 | merged |
 | 018 | [`018-tui-installer.md`](018-tui-installer.md) — full TUI installer: user setup, timezone, disk safety, progress | 4-5 | merged |
 | 019 | [`019-notification-daemon.md`](019-notification-daemon.md) — eye-candy layer-shell notification daemon, actions, progress | 5 | merged |
 | 020 | [`020-frictionless-ux.md`](020-frictionless-ux.md) — intuitive, frictionless, self-contained UX overhaul | 6 | draft |
-| 021 | [`021-greeter.md`](021-greeter.md) — native `hayato-greeter` over `greetd` IPC | 7 | in progress |
-| 022 | [`022-debian-arm64-targets.md`](022-debian-arm64-targets.md) — Debian `linux-image-arm64` kernel recipe & `arm64-uefi` / `arm64-extlinux` targets | 8 | in progress |
-| 023 | [`023-rust-installer-engine.md`](023-rust-installer-engine.md) — pure-Rust data-driven installer engine (`deviceinfo`, `disk`, `identity`, `boot`) | 8 | in progress |
-| 024 | [`024-hybrid-release-matrix.md`](024-hybrid-release-matrix.md) — 3-stage Hybrid Matrix CI release pipeline & umbrella integration | 8 | in progress |
+| 021 | [`021-greeter.md`](021-greeter.md) — native `hayato-greeter` over `greetd` IPC | 7 | shipped |
+| 022 | [`022-debian-arm64-targets.md`](022-debian-arm64-targets.md) — Debian `linux-image-arm64` kernel recipe & `arm64-uefi` / `arm64-extlinux` targets | 8 | shipped |
+| 023 | [`023-rust-installer-engine.md`](023-rust-installer-engine.md) — pure-Rust data-driven installer engine (`deviceinfo`, `disk`, `identity`, `boot`) | 8 | shipped |
+| 024 | [`024-hybrid-release-matrix.md`](024-hybrid-release-matrix.md) — 3-stage Hybrid Matrix CI release pipeline & umbrella integration | 8 | shipped |
 | 025 | [`025-tool-audit.md`](025-tool-audit.md) — readable tokens, honest states, one header grammar across the 59 commands | 9 | in progress |
-| 026 | [`026-hayato-rebrand.md`](026-hayato-rebrand.md) — the rename to Hayato, the golden-eagle mark, Tokyo Night and three wallpapers per theme | 9 | in progress |
+| 026 | [`026-hayato-rebrand.md`](026-hayato-rebrand.md) — the rename to Hayato, the golden-eagle mark, Tokyo Night and three wallpapers per theme | 9 | shipped |
+| 027 | [`027-hayato-connect.md`](027-hayato-connect.md) — Hayato Connect: paired, session-scoped device workspace | 9 | in progress |
 
 The status column is the word that opens each file's `**Status**` line, and CI fails when the two
 disagree (`The index status is the spec's status`, `.github/workflows/specs.yml`). `merged` means
 the PR is merged **and** the witnesses passed on hardware, so a spec whose code landed without a
-hardware report stays `in progress` with the gap named in its parenthetical: the index word moves
-when the report does, not when the diff merges. The same run prints, as notes rather than
+hardware report is `shipped` with the gap named in its parenthetical: the index word moves to
+`merged` when the report does. `in progress` is reserved for work whose code is not yet all merged. The same run prints, as notes rather than
 failures, a merged spec with no `reports/*-NNN.md` or with an unticked acceptance criterion -
 `006` is the one that predates the rule, and the notes are what keeps it visible.

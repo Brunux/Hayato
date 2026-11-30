@@ -99,7 +99,7 @@ jobs:
             word=${line%%(*}
             word=$(printf '%s' "$word" | sed -e 's/[[:space:]]*$//')
             case "$word" in
-              draft | approved | "in progress" | merged | dropped) ;;
+              draft | approved | "in progress" | shipped | merged | dropped) ;;
               *)
                 echo "FAIL $name: status '$word' is not one of specs/README.md §2's states"
                 status=1

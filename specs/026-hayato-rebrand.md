@@ -1,6 +1,6 @@
 # Spec 026 — The Hayato rebrand
 
-- **Status**: in progress (code, brand, theme and wallpapers on `brand/hayato`; image build and GitHub renames pending)
+- **Status**: shipped (code, brand, theme and wallpapers on `brand/hayato`; image build and GitHub renames pending)
 - **Phase**: 9
 - **Depends on**: spec 004 (theme engine), spec 021 (greeter), spec 024 (release matrix)
 - **Model**: built by `deepinfra/deepseek-ai/DeepSeek-V4.1-Flash-1017`; reviewer `claude-opus-5-5` (high)
