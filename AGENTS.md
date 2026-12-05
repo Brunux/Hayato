@@ -25,7 +25,7 @@ old monorepo context) before updating submodule pins here.
   Before implementing any new user-facing feature or major redesign, evaluate whether it introduces
   or changes a visual/interaction surface (TUI screen, GTK4 app, Waybar indicator, notification,
   greeter, or multi-step flow). If so, spawn a specialized **UI/UX Designer** subagent **before
-  writing code**, passing `desktop/AGENTS.md`, `hayato-ui` widgets/tokens, `hayato-theme` 16-theme
+  writing code**, passing `desktop/AGENTS.md`, `hayato-ui` widgets/tokens, `hayato-theme` 17-theme
   rules, relevant existing Hayato exemplars, and the 80×24 / 152×45 dual-density constraints. The
   subagent must challenge the interaction paradigm (e.g. studio/form vs. wizard), produce wireframes
   for compact & wide grids, define the single `Phase` enum + non-`Alt` keybindings + touch targets,
