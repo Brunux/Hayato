@@ -1,6 +1,6 @@
 <p align="center"><img src="desktop/brand/social-preview.png" width="720" alt="Hayato_ - Debian for ARM Chromebooks &amp; Mainline ARM64. Keyboard first. Light. Fast. Fun."></p>
 
-# Hayato (`0.8.0`)
+# Hayato (`0.7.1`)
 
 **Website:** [brunux.github.io/Hayato](https://brunux.github.io/Hayato/) · **Brand:** [`desktop/brand/`](https://github.com/Brunux/hayato-desktop/tree/main/brand)
 

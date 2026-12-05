@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hayato_ — Debian ARM64 for Chromebooks &amp; Mainline ARM64 · light. fast. fun.</title>
-<meta name="description" content="Hayato v0.6.1 is Debian (forky, arm64) for Google Hayato (MT8192) &amp; Kukui/Duet (MT8183) Chromebooks, ARM64 UEFI systems/VMs, Raspberry Pi 4/5, and U-Boot SBCs: a keyboard-first swayfx desktop with a pure-Rust hayato TUI suite, minimalist pixel-hacker greeter, Golden Eagle screensavers, 16 synced themes, and ready-to-flash images.">
+<meta name="description" content="Hayato v0.7.1 is Debian (forky, arm64) for Google Hayato (MT8192) &amp; Kukui/Duet (MT8183) Chromebooks, ARM64 UEFI systems/VMs, Raspberry Pi 4/5, and U-Boot SBCs: a keyboard-first swayfx desktop with a pure-Rust hayato TUI suite, local Qwen3.5-0.8B/1.7B + MCP Quake agent console with voice dictation, Obsidian OLED Noir &amp; 17 synced themes, Golden Eagle screensavers, and ready-to-flash images.">
 <link rel="canonical" href="https://brunux.github.io/Hayato/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Brunux">
@@ -50,8 +50,8 @@
       "image": "https://brunux.github.io/Hayato/brand/social-preview.png",
       "applicationCategory": "Operating system",
       "operatingSystem": "Linux (Debian forky, arm64)",
-      "softwareVersion": "0.6.1",
-      "downloadUrl": "https://github.com/Brunux/Hayato/releases/tag/v0.6.1",
+      "softwareVersion": "0.7.1",
+      "downloadUrl": "https://github.com/Brunux/Hayato/releases/tag/v0.7.1",
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "author": { "@type": "Person", "name": "Brunux", "url": "https://github.com/Brunux" },
@@ -88,6 +88,26 @@
   --nav-bg: rgba(22, 22, 30, 0.88);
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --wrap: 1180px;
+}
+
+[data-theme="obsidian"] {
+  --bg: #000000;
+  --bg-deep: #000000;
+  --surface: #0a0a0a;
+  --surface-hi: #141414;
+  --border: #262626;
+  --border-dim: #1a1a1a;
+  --text: #fafafa;
+  --body: #d4d4d4;
+  --muted: #737373;
+  --accent: #38bdf8;
+  --accent-hi: #7dd3fc;
+  --cursor: #ffffff;
+  --gold: #e5e5e5;
+  --ok: #4ade80;
+  --danger: #f87171;
+  --shadow: rgba(0, 0, 0, 0.85);
+  --nav-bg: rgba(0, 0, 0, 0.92);
 }
 
 [data-theme="hackerman"] {
@@ -960,7 +980,7 @@ footer {
         <span class="sw" aria-hidden="true"></span>
         <span id="theme-name">tokyo-night</span>
       </button>
-      <a class="ver-pill" href="https://github.com/Brunux/Hayato/releases/tag/v0.6.1">v0.6.1</a>
+      <a class="ver-pill" href="https://github.com/Brunux/Hayato/releases/tag/v0.7.1">v0.7.1</a>
     </div>
   </div>
 </header>
@@ -970,16 +990,16 @@ footer {
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div>
-        <span class="status-line"><span class="pulse" aria-hidden="true"></span>v0.6.1 · debian forky · arm64 · 4 targets</span>
+        <span class="status-line"><span class="pulse" aria-hidden="true"></span>v0.7.1 · debian forky · arm64 · 4 targets</span>
         <h1 class="sr-only">Hayato — Debian ARM64 for Chromebooks and Mainline ARM64</h1>
         <pre class="pixel-logo" id="pixel-logo" aria-hidden="true">█   █                     ▄          
 █▄▄▄█  ▀▀▀▄ █   █  ▀▀▀▄ ▀▀█▀▀ ▄▀▀▀▄  
 █   █ ▄▀▀▀█ ▀▄▄▄█ ▄▀▀▀█   █   █   █  
 ▀   ▀  ▀▀▀▀  ▄▄▄▀  ▀▀▀▀    ▀▀  ▀▀▀  <span class="u blink">▀▀▀▀</span></pre>
         <p class="hero-lede">Real Debian arm64 for Chromebooks &amp; ARM64 boards.<br>Keyboard first. <em>Light. Fast. Fun.</em></p>
-        <p class="hero-sub">Built to turn 4&nbsp;GB ARM Chromebooks, SBCs, and VMs into snappy daily drivers. Plain Debian <code>forky</code> underneath, a <code>swayfx</code> desktop on top, and one Rust binary (<code>hayato</code>) that handles the menus, login screen, 16 themes, Golden Eagle screensavers, games, AI tools, and disk installer.</p>
+        <p class="hero-sub">Built to turn 4&nbsp;GB ARM Chromebooks, SBCs, and VMs into snappy daily drivers. Plain Debian <code>forky</code> underneath, a <code>swayfx</code> desktop on top, and one Rust binary (<code>hayato</code>) that handles the unified hubs, local Qwen + MCP Quake agent console, login screen, 17 themes (including Obsidian OLED Noir), Golden Eagle screensavers, games, and disk installer.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/Brunux/Hayato/releases/tag/v0.6.1">↓ Grab v0.6.1</a>
+          <a class="btn btn-primary" href="https://github.com/Brunux/Hayato/releases/tag/v0.7.1">↓ Grab v0.7.1</a>
           <a class="btn" href="#demos">▸ See it live</a>
           <a class="btn" href="#features">≡ Everything inside</a>
           <a class="btn" href="https://github.com/Brunux/Hayato">&lt;/&gt; GitHub</a>
@@ -1017,9 +1037,9 @@ footer {
   <section class="alt" id="demos" aria-labelledby="demos-h">
     <div class="wrap">
       <div class="sec-head">
-        <span class="kicker">RECORDED LIVE ON A GOOGLE HAYATO · v0.6.1</span>
+        <span class="kicker">RECORDED LIVE ON A GOOGLE HAYATO · v0.7.1</span>
         <h2 id="demos-h">See it running for real</h2>
-        <p>No mockups or renders here — every GIF below was recorded straight off my 4&nbsp;GB Google Hayato (MT8192) running <code>swayfx</code> and <code>hayato 0.6.1</code>. Click around to see the login screen, Golden Eagle screensavers, live theme picker, root menu, and games shelf.</p>
+        <p>No mockups or renders here — every GIF below was recorded straight off my 4&nbsp;GB Google Hayato (MT8192) running <code>swayfx</code> and <code>hayato</code>. Click around to see the login screen, Golden Eagle screensavers, live theme picker, root menu, and games shelf.</p>
       </div>
 
       <div class="demo-tabs" role="tablist" aria-label="Live Hayato desktop demos">
@@ -1042,10 +1062,10 @@ footer {
         <button class="demo-tab" type="button" role="tab" aria-selected="false"
           data-idx="2"
           data-src="demos/themes.gif"
-          data-title="hayato menu theme · 16 palettes"
-          data-cmd="Alt+Ctrl+T · 14 synced surfaces"
-          data-cap="<strong>16 themes, one click:</strong> preview the wallpaper, Waybar, ANSI colors, and contrast scores live — hit Enter and Sway, Waybar, <code>foot</code>, notifications, lock screen, and greeter all switch together.">
-          <span class="idx">03</span> 16 Themes <span class="cmd">Alt+Ctrl+T</span>
+          data-title="hayato menu theme · 17 palettes"
+          data-cmd="Alt+Ctrl+T · 15 synced surfaces"
+          data-cap="<strong>17 themes, one click:</strong> preview Obsidian OLED Noir, Tokyo Night, wallpapers, Waybar, ANSI colors, and contrast scores live — hit Enter and Sway, Waybar, <code>foot</code>, notifications, lock screen, and greeter all switch together.">
+          <span class="idx">03</span> 17 Themes <span class="cmd">Alt+Ctrl+T</span>
         </button>
         <button class="demo-tab" type="button" role="tab" aria-selected="false"
           data-idx="3"
@@ -1081,15 +1101,15 @@ footer {
       <div class="demo-strip" aria-label="Quick preview thumbnails">
         <button class="thumb-card active" type="button" data-idx="0"><img src="demos/greeter.gif" loading="lazy" alt="Greeter preview"><span class="lbl">01 · greeter</span></button>
         <button class="thumb-card" type="button" data-idx="1"><img src="demos/screensaver.gif" loading="lazy" alt="Golden Eagle screensaver preview"><span class="lbl">02 · screensaver</span></button>
-        <button class="thumb-card" type="button" data-idx="2"><img src="demos/themes.gif" loading="lazy" alt="16-Theme Engine preview"><span class="lbl">03 · 16 themes</span></button>
+        <button class="thumb-card" type="button" data-idx="2"><img src="demos/themes.gif" loading="lazy" alt="17-Theme Engine preview"><span class="lbl">03 · 17 themes</span></button>
         <button class="thumb-card" type="button" data-idx="3"><img src="demos/menu.gif" loading="lazy" alt="Root menu preview"><span class="lbl">04 · root menu</span></button>
         <button class="thumb-card" type="button" data-idx="4"><img src="demos/games.gif" loading="lazy" alt="Games shelf preview"><span class="lbl">05 · games shelf</span></button>
       </div>
 
       <div class="stats-grid" aria-label="Hayato key numbers">
         <div class="stat-box"><span class="num">52+</span><span class="lab">Rust TUI commands</span></div>
-        <div class="stat-box"><span class="num">16</span><span class="lab">synced themes</span></div>
-        <div class="stat-box"><span class="num">14</span><span class="lab">compiled surfaces</span></div>
+        <div class="stat-box"><span class="num">17</span><span class="lab">synced themes</span></div>
+        <div class="stat-box"><span class="num">15</span><span class="lab">compiled surfaces</span></div>
         <div class="stat-box"><span class="num">117</span><span class="lab">verified glyphs</span></div>
         <div class="stat-box"><span class="num">18</span><span class="lab">MCP agent tools</span></div>
         <div class="stat-box"><span class="num">4</span><span class="lab">ARM64 image targets</span></div>
@@ -1102,7 +1122,7 @@ footer {
     <div class="wrap">
       <div class="sec-head">
         <span class="kicker">WHAT'S IN THE BOX · FULL LIST</span>
-        <h2 id="feat-h">Everything packed into Hayato v0.6.1</h2>
+        <h2 id="feat-h">Everything packed into Hayato v0.7.1</h2>
         <p>It's impossible to show everything in a few GIFs, so here's the full rundown — from the Chromebook kernels and boot splash to the 52+ Rust TUI tools, offline voice dictation, retro games, and AI tooling. Hit <code>/</code> to search or filter by category.</p>
       </div>
 
@@ -1130,7 +1150,7 @@ footer {
             <li><strong>4 ready-to-flash ARM64 targets:</strong> <code>google-asurada</code> (Hayato MT8192), <code>google-kukui</code> (Kukui / Lenovo Duet MT8183), <code>arm64-uefi</code> (UEFI laptops, QEMU/UTM/Parallels VMs, RPi 4/5 with EDK2), and <code>arm64-extlinux</code> (U-Boot SBCs).</li>
             <li><strong>3 bootloaders, one codebase:</strong> ChromeOS <code>depthcharge</code> (lz4 signed FIT), standard <code>uefi</code> (<code>systemd-boot</code>), and U-Boot <code>extlinux</code> — all handled cleanly through the same boot backend.</li>
             <li><strong>Tuned kernels + broad firmware:</strong> custom <code>7.2.7-mt81</code> kernel for MediaTek Chromebooks, plus Debian <code>linux-image-arm64</code> with Wi-Fi/SoC firmware (<code>brcm80211</code>, <code>qcom-soc</code>, <code>atheros</code>, <code>iwlwifi</code>, <code>realtek</code>, <code>mediatek</code>) baked in.</li>
-            <li><strong>Tuned for 4&nbsp;GB RAM:</strong> MGLRU, <code>zram</code> (lz4) swap, <code>kyber</code> I/O scheduler, MMC IRQ balancing, and an easy tool to turn a spare SD card into extra swap (<code>hayato menu swap</code>).</li>
+            <li><strong>Tuned for 4&nbsp;GB RAM:</strong> ThinLTO kernel &amp; Rust binary, MGLRU, <code>zram</code> (lz4) with <code>swappiness=160</code>, <code>lz4</code> initramfs, <code>foot --server</code>, IRQ isolation, and an easy tool to turn a spare SD card into extra swap (<code>hayato menu swap</code>).</li>
             <li><strong>Chromebook stuff that just works:</strong> USB-C DisplayPort out, tablet-mode auto-rotation + <code>wvkbd</code> on-screen keyboard, <code>keyd</code> Search-key &amp; top-row mapping, backlight, audio, and webcam.</li>
             <li><strong>Never touches stock firmware:</strong> your device's bootloader stays untouched, so you can always go back.</li>
           </ul>
@@ -1142,7 +1162,7 @@ footer {
           <ul class="fg-list">
             <li><strong>Pixel-hacker Plymouth boot splash:</strong> custom 5×8 pixel <code>Hayato_</code> with cyan decode glyphs (<code>0 1 # / = +</code>), blinking orange underscore, and <code>plymouth.ignore-serial-consoles</code> so it actually shows up on ARM64 boards.</li>
             <li><strong>Minimalist <code>hayato-greeter</code> (greetd):</strong> pure-Rust login screen with the half-block <code>Hayato_</code> hero, subtle glitch pulse, user pills, blinking cursor, clean icon-only <code>^T ^Z ^R ^P</code> buttons, and an optional bottom-right clock.</li>
-            <li><strong>Live login themes &amp; settings:</strong> tap <code>F4</code> / <code>^T</code> to flip through all 16 themes right on the login screen, or tweak defaults anytime in <code>hayato menu greeter</code>.</li>
+            <li><strong>Live login themes &amp; welcome flow:</strong> tap <code>F4</code> / <code>^T</code> to flip through all 17 themes right on the login screen; live SD/USB boots open the <strong>System Tour</strong> while first boot after install opens the <strong>Setup Assistant</strong>.</li>
             <li><strong>3 Golden Eagle screensavers:</strong> three 2×2 pixel-block Golden Eagles (<code>Crest</code>, <code>Dive</code>, <code>Head</code>) cycling <code>tte</code> effects (<code>decrypt</code>, <code>beams</code>, <code>binarypath</code>, <code>rain</code>, <code>sweep</code>, <code>wipe</code>) in gold → amber → cyber-cyan.</li>
             <li><strong>Clean idle chain:</strong> <code>swayidle</code> kicks in the Golden Eagle screensaver at 150s, locks with themed <code>swaylock</code> at 300s, turns off the display at 360s, then suspends.</li>
           </ul>
@@ -1150,12 +1170,12 @@ footer {
 
         <!-- 3. Wayland SwayFX & 16-Theme Engine -->
         <article class="feat-group" data-cat="desktop">
-          <div class="fg-head"><h3>03 · SwayFX Desktop &amp; 16 Themes</h3><span class="fg-tag">swayfx · waybar · hayato-theme</span></div>
+          <div class="fg-head"><h3>03 · SwayFX Desktop &amp; 17 Themes</h3><span class="fg-tag">swayfx · waybar · hayato-theme</span></div>
           <ul class="fg-list">
             <li><strong>SwayFX Wayland session:</strong> lightweight tiling with rounded corners, subtle blur, shadows, scratchpad, and consistent <code>Alt</code> / <code>Alt+Ctrl</code> shortcuts.</li>
             <li><strong>Floating Waybar:</strong> <code>H_</code> menu button, automatic workspace icons via <code>workstyle</code>, battery/Wi-Fi/audio status, and clickable quick toggles.</li>
-            <li><strong>16 built-in themes (dark &amp; light):</strong> Tokyo Night, Solarized Dark, Catppuccin Mocha, Rose Pine, Nord, Gruvbox Dark, Everforest Dark, Kanagawa, Dracula, One Dark, Hackerman, Lumon, Matte Black, Omacon, Catppuccin Latte, and Flexoki Light.</li>
-            <li><strong>14 surfaces stay in sync:</strong> every theme compiles from one <code>theme.toml</code> into Sway, Waybar, <code>foot</code>, Starship, <code>hayato-notify</code>, greeter, <code>swaylock</code>, GTK, <code>btop</code>, <code>bat</code>, and more — with 3 wallpapers per theme, live Sixel preview, and contrast checks.</li>
+            <li><strong>17 built-in themes (dark, OLED noir &amp; light):</strong> <strong>Obsidian</strong> (true <code>#000000</code> OLED Noir with hairline borders), Tokyo Night, Solarized Dark, Catppuccin Mocha, Rose Pine, Nord, Gruvbox Dark, Everforest Dark, Kanagawa, Dracula, One Dark, Hackerman, Lumon, Matte Black, Omacon, Catppuccin Latte, and Flexoki Light.</li>
+            <li><strong>15 surfaces stay in sync:</strong> every theme compiles from one <code>theme.toml</code> into Sway, Waybar, <code>foot</code>, Starship, <code>hayato-notify</code>, greeter, <code>swaylock</code>, GTK, <code>btop</code>, <code>bat</code>, and more — with 3 wallpapers per theme, live Sixel preview, and contrast checks.</li>
             <li><strong>Native notifications &amp; OSD:</strong> <code>hayato-notify</code> draws Wayland toast cards, keeps notification history, handles Do-Not-Disturb, and shows volume/brightness bars.</li>
             <li><strong>117 checked icons:</strong> every icon in the UI is tested against Debian <code>forky</code>'s fonts so you never see missing-glyph boxes.</li>
           </ul>
@@ -1165,11 +1185,11 @@ footer {
         <article class="feat-group" data-cat="tui">
           <div class="fg-head"><h3>04 · One Rust Binary, 52+ TUI Tools</h3><span class="fg-tag">hayato-cli · ratatui</span></div>
           <ul class="fg-list">
-            <li><strong>Fast launchers:</strong> <code>menu</code> (root menu), <code>menu palette</code> (ranked command palette), <code>menu apps</code> (app launcher), <code>menu window</code> (window switcher), and <code>menu run</code> (run anything in PATH).</li>
+            <li><strong>One Search &amp; 6 unified tabbed hubs:</strong> <code>Alt+Space</code> / <code>Super</code> tap searches tools, deep settings, apps, themes, and Ask in one bar; <strong>Help</strong>, <strong>Capture</strong>, <strong>Share</strong>, <strong>Files</strong>, <strong>Agents</strong>, and <strong>Software</strong> switch tabs with <code>Ctrl+1..N</code>, <code>Ctrl+PgDn/PgUp</code>, or clicks.</li>
             <li><strong>Files &amp; search:</strong> <code>menu files</code> (terminal browser with Sixel/<code>bat</code> preview), <code>menu find</code>, <code>menu grep</code> (ripgrep), <code>menu places</code>, <code>menu file-actions</code> (zip/extract/convert/du), plus <code>favnyr</code> GUI file manager and smart <code>hayato open</code>.</li>
             <li><strong>Screenshots, clipboard &amp; handy tools:</strong> <code>menu capture</code> (screenshots, <code>swappy</code> markup, <code>wf-recorder</code> video, offline OCR, QR scan), <code>menu clip</code> (text + image history), <code>menu qr</code>, <code>menu emoji</code>, <code>menu calc</code>, <code>menu colour</code>, <code>menu translate</code>, <code>menu remind</code>, and <code>menu download</code> (<code>yt-dlp</code>).</li>
             <li><strong>System controls without leaving the keyboard:</strong> <code>menu net</code> (Wi-Fi + captive portal + QR share), <code>menu bluetooth</code>, <code>menu audio</code>, <code>menu media</code>, <code>menu display</code> (external monitors), <code>menu layout</code>, <code>menu tz</code>, <code>menu dns</code>, <code>menu ssh</code>, <code>menu vnc</code> (SSH loopback only), <code>menu settings</code>, <code>menu pkg</code>, <code>menu clean</code>, <code>menu kill</code>, <code>menu format</code>, <code>menu power</code>, and <code>menu about</code>.</li>
-            <li><strong>Built-in docs:</strong> <code>menu keys</code> reads your actual Sway config to list every live shortcut, and <code>menu learn</code> lets you read the whole 8-chapter manual right in the terminal.</li>
+            <li><strong>Built-in docs &amp; live <code>?</code> help:</strong> press <code>?</code> in any screen for a live key-help overlay, <code>menu keys</code> for every active Sway shortcut, and <code>menu learn</code> for the 12-chapter manual right in the terminal.</li>
           </ul>
         </article>
 
@@ -1192,7 +1212,7 @@ footer {
           <ul class="fg-list">
             <li><strong>Safe desktop MCP server (<code>hayato mcp</code>):</strong> 18 stdio tools split into <code>read</code> (status, screenshot, windows, theme, packages, clipboard), <code>act</code> (open menus, switch themes, notify), and <code>propose</code> (install, format, swap, power — only opens a confirmation screen for you, never runs destructive stuff on its own).</li>
             <li><strong>AI agents launcher:</strong> <code>menu agents</code> (<code>Alt+Ctrl+Shift+A</code>) manages Claude Code, Codex, OpenCode (already wired to <code>hayato-mcp</code>), Gemini CLI, and GitHub Copilot with isolated accounts.</li>
-            <li><strong>Drop-down Quake console &amp; Ask:</strong> hit <code>Alt+`</code> to slide down a 60% scratchpad terminal anytime, or run <code>hayato ask</code> for a quick answer in-window.</li>
+            <li><strong>Local Quake Agent Console (<code>Alt+`</code>):</strong> native Ratatui command deck running <strong>Qwen3.5-0.8B</strong> by default (~17.6 t/s on 4× A76, with <strong>Qwen3-1.7B</strong> one-press downloadable via <code>^M</code>), in-process <code>hayato-mcp</code> desktop tools, Deny-by-default approval cards for shell/file writes, <strong>built-in <code>^D</code> offline voice dictation</strong>, OOM protection for Swayfx, and optional PanVK GPU offload.</li>
             <li><strong>Offline voice dictation (<code>Alt+Ctrl+X</code>):</strong> <code>parecord</code> → <code>whisper-cli</code> → <code>wtype</code>. Hold for push-to-talk or tap for hands-free — types straight into whatever window you're in, 100% offline.</li>
             <li><strong>Encrypted dev profile backup (<code>menu dev</code>):</strong> pack up your dotfiles, SSH/agent configs, and state into a GPG AES-256 archive and restore it on another machine in seconds.</li>
             <li><strong>Cloudsmith APT repo:</strong> run <code>hayato-apt enable</code> once and normal <code>apt upgrade</code> keeps <code>hayato</code>, <code>hayato-core</code>, and board packages current.</li>
@@ -1201,12 +1221,12 @@ footer {
 
         <!-- 7. Installer & Security Hardening -->
         <article class="feat-group span-all" data-cat="security">
-          <div class="fg-head"><h3>07 · Disk Installer, Backups &amp; Security</h3><span class="fg-tag">installer · audited v0.6.1</span></div>
+          <div class="fg-head"><h3>07 · Disk Installer, Backups &amp; Security</h3><span class="fg-tag">installer · hardened v0.7.1</span></div>
           <ul class="fg-list">
             <li><strong>6-step Rust disk installer:</strong> <code>hayato installer</code> (or headless <code>--clone</code>) checks your hardware, power, and disks before cloning the live OS onto internal storage — defaults to Cancel, double-confirms, and blocks you from wiping the drive you booted from.</li>
-            <li><strong>Full system snapshots:</strong> <code>backup-system.sh</code> and <code>restore-system.sh</code> let you back up and restore a whole install without guesswork.</li>
+            <li><strong>Encrypted system snapshots:</strong> <code>backup-system.sh</code> (with <code>pigz</code> + opt-in <code>BACKUP_ENCRYPT=gpg</code> AES-256) and <code>restore-system.sh</code> back up and restore a whole install without guesswork.</li>
             <li><strong>535+ live health checks:</strong> <code>check-core.sh</code>, <code>check-device.sh</code>, <code>check-desktop.sh</code>, and <code>check-system.sh</code> sanity-check the kernel, hardware, fonts, and desktop config.</li>
-            <li><strong>Locked-down defaults (audited in v0.6.1):</strong> SSH off by default on fresh images, <code>0700</code> home directories, loopback-only VNC, SHA256-pinned binaries, <code>plugdev</code>-only automount, bounded notify sockets, and no raw <code>sh -c</code> shell injection paths in the Rust suite.</li>
+            <li><strong>Hardened defaults (v0.7.1):</strong> no <code>NOPASSWD</code> sudo on installed systems, PGP-signed APT &amp; GitHub upgrades, per-device Connect capabilities with 6-digit SAS pairing, SSH off by default, <code>0700</code> home directories, loopback-only VNC, and SHA256-pinned binaries.</li>
           </ul>
         </article>
       </div>
@@ -1227,8 +1247,8 @@ footer {
         <div class="key-row"><span class="combo"><kbd class="hot">Alt</kbd><kbd class="hot">Space</kbd></span><span>Root menu — all 52 commands</span></div>
         <div class="key-row"><span class="combo"><kbd>Alt</kbd><kbd>Tab</kbd></span><span>Window switcher (Sway IPC)</span></div>
         <div class="key-row"><span class="combo"><kbd>Alt</kbd><kbd>Return</kbd></span><span>Terminal (<code>foot</code>)</span></div>
-        <div class="key-row"><span class="combo"><kbd>Alt</kbd><kbd>`</kbd></span><span>Drop-down Quake agent console</span></div>
-        <div class="key-row"><span class="combo"><kbd>Alt</kbd><kbd>Ctrl</kbd><kbd>T</kbd></span><span>16-theme picker &amp; wallpapers</span></div>
+        <div class="key-row"><span class="combo"><kbd>Alt</kbd><kbd>`</kbd></span><span>Local Qwen + MCP Quake console (<code>^D</code> dictate, <code>^M</code> model)</span></div>
+        <div class="key-row"><span class="combo"><kbd>Alt</kbd><kbd>Ctrl</kbd><kbd>T</kbd></span><span>17-theme picker &amp; wallpapers</span></div>
         <div class="key-row"><span class="combo"><kbd>Alt</kbd><kbd>Ctrl</kbd><kbd>F</kbd></span><span>File browser with Sixel preview</span></div>
         <div class="key-row"><span class="combo"><kbd>Alt</kbd><kbd>Ctrl</kbd><kbd>K</kbd></span><span>Searchable live keybindings</span></div>
         <div class="key-row"><span class="combo"><kbd>Alt</kbd><kbd>Ctrl</kbd><kbd>A</kbd>/<kbd>B</kbd>/<kbd>W</kbd>/<kbd>P</kbd></span><span>Audio, Bluetooth, Wi-Fi, Power</span></div>
@@ -1243,31 +1263,31 @@ footer {
   <section id="install" aria-labelledby="inst-h">
     <div class="wrap">
       <div class="sec-head">
-        <span class="kicker">RELEASE v0.6.1 · FLASH &amp; GO</span>
+        <span class="kicker">RELEASE v0.7.1 · FLASH &amp; GO</span>
         <h2 id="inst-h">Try it on USB/SD, then install to disk</h2>
-        <p>Grab the image for your board from <a href="https://github.com/Brunux/Hayato/releases/tag/v0.6.1">v0.6.1 Releases</a>, verify it with <code>SHA256SUMS</code>, flash it to a card or USB stick, and boot. When you're ready to keep it, <code>hayato installer</code> clones the running system straight onto internal storage.</p>
+        <p>Grab the image for your board from <a href="https://github.com/Brunux/Hayato/releases/tag/v0.7.1">v0.7.1 Releases</a>, verify it with <code>SHA256SUMS</code>, flash it to a card or USB stick, and boot. When you're ready to keep it, <code>hayato installer</code> clones the running system straight onto internal storage.</p>
       </div>
 
       <div class="install-grid">
         <div class="dl-card">
           <div class="dl-top"><code>google-asurada.img.xz</code><span class="dl-boot">depthcharge</span></div>
           <p>Google Hayato / Asurada (MediaTek MT8192) Chromebooks with tuned <code>7.2.7-mt81</code> kernel.</p>
-          <a href="https://github.com/Brunux/Hayato/releases/download/v0.6.1/google-asurada.img.xz">↓ Download image</a>
+          <a href="https://github.com/Brunux/Hayato/releases/download/v0.7.1/google-asurada.img.xz">↓ Download image</a>
         </div>
         <div class="dl-card">
           <div class="dl-top"><code>google-kukui.img.xz</code><span class="dl-boot">depthcharge</span></div>
           <p>Google Kukui / Lenovo IdeaPad Duet (MediaTek MT8183) Chromebooks with <code>7.2.7-mt81</code> kernel.</p>
-          <a href="https://github.com/Brunux/Hayato/releases/download/v0.6.1/google-kukui.img.xz">↓ Download image</a>
+          <a href="https://github.com/Brunux/Hayato/releases/download/v0.7.1/google-kukui.img.xz">↓ Download image</a>
         </div>
         <div class="dl-card">
           <div class="dl-top"><code>arm64-uefi.img.xz</code><span class="dl-boot">uefi · systemd-boot</span></div>
           <p>Generic ARM64 UEFI laptops/servers, QEMU/UTM/Parallels VMs, and Raspberry Pi 4/5 with EDK2 UEFI.</p>
-          <a href="https://github.com/Brunux/Hayato/releases/download/v0.6.1/arm64-uefi.img.xz">↓ Download image</a>
+          <a href="https://github.com/Brunux/Hayato/releases/download/v0.7.1/arm64-uefi.img.xz">↓ Download image</a>
         </div>
         <div class="dl-card">
           <div class="dl-top"><code>arm64-extlinux.img.xz</code><span class="dl-boot">extlinux · U-Boot</span></div>
           <p>U-Boot ARM64 SBCs (Rockchip, Allwinner, Amlogic, Pi U-Boot) with 1–16&nbsp;MiB reserved SPL gap.</p>
-          <a href="https://github.com/Brunux/Hayato/releases/download/v0.6.1/arm64-extlinux.img.xz">↓ Download image</a>
+          <a href="https://github.com/Brunux/Hayato/releases/download/v0.7.1/arm64-extlinux.img.xz">↓ Download image</a>
         </div>
       </div>
 
@@ -1317,11 +1337,11 @@ footer {
         <h2 id="hood-h" style="margin-bottom: 16px">Three small repos, one clean umbrella.</h2>
         <p>Instead of one giant messy repo, Hayato is split into three focused submodules so board quirks never leak into the desktop and bootloaders stay separate from the UI:</p>
         <p><a href="https://github.com/Brunux/hayato-core"><code>core/</code></a> builds the Debian <code>forky</code> rootfs, handles the three boot backends (<code>depthcharge</code>, <code>uefi</code>, <code>extlinux</code>), backup/restore, and release imaging.</p>
-        <p><a href="https://github.com/Brunux/hayato-desktop"><code>desktop/</code></a> holds the <code>swayfx</code> config, 16-theme engine, Plymouth splash, Golden Eagle screensavers, manual, and the Rust <code>hayato</code> codebase.</p>
+        <p><a href="https://github.com/Brunux/hayato-desktop"><code>desktop/</code></a> holds the <code>swayfx</code> config, 17-theme engine, Plymouth splash, Golden Eagle screensavers, manual, and the Rust <code>hayato</code> codebase.</p>
         <p><a href="https://github.com/Brunux/hayato-devices"><code>devices/</code></a> keeps kernels (<code>7.2.7-mt81</code> and mainline fragments), udev/keyd/IRQ tweaks, and per-board overlays neatly isolated.</p>
       </div>
       <dl class="facts">
-        <div><dt>Version</dt><dd><code>v0.6.1</code> · Debian <code>forky</code> (<code>arm64</code>)</dd></div>
+        <div><dt>Version</dt><dd><code>v0.7.1</code> · Debian <code>forky</code> (<code>arm64</code>)</dd></div>
         <div><dt>Targets</dt><dd><code>google-asurada</code> · <code>google-kukui</code> · <code>arm64-uefi</code> · <code>arm64-extlinux</code></dd></div>
         <div><dt>Kernels</dt><dd><code>7.2.7-mt81</code> (Chromebooks) · Debian <code>linux-image-arm64</code> (UEFI/SBC)</dd></div>
         <div><dt>Desktop</dt><dd><code>swayfx</code> · <code>waybar</code> · <code>foot</code> · <code>hayato</code> (Rust/Ratatui)</dd></div>
@@ -1342,8 +1362,8 @@ footer {
     </div>
     <ul class="foot-links">
       <li><a href="https://github.com/Brunux/Hayato">GitHub Umbrella Repo</a></li>
-      <li><a href="https://github.com/Brunux/Hayato/releases/tag/v0.6.1">Release v0.6.1 Images &amp; DEBs</a></li>
-      <li><a href="https://github.com/Brunux/hayato-desktop/tree/main/uis/sway/files/usr/share/doc/hayato">User Manual (Chapters 01–08)</a></li>
+      <li><a href="https://github.com/Brunux/Hayato/releases/tag/v0.7.1">Release v0.7.1 Images &amp; DEBs</a></li>
+      <li><a href="https://github.com/Brunux/hayato-desktop/tree/main/uis/sway/files/usr/share/doc/hayato">User Manual (Chapters 01–12)</a></li>
       <li><a href="https://github.com/Brunux/hayato-core">hayato-core</a> · <a href="https://github.com/Brunux/hayato-desktop">hayato-desktop</a> · <a href="https://github.com/Brunux/hayato-devices">hayato-devices</a></li>
     </ul>
   </div>
@@ -1354,7 +1374,7 @@ footer {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ── 1. Live Theme Switcher (^T or press 't') ── */
-  const themes = ["tokyo-night", "hackerman", "solarized", "gruvbox", "nord", "catppuccin-latte"];
+  const themes = ["tokyo-night", "obsidian", "hackerman", "solarized", "gruvbox", "nord", "catppuccin-latte"];
   const themeBtn = document.getElementById("theme-cycle");
   const themeName = document.getElementById("theme-name");
   let themeIdx = 0;
