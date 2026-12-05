@@ -13,7 +13,7 @@ old monorepo context) before updating submodule pins here.
 | Website (`site/`), release notes (`docs/releases/`), hardware test logs (`reports/`), design specs (`specs/`), root `./build.sh` wrapper | `.` (`Brunux/Hayato`) | This file |
 
 ## Quick Routing Rules
-- **UI, Rust binary (`hayato`), theme, Waybar, Sway bindings, or manual pages (`01`–`10`)**:
+- **UI, Rust binary (`hayato`), theme, Waybar, Sway bindings, or manual pages (`01`–`12`)**:
   Work exclusively inside `desktop/`. Pin Cargo builds/Clippy/tests on 8-core ARM64 hosts to big
   cores: `taskset -c 4-7 cargo <cmd> --manifest-path desktop/rust/Cargo.toml -j 4`.
 - **Adding a new ARM mainline board or updating kernel config/patches/board quirks**:
@@ -52,6 +52,7 @@ old monorepo context) before updating submodule pins here.
   carry a PGP-signed `InRelease` and `Release.gpg` (the `publish` job fails otherwise).
 - CI runs `shellcheck -S error` over every shell script in all four repos (raise to `warning` once
   the backlog is clean); `00-deps.sh` installs shellcheck so the same command answers before a push.
+- `./build.sh check-dev` runs the local contributor gate (`validate`, `scripts/check-agents.sh`, Rust fmt/clippy/tests, Python tests, `shellcheck`); see `CONTRIBUTING.md`.
 - Spec states are `draft`, `approved`, `in progress`, `shipped` (code merged and released, hardware
   report pending), `merged` (witnesses passed on hardware) and `dropped`; every spec file is
   numbered (`specs/NNN-*.md`) so the Specs workflow gates it.
