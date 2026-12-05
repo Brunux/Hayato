@@ -13,7 +13,8 @@
 #   ./build.sh sd [DEV]        write image onto removable SD/USB (default /dev/mmcblk1)
 #   ./build.sh emmc            install running system to internal eMMC
 #   ./build.sh check [ARGS]    run modular health check (check-system.sh)
-#   ./build.sh validate        run standalone device & core validations
+#   ./build.sh validate        run standalone device, core, and AGENTS validations
+#   ./build.sh check-dev       run validate + Rust fmt/clippy/test + Python + shellcheck
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -108,7 +109,23 @@ case "$cmd" in
 			echo "$stale" >&2
 			exit 1
 		fi
+		bash "$ROOT_DIR/scripts/check-agents.sh"
 		echo "Umbrella validation passed."
+		;;
+	check-dev)
+		"$0" validate
+		cargo fmt --all --manifest-path "$HAYATO_DESKTOP_DIR/rust/Cargo.toml" -- --check
+		cargo clippy --manifest-path "$HAYATO_DESKTOP_DIR/rust/Cargo.toml" --workspace --all-targets --locked "$@" -- -D warnings
+		cargo test --manifest-path "$HAYATO_DESKTOP_DIR/rust/Cargo.toml" --workspace --all-targets --locked "$@"
+		python3 -m unittest discover -s "$HAYATO_DESKTOP_DIR/scripts/tests" -p 'test_*.py'
+		if ! command -v shellcheck >/dev/null 2>&1; then
+			echo "error: shellcheck is not installed (run: sudo ./core/scripts/00-deps.sh)" >&2
+			exit 1
+		fi
+		shellcheck -S error "$ROOT_DIR/build.sh" "$ROOT_DIR"/scripts/*.sh \
+			"$HAYATO_CORE_DIR"/scripts/*.sh "$HAYATO_CORE_DIR"/boot/*.sh \
+			"$HAYATO_DEVICES_DIR"/scripts/*.sh "$HAYATO_DESKTOP_DIR"/scripts/*.sh
+		echo "Developer checks passed."
 		;;
 	*)
 		echo "Unknown subcommand: $cmd (try ./build.sh --help)" >&2

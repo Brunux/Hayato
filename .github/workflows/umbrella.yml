@@ -45,7 +45,7 @@ jobs:
       - name: ShellCheck (errors)
         run: |
           sudo apt-get update && sudo apt-get install -y --no-install-recommends shellcheck
-          shellcheck -S error build.sh core/scripts/*.sh core/boot/*.sh devices/scripts/*.sh desktop/scripts/*.sh
+          shellcheck -S error build.sh scripts/*.sh core/scripts/*.sh core/boot/*.sh devices/scripts/*.sh desktop/scripts/*.sh
       - name: Verify Pages assembly paths
         run: |
           test -f site/index.html
