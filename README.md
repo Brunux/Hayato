@@ -82,7 +82,7 @@ Releases ship four targets built on ARM64 runners via our Hybrid Matrix workflow
    sha256sum -c --ignore-missing SHA256SUMS
    xz -dc <target>.img.xz | sudo dd of=/dev/sdX bs=4M status=progress conv=fsync
    ```
-3. Boot the external drive (on ChromeOS developer mode: `crossystem dev_boot_usb=1 dev_boot_signed_only=0`, Ctrl+U / external disk). Default live account: user `brunux`, password `debian` (`sudo` enabled).
+3. Boot the external drive (on ChromeOS developer mode: `crossystem dev_boot_usb=1 dev_boot_signed_only=0`, Ctrl+U / external disk). Default live account: user `brunux`, passwordless login (just press **Enter**; `sudo` enabled).
 4. Optionally install onto internal storage using the pure-Rust installer:
    ```sh
    hayato installer                                  # full-screen TUI wizard (user, timezone, target selection)
