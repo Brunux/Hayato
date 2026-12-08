@@ -1,4 +1,4 @@
-<p align="center"><img src="desktop/brand/social-preview.png" width="720" alt="Hayato_ - Debian for ARM Chromebooks &amp; Mainline ARM64. Keyboard first. Light. Fast. Fun."></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Brunux/hayato-desktop/main/brand/social-preview.png" width="720" alt="Hayato_ - Debian for ARM Chromebooks &amp; Mainline ARM64. Keyboard first. Light. Fast. Fun."></p>
 
 # Hayato (`0.7.1`)
 
@@ -25,8 +25,8 @@ and `specs/026-hayato-rebrand.md` documents the brand system.
 ## What's Inside
 
 - **Keyboard-first Wayland desktop (`SwayFX` + `Waybar` + `foot`)**: 17 curated light/dark themes (Tokyo Night default), dual-density layouts (compact keyboard + tablet touch mode), minimal resident RAM footprint, and unified `Ctrl+Tab` / `Tab` navigation across every hub.
-- **Hayato Software (`hayato menu software`)**: Intent-first catalog with **22 sections** and **180+ tools** (Web, Rust, Go, Python, Terminal power tools, Containers & Cloud, Databases & APIs, Offense & Defense Security, Math/Data/Writing, Electronics & 3D Maker, Media, Office, Games) pairing native Debian Forky `arm64` APT packages with **33 zero-root `~/.local/bin` installer scripts** and a pre-flight `pkg_guard` safety simulator protecting kernels and bootloaders.
-- **AI Agents & Local Harness (`Alt+` `` ` `` / `Alt+Shift+A`)**: Quake-style local AI console (with optional local Qwen model, web search/fetch, zero-idle-cost OS tools, and MCP integration) alongside the Agents hub for Claude Code, Codex, OpenCode, Gemini CLI, and GitHub Copilot.
+- **Hayato Software (`hayato menu software`)**: Intent-first catalog with **22 sections** and **190+ tools** (Web, Rust, Go, Python, Terminal power tools, Containers & Cloud, Databases & APIs, Offense & Defense Security, Math/Data/Writing, Electronics & 3D Maker, Media, Office, Games) pairing native Debian Forky `arm64` APT packages with **33 zero-root `~/.local/bin` installer scripts** and a pre-flight `pkg_guard` safety simulator protecting kernels and bootloaders.
+- **AI Agents & Local Harness (`` Alt+` `` / `Alt+Shift+A`)**: Quake-style local AI console (with optional local Qwen model, web search/fetch, zero-idle-cost OS tools, and MCP integration) alongside the Agents hub for Claude Code, Codex, OpenCode, Gemini CLI, and GitHub Copilot.
 - **Files & Filer (`Alt+Ctrl+F` / `Alt+Shift+F`)**: Fast keyboard Files hub (`Browse`, `Find`, `Contents`, `Places` with `fd`/`rg`) plus the native GTK4 **Filer** window (`hayato-filer`).
 - **Cassette (`Alt+M`)**: Dual-source music player supporting local libraries and Spotify Connect with a modular interactive setup wizard (`hayato-cassette --setup`).
 - **Capture, Share & Games**: Unified Capture/Studio (`Alt+Ctrl+C`: screenshots, screen/webcam recording, OCR/QR, colour picker), Share/Phone Connect (`hayato share`: ephemeral LAN QR & LocalSend v2), and the Games library (RetroArch + HTML games + USB/Bluetooth gamepad navigation).
@@ -39,7 +39,7 @@ and `specs/026-hayato-rebrand.md` documents the brand system.
 | `Alt+Return` | Open terminal (`foot`) |
 | `Alt+D` / `Alt+Tab` | Application launcher / window switcher |
 | `Alt+Q` | Close focused window |
-| `Alt+` `` ` `` / `Alt+Shift+A` | Toggle AI Agent Console / open Agents hub |
+| `` Alt+` `` / `Alt+Shift+A` | Toggle AI Agent Console / open Agents hub |
 | `Alt+Ctrl+F` / `Alt+Shift+F` | Open Files TUI hub / open GTK4 Filer |
 | `Alt+M` | Toggle Cassette music player |
 | `Alt+Ctrl+C` / `Alt+Shift+S` | Open Capture hub / area screenshot |
@@ -100,6 +100,7 @@ DEVICE=google-asurada sudo ./build.sh sd /dev/mmcblk1  # flash microSD/USB
 Useful `./build.sh` targets:
 - `./build.sh kernel` — Build and stage device kernel (`devices/scripts/build-kernel.sh`)
 - `./build.sh desktop` — Stage SwayFX, Workstyle, RetroArch, and Rust `hayato` binaries
+- `./build.sh debs` — Package `hayato`, `hayato-core`, and `hayato-device-*` `.deb` archives
 - `./build.sh rootfs` — Debootstrap Debian `forky` arm64 and install kernel + desktop
 - `./build.sh image [IMG]` — Build sanitized disk image via configured `boot_type`
 - `./build.sh release [DIR]` — Build sanitized, compressed `<target>.img.xz` release image and `SHA256SUMS`
