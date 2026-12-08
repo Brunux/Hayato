@@ -50,8 +50,8 @@ old monorepo context) before updating submodule pins here.
 - Release `verify` also requires the README title to carry `VERSION`; `rust-gate` (fmt + `cargo test
   --locked` on `desktop/rust`) must be green before any image build starts; a published release must
   carry a PGP-signed `InRelease` and `Release.gpg` (the `publish` job fails otherwise).
-- CI runs `shellcheck -S error` over every shell script in all four repos (raise to `warning` once
-  the backlog is clean); `00-deps.sh` installs shellcheck so the same command answers before a push.
+- CI runs `shellcheck -S warning` over every shell script in all four repos; `00-deps.sh` installs
+  shellcheck so the same command answers before a push.
 - `./build.sh check-dev` runs the local contributor gate (`validate`, `scripts/check-agents.sh`, Rust fmt/clippy/tests, Python tests, `shellcheck`); see `CONTRIBUTING.md`.
 - Spec states are `draft`, `approved`, `in progress`, `shipped` (code merged and released, hardware
   report pending), `merged` (witnesses passed on hardware) and `dropped`; every spec file is

@@ -1,0 +1,681 @@
+
+==> Boot
+  INFO  kernel  7.2.7-mt81
+  INFO  cmdline cros_secure kern_guid=715edff2-08db-7943-b34d-c5a66bf236da quiet splash plymouth.ignore-serial-consoles loglevel=2 transparent_hugepage=madvise root=UUID=ddbdf518-ca27-42c0-a29b-313d0a96778a rootwait rw
+  OK    root=UUID= present
+  OK    modules for 7.2.7-mt81 installed
+  OK    kernel and initramfs post-update boot hooks installed (zz-hayato-boot)
+  OK    Hayato APT keyring, Cloudsmith source template, and hayato-apt helper installed
+  OK    hayato-core is registered as a Debian package (0.7.1-1hayato1)
+
+==> Root filesystem
+  OK    / is 755 root:root
+  OK    /etc is 755 root:root
+  OK    /usr is 755 root:root
+  OK    /run/lock exists (systemd-tmpfiles-setup ran)
+  OK    the setuid helpers and the shadow files keep their mode and group
+  OK    sudo asks for a password on this installed system
+  OK    every vendor PAM service has its /etc/pam.d copy
+
+==> Firmware
+  OK    no failed firmware loads in dmesg
+
+==> Storage
+  INFO  root    /dev/mmcblk0p3 (UUID ddbdf518-ca27-42c0-a29b-313d0a96778a)
+  OK    /etc/fstab matches the mounted root
+  OK    swap active: /dev/zram0 /dev/mmcblk1p1
+  OK    initramfs resume policy is RESUME=none (no 30s removable-swap boot stall)
+  OK    /boot is a separate filesystem (/dev/mmcblk0p2) matching /etc/fstab
+  OK    the running kernel's vmlinuz is on /boot
+  OK    root filesystem 69% used
+
+==> Display & Backlight
+  OK    display connected on card1-eDP-1
+  OK    backlight writable by group video (664 video)
+  OK    session user is in group video
+
+==> Input
+  OK    4 keyboard device(s)
+  OK    7 pointer/touch device(s)
+
+==> Network
+  OK    wireless interface: wlp1s0
+  INFO  regulatory domain: world (country 00), set once NetworkManager or the AP provides one
+  OK    NetworkManager is active (connected:full)
+  OK    2 Wi-Fi profile(s) installed
+  WARN  [Network] a Wi-Fi profile still pins interface-name= (scripts/wifi.sh import strips it)
+  OK    nmtui present
+  OK    network diagnostics present (ip, ping, ss)
+  OK    unprivileged ping enabled (net.ipv4.ping_group_range=0 2147483647)
+
+==> Bluetooth
+  INFO  controller 74:4C:A1:89:F9:88 (public)
+  OK    controller powered
+  INFO  btmgmt: 	current settings: powered ssp br/edr le secure-conn wide-band-speech 
+
+==> Suspend and power
+  OK    /sys/power/state advertises suspend (freeze mem disk)
+  OK    systemd-logind is active
+  OK    polkitd is active
+  OK    73 suspend/resume cycle(s) recorded in this boot
+
+==> System tuning
+  OK    cpufreq governor is schedutil on every policy
+  OK    MGLRU enabled (0x0003)
+  OK    transparent hugepages: madvise
+  OK    swap is zram (706860 kB in use)
+  OK    zram swap is a systemd unit (systemd-oomd can manage it)
+  OK    zram-size = min(ram/2,4096) (half of RAM)
+  OK    zram device is 1908 MiB, half of RAM
+  OK    systemd-oomd is active (kills a hog on memory pressure)
+  OK    systemd-user-sessions.service (and greetd) does not wait for network.target
+  OK    vm.swappiness=160
+  OK    vm.page-cluster=0
+  OK    vm.watermark_boost_factor=0
+  OK    vm.vfs_cache_pressure=100
+  OK    kernel config carries Hayato tuning (config-7.2.7-mt81)
+
+==> Clock
+  INFO  America/Mexico_City / local RTC no
+  OK    clock synchronised
+
+==> Device: google-asurada (Boot & DTB)
+  OK    depthcharge substituted kern_guid
+  OK    kernel partition /dev/mmcblk0p1 (kern_guid=715edff2-08db-7943-b34d-c5a66bf236da)
+  OK    the kernel partition holds a dev-signed FIT
+  OK    device tree: Google Hayato rev1
+
+==> Device: MT8192 Display, GPU & Type-C Mux
+  OK    panfrost loaded (GPU acceleration available)
+  OK    external display connector card1-DP-1 present (DPI and ANX7625 in the DTB)
+  OK    hayato-dp-mux is executable
+  OK    udev runs hayato-dp-mux when a port enters DisplayPort alt mode
+  OK    i2cset is installed
+  OK    system-sleep hook restores the Type-C crosspoint after resume
+  OK    hayato-dp-resume is executable (/usr/local/bin/hayato-dp-resume)
+  OK    hayato-dp-resume retrains the link after writing the crosspoint
+
+==> Device: MT8192 Input, Sensors, Wireless & Audio
+  OK    keyd.service is active
+  OK    keyd leaves the sleep key alone
+  OK    keyd maps Alt+Search to F20
+  OK    cros_ec_buttons still reports its lid/tablet switch (keyd [ids] hashes hold)
+  OK    keyd matched its keyboard: 0000:0000:ab51e20b  /etc/keyd/default.conf        (cros_ec)
+  OK    accelerometer present (/sys/bus/iio/devices/iio:device1, cros-ec-accel) for tablet rotation
+  OK    ALSA codec: mt8192_mt6359 mt8192mt6359rt1 mt8192_mt6359_rt1015p_rt5682
+
+==> Device: MT8192 Storage & IRQ Tuning
+  OK    eMMC I/O scheduler: kyber
+  OK    hayato-irq-balance is active
+  OK    system-sleep hook re-applies IRQ affinity after resume
+  OK    eMMC (11f60000.mmc) IRQ 265 routed to CPU 3 (CPU0 input handling protected)
+  OK    microSD (11f70000.mmc) IRQ 271 routed to CPU 2 (CPU0 input handling protected)
+  OK    USB xhci IRQ 264 routed to CPU 1 (CPU0 input handling protected)
+
+==> Device: google-asurada Kernel Optimizations
+  OK    cpufreq governor is schedutil on every policy
+  OK    MGLRU enabled (0x0003)
+  OK    Hayato kernel config carries tuning (config-7.2.7-mt81)
+  OK    serial-getty@ttyS0.service is masked (no exposed UART)
+  OK    transparent hugepages: madvise
+
+==> Session
+  OK    greetd is active
+  OK    greeter vt = 7
+  OK    greeter user _greetd exists
+  OK    greetd invokes native hayato-greeter
+  OK    hayato-greeter is installed
+  OK    hayato-greeter --check passes
+  OK    hayato desktop framework is registered as a Debian package (0.7.1-1hayato1)
+  OK    Settings exposes Login screen (Greeter) defaults
+  OK    Hayato Plymouth boot splash theme is installed
+  OK    Plymouth default theme is hayato
+  OK    session locale is UTF-8 (en_US.UTF-8)
+  OK    compositor is swayfx version 0.6 (based on sway 1.12.0)
+  OK    GPU renderer is Mali-G57 MC5 (Panfrost)
+  OK    sway configuration is valid
+  OK    /etc/sway/config is present (it includes config.d)
+  OK    the hayato package owns /etc/sway/config
+  OK    the session imports WAYLAND_DISPLAY for systemd --user (00-session-env.conf, before the bar)
+  OK    Xwayland present (X11 programs can run)
+  OK    every command the sway configuration invokes is installed
+  OK    workstyle installed (workstyle 0.8.2)
+  OK    the sway configuration starts workstyle
+  OK    workstyle is running
+  OK    the bar draws the whole workspace name (number and icons)
+  OK    workspace icons use 8 codepoints in workstyle configuration
+  OK    sway addresses workspaces by number, so renaming them does not break a binding
+  SKIP  kitty is not installed (the session terminal is foot)
+  OK    a notification daemon owns org.freedesktop.Notifications (hayato-notify)
+  OK    notification icons resolve in the Hayato theme (hayato --icon-names)
+  OK    every notification in ~/.config/bin carries an icon
+  OK    notifications can carry a picture (hayato-notify native rendering)
+  OK    D-Bus service auto-activation is configured for hayato-notify
+  OK    bar menus complete (framework plus nmcli, bluetoothctl, jq)
+  OK    a captive Wi-Fi sign-in page is found from NetworkManager's redirect
+  OK    the bar's busy card is the stop button (custom/busy on-click)
+  OK    busy records the stop command (mode 0600) the spinner runs
+  OK    busy cancelled tells a running task from a stopped one
+  OK    after a stop, busy says the task was cancelled (the producer reports nothing)
+  OK    bar-busy stop runs the registered stop line and clears the card
+  OK    bar-updates reads its cache while the package lists are unchanged (apt runs only when they move)
+  OK    idle screen complete (tte, Hayato art, launcher, sway-lock, terminal profile)
+  OK    idle screen ends on the pointer too (mouse reporting on, and off again on exit)
+  OK    idle screen restores the pointer on exit (captures the prior hide_cursor and puts it back)
+  OK    idle screen launcher returns at once (swayidle -w reaches the 300 s lock)
+  OK    idle chain armed (150 s idle screen, 300 s lock, 360 s panel off, lock before sleep)
+  OK    fullscreen video inhibits the idle chain (Chromium, papers, mpv)
+  OK    the bar carries a keep-awake toggle (idle_inhibitor) and 4px end spacing
+  OK    the brand is the mark z_ with its cursor in the accent
+  OK    volume and brightness keys draw an overlay (bin/osd, three volume icons, the theme's brightness icon)
+  OK    the overlay can carry its icon and its level bar (hayato-notify)
+  OK    both brightness directions pass a step brightnessctl accepts (set 5%- set 5%+)
+  OK    night light wired (helper, login line, after-resume, Settings switch)
+  OK    night-light status tells off, off schedule, on warm and off warm apart
+  OK    night-light places the sunset by timezone, lat/lon override, fixed-time fallback
+  OK    night-light config reads the mode and warmth Settings writes
+  OK    hayato-notify reads the settings file the Settings menu writes
+  OK    hayato-notify has the keyboard control client
+  OK    the notification keys act on the newest card, dismiss it, or clear the stack
+  OK    clipboard history can be paused and its watcher goes through the helper
+  OK    Settings exposes DNS, SSH, date & time, updates, storage, touchpad, reduced motion, language, hostname, default apps, password, notifications, clipboard history and per-monitor workspaces
+  OK    Settings has the seven sections (network, display-sound, appearance, input, power-idle, system, accessibility)
+  OK    Appearance exposes theme, wallpaper, bar and window effects
+  OK    Appearance status reads the effects and bar state
+  OK    idle/lock reads its config and defaults to the system 150/300/360 s
+  OK    CLI tools complete (eza, bat, fd, rg, fzf, zoxide, starship, btop, ...)
+  OK    no accessibility bus: the profile sets NO_AT_BRIDGE=1 (no bus error per GTK start)
+  OK    all 23 private-use glyphs of the prompt are drawn by fonts foot is given
+  OK    foot automatically copies selection to clipboard (selection-target=both)
+  OK    non-Latin text has a font (Arabic, Hebrew, Indic; CJK is an install away)
+  OK    editors installed (nvim, vim, vi, nano)
+  OK    EDITOR is nvim (eff, git commit, crontab -e)
+  OK    ls is eza in an interactive shell
+  OK    zoxide initialises after starship and cd - stays bash's (hook survives)
+  OK    launcher complete (native framework: hayato menu apps/window/run)
+  OK    the Search key opens the Menu (bar-menu, hardware alias of Alt+Space)
+  OK    freed Search chords stay unbound (R27)
+  OK    Alt+d is not unbound (the launcher stays on $mod+d)
+  OK    hayato-files is `hayato menu files` (spec 009)
+  OK    hayato-find is `hayato menu find` (spec 009)
+  OK    hayato-grep is `hayato menu grep` (spec 009)
+  OK    hayato-view is `hayato open` (spec 009)
+  OK    file search available (fd), which the list's --search and the walk run
+  OK    the preview's thumbnail cache is writable (/home/brunux/.cache/thumbnails/large)
+  OK    Alt+Ctrl+G opens Files · Find (R27)
+  OK    keyd maps Alt+Search to F20
+  OK    Alt+Ctrl+G opens Files search (Files · Find / Contents)
+  OK    ripgrep present, which the search inside files runs
+  OK    download complete (yt-dlp, ffmpeg, node, hayato-download)
+  OK    yt-dlp is told to use node (JS runtimes)
+  OK    the home folders are there (Documents, Downloads, Music, Videos)
+  OK    the file actions have their tools (tar, unzip, ffmpeg, udisksctl)
+  OK    notes menu (hayato-notes) is executable
+  OK    Notes offers the new row
+  OK    Notes offers the daily row
+  OK    Notes offers the ink row
+  OK    Notes offers the annotate row
+  OK    Notes offers the export row
+  OK    Notes offers the search row
+  OK    Notes offers the folder row
+  OK    notes live in /home/brunux/Documents/Notes
+  OK    Notes opens quick notes in editxr 1.9.3
+  OK    document tool installed: xournalpp
+  OK    document tool installed: foliate
+  OK    developer menu complete (tar, zstd, gpg, udisksctl, hayato-dev, hayato-profile)
+  OK    gpg round-trips the Developer menu's passphrase pipeline (AES256, fd 3)
+  OK    the profile export still includes ~/.ssh and ~/.gnupg (ENTRIES)
+  OK    the profile export includes the file manager (favnyr settings and workspaces)
+  OK    the profile restore lists an archive exported under an older name
+  OK    the profile export covers the agents' homes and account directories (transcripts excluded)
+  OK    the profile export covers the Chromium profile (caches and Service Workers excluded)
+  OK    the passphrase prompt cannot land on an invisible terminal (tpgid test, session fallback)
+  OK    bin/hayato-profile supports target-direct streaming full-home export (--include-home)
+  OK    home export skips rootless container storage and keeps Documents
+  OK    the Developer menu is reachable (Menu / All tools + launcher)
+  OK    the Developer launcher entry asks for a picture the theme carries
+  OK    the manual has the profile section (04-software.md)
+  OK    format a disk complete (parted, mkfs.exfat, mkfs.ext4, hayato-format)
+  OK    format a disk refuses fixed storage and the disk this system runs from (system::disk)
+  OK    Auxiliary swap and Format a disk resolve the sbin tools (hayato ensures /usr/sbin:/sbin PATH)
+  OK    auxiliary swap complete (parted, mkswap, swapon, blkid, hayato-swap)
+  OK    auxiliary swap fstab block is safe for a missing card (nofail, device timeout, priority 10 < 100)
+  OK    auxiliary swap active on /dev/mmcblk1p1
+  OK    Places lists the Auxiliary swap row (hayato menu places)
+  OK    hayato installer registered in hayato --help (spec 018)
+  OK    hayato-installer resolves to hayato installer in symlinks table
+  OK    hayato installer --check evaluates hardware & disk safety (ok: boot=depthcharge target=/dev/mmcblk1 source=/dev/mmcblk0p3 soc="Google Hayato rev1" mem=3.7 GiB power="AC connected · Battery 100%" tools=ok)
+  OK    installer backend utilities available for depthcharge (rsync parted mkfs.ext4 blkid blockdev lsblk partx udevadm e2fsck cgpt depthchargectl futility mkfs.ext2)
+  OK    the menu (root or palette) has the Install Hayato row
+  OK    the install icon is in the Hayato theme (system-software-install)
+  OK    manual pages searchable (apropos, man), which the Learn menu's second row opens
+  OK    openssl present, which the Password row generates with
+  OK    dig present (bind9-dnsutils), which DNS troubleshooting asks for
+  OK    manual installed (12 pages) and hayato-learn present
+  OK    keybindings view (hayato-keys) is executable
+  OK    file browser (hayato-files) is executable
+  OK    Filer window self-test passed (ok	hayato-filer 0.7.1	css=17006B)
+  OK    session menus complete (settings, notifications, free space, processes, time zone, places, media, calculator, layout, power, about, DNS, packages, colour, reminders, theme)
+  OK    every script in ~/.config/bin is executable
+  OK    reminders complete (systemd-analyze, notify-send, jq, the clock icon)
+  OK    systemd parses the calendar expressions the reminder menu writes
+  OK    unified menu search (--rows --all) reaches every catalog tool, Settings row and deep link
+  OK    06-troubleshooting.md carries the canonical renamed-tools table
+  OK    Capture hub exposes headless --tab scan --rows
+  OK    Share hub exposes headless --tab phone --rows
+  OK    Files hub exposes headless --tab places --rows
+  OK    Agents hub exposes headless --tab local --rows
+  OK    Software hub exposes headless --tab packages --rows
+  OK    manual ships all 12 numbered chapters (01-12)
+  OK    Waybar config follows the R28 left=tool / right=quick-action contract
+  OK    every root-menu row runs a program that is installed
+  OK    hayato menu keys parses the sway configuration (122 bindings, no empty rows)
+  OK    hayato menu about holds its popup windows open (--hold)
+  OK    the About windows name a close key this keyboard answers (Alt+Q)
+  OK    capture menu complete (grimshot, swappy, tesseract, zbarimg, wf-recorder, qrencode)
+  OK    the screenshot keys go through bin/screenshot
+  OK    no key calls grimshot directly
+  OK    the Screenshot (area) launcher entry uses screenshot helper
+  OK    the recorder is one argv (wf-recorder ... -f FILE), never a shell line
+  OK    an area recording passes the slurp geometry as its own -g argument
+  OK    a recording saves the pid of wf-recorder itself (comm=wf-recorder)
+  OK    the recording writes a timestamped mp4 under ~/Videos
+  OK    an area recording hands the slurp geometry to wf-recorder itself
+  OK    hayato menu capture --status sees the live recorder
+  OK    Stop finalises the recorder (SIGINT, then wait) and clears the state
+  OK    Stop reports the saved file only after the recorder is gone
+  OK    a microphone recording hands the default source to wf-recorder
+  OK    the webcam overlay starts as the hayato-webcam window
+  OK    the recording saves the webcam overlay's own pid
+  OK    Stop ends the webcam overlay and clears its pid
+  OK    system audio records the default sink's monitor source
+  OK    no camera starts when the webcam overlay is off
+  OK    audio off leaves wf-recorder with no audio source
+  OK    a camera that exits fails the start instead of recording without an overlay
+  OK    no card is drawn into a recording (critical ones still show; nothing is held back after it stops)
+  OK    hayato menu capture --status names the recorder and its file
+  OK    screen sharing complete (wayvnc, bin/hayato-vnc)
+  OK    screen sharing defaults to read-only (wayvnc --disable-input)
+  OK    remote control is the explicit second start (no --disable-input)
+  OK    both screen-sharing modes listen on the loopback address only
+  OK    the ssh tunnel command is on the menu row and in the manual (5900, loopback)
+  OK    Settings carries the Share this screen row
+  OK    the menu (root or palette) reaches Share this screen
+  OK    the bar has the screen-sharing indicator (custom/vnc)
+  OK    the sharing indicator collapses when nothing is shared
+  OK    the bar distinguishes remote control from read-only sharing
+  OK    the bar carries the system monitor indicator (custom/sysmon)
+  OK    style.css styles custom/sysmon warning and critical pressure states
+  OK    hayato sysmon --bar emits valid JSON telemetry for waybar
+  OK    clipboard history and emoji picker complete (cliphist, wl-clipboard, wtype, emojis.tsv)
+  OK    the clipboard helper's watcher pattern is anchored (its launcher cannot match it)
+  OK    clipboard watcher running (wl-paste --watch cliphist store)
+  OK    file(1) is installed (a clipboard image is saved with its extension)
+  OK    a colour emoji font is installed (Noto Color Emoji)
+  OK    the emoji table matches the font it was filtered against
+  OK    touchpad swipes wired (3-finger left/right workspaces, up/down Ctrl+Tab / Ctrl+Shift+Tab in browser)
+  OK    no user drop-in repeats a system bindgesture (a duplicate raises the red config-error bar on reload)
+  OK    tablet mode wired (wvkbd-mobintl, tablet-mode, bindswitch tablet:on/off)
+  OK    accelerometer present (/sys/bus/iio/devices/iio:device1, cros-ec-accel) for tablet rotation
+  OK    tablet mode switches the physical keyboard off per identifier, leaving the tablet switch enabled (after wvkbd is up)
+  OK    every switch device is enabled (the tablet switch is not suspended with a keyboard)
+  OK    tablet mode off restores the rotation without the state directory
+  OK    tablet-mode off repairs a missing state directory (rotation upright, both inputs back)
+  SKIP  no rotation calibration (/home/brunux/.config/hayato/tablet.conf): the built-in -Y reference is in use
+  OK    welcome window lists the nine keys and says it is once per install
+  OK    welcome marker works (failure leaves none, success writes the machine id, third run stays quiet)
+  OK    manual renderer complete (glow with the tokyo-night.json glamour style)
+  OK    browser installed (chromium is the image's fallback)
+  OK    xdg-open shim is installed (URLs and paths go to the browser)
+  OK    hayato-browser is installed (one place reads the default browser)
+  OK    the image's default browser is chromium (the shipped one)
+  OK    the browser key follows the default (chromium.desktop)
+  OK    the browser key starts hayato-browser
+  OK    Chromium Wayland, performance & vertical tabs flags configured (/home/brunux/Dev/Hayato/desktop/uis/sway/files/etc/chromium.d/hayato)
+  OK    Chromium recommended Memory Saver & background policy configured (/home/brunux/Dev/Hayato/desktop/uis/sway/files/etc/chromium/policies/recommended/hayato.json)
+  OK    thumbnails can be generated (ffmpeg for images/video, pdftocairo for PDF page 1)
+  OK    picture viewer present (chafa draws sixels in foot)
+  OK    viewers installed (imv for a picture, papers for a document, mpv for a video)
+  OK    the imv short name resolves (/usr/local/bin/imv -> the package dispatcher)
+  OK    the viewer keys are hinted once per session (hayato-image-hint)
+  OK    mpv is an MPRIS player (mpv-mpris at /etc/mpv/scripts/mpris.so)
+  OK    media player installed (mpv), what hayato-files opens a video with
+  OK    document reader installed (papers), what a double click on a PDF uses
+  OK    webcam found (/dev/video1, uvcvideo: USB2.0 HD UVC WebCam: USB2.0 HD)
+  OK    camera & studio stack installed (hayato-studio + mpv + ffmpeg)
+  OK    the camera wrapper runs (bin/hayato-camera, executable)
+  OK    Camera is in the launcher (org.hayato.camera.desktop)
+  OK    the Camera entry has its picture (camera-web in the Hayato theme)
+  OK    the menu (root or palette) carries the Camera row (Alt+Space)
+  INFO  no camera portal (No such method “IsCameraPresent”): a Flatpak app cannot use the camera; guvcview, ffmpeg and Chromium read /dev/video1 directly
+  OK    file browser icons present (the Hayato theme has every row name)
+  OK    GTK3 programs use the solarized palette (gtk-3.0/gtk.css)
+  OK    GTK3 settings name the Hayato icons and a dark base (favnyr reads them too)
+  OK    GTK4 windows prefer the dark palette (gtk-4.0/settings.ini)
+  OK    GTK4 windows use the solarized palette (gtk-4.0/gtk.css)
+  OK    file manager installed (hayato-filer is executable)
+  OK    Alt+Shift+F opens the file manager (hayato-filer)
+  OK    removable media can be mounted (udisks2 answers on the system bus)
+  OK    a plugged USB drive mounts itself (udev rule, unit, helper, polkit rule)
+  OK    auto-mount matches USB disks only (never the eMMC or the SD slot)
+  OK    the udev rule wants the auto-mount unit
+  OK    the auto-mount helper mounts as the session user (setpriv + udisksctl)
+  OK    the auto-mount helper has its tools (setpriv, findfs, udisksctl, lsblk, findmnt)
+  OK    polkit lets the auto-mount helper mount a removable disk (plugdev)
+  OK    the session user is in plugdev (the group the auto-mount rule names)
+  OK    polkitd is running (the auto-mount rule is in force)
+  OK    USB automount notification carries click-to-open folder hint
+  OK    the automount and display-hotplug oneshots run sandboxed (no network, no new privileges)
+  OK    auto-mount skips a stick while the session is locked
+  OK    external monitor hotplug oneshot and --hotplug-check responder are ready
+  OK    Settings has the auto-mount switch
+  OK    fuser is available, so a refused unmount names the process holding the disk
+  OK    the file manager opens a terminal with foot
+  OK    the session default terminal is foot (TERMINAL=foot in /etc/environment)
+  OK    the Hayato theme carries every icon the file manager asks for
+  OK    open-with handler installed (hayato-view: bat, imv, papers, mpv, chromium)
+  OK    the launcher names the GTK file manager canonically
+  OK    a double click on an image reaches hayato-view (mimeapps.list)
+  OK    a double click on a PDF reaches papers (mimeapps.list)
+  OK    'Open containing folder' opens Hayato Files via the pcmanfm.desktop shadow entry (inode/directory)
+  OK    dictation tools present (whisper-cli, wtype, parecord)
+  OK    dictation normalises the level (ffmpeg dynaudnorm)
+  SKIP  no speech model yet: the dictation shortcut fetches tiny.en (78 MB) on first use
+  OK    local model ready (Alt+Ctrl+M, the root menu row, the launcher entry and its icon)
+  OK    the model runs on four threads (the A76 cluster)
+  OK    the model's KV cache is q8_0 behind flash attention (4k context fits next to the session)
+  OK    the local model matches its pinned SHA256 (1 file(s))
+  OK    translate ready (Alt+Ctrl+T: curl, jq, wl-paste, the binding, the Settings row, the globe icon)
+  OK    translate target is the default (English; Settings → Translate changes it)
+  OK    the translation endpoint answers (Google first, MyMemory as the fallback)
+  WARN  [Session] disk swap /dev/mmcblk1p1 is active but the kernel command line has no resume=: hibernate would not resume
+  OK    bin/sway-hibernate is executable
+  OK    sway-hibernate reads the size of /dev/mmcblk1p1 (8191 MiB), not how much of it is in use
+  OK    agents menu (hayato-agents) is executable
+  OK    the agents menu draws the session's glyph rows (hayato menu agents)
+  OK    the agents menu asks the framework to render markup rows
+  OK    coding agent CLI(s) installed: opencode
+  OK    OpenCode ships with the image (v2.4.5)
+  OK    the Agents menu puts ~/.opencode/bin on PATH
+  OK    the agents menu starts a session with the default agent (hayato-agents --default)
+  OK    the root menu's AI group starts a session with the default agent
+  OK    agent console (hayato-quake) is executable
+  OK    the agent console reads absent, hidden and visible from sway's tree
+  OK    the agent console drops from the top (34-agent-console.conf)
+  OK    Alt+grave opens the agent console
+  OK    Alt+minus and Alt+Shift+minus still reach the scratchpad
+  OK    no agent outlived an Ask question (no HAYATO_ASK process without its --ask-run)
+  OK    launcher entries present (session actions, nmtui, lazygit, tmux, about)
+  WARN  [Session] org.hayato.menu.desktop is missing or does not run an executable bar-menu
+  OK    the icon theme ships its cache (the first launcher scan is a read)
+  OK    the system font cache exists (the first font lookup does not walk every face)
+  OK    no declined daemon is running (mako, udiskie, swaync, dunst, picom, blueman, packagekit, indexers)
+  OK    sway holds 0 anonymous shm pool fd(s), RSS 43 MB (ceiling 200 fds)
+  SKIP  Cassette is not running (its listener probe needs it open)
+  OK    the Secret Service is activated through its systemd unit (one keyring daemon at most)
+  OK    the user units are the expected ones (PipeWire, WirePlumber, portals, gvfs)
+
+==> The framework
+  OK    hayato is installed (/home/brunux/Dev/Hayato/desktop/rust/target/release/hayato)
+  OK    hayato reports the version the image was built from (0.7.1)
+  OK    hayato --help lists the menu
+  OK    /usr/bin/hayato-menu -> hayato menu
+  OK    /usr/bin/bar-menu -> hayato menu
+  OK    /usr/bin/hayato-power -> hayato menu power
+  OK    /usr/bin/hayato-format -> hayato menu format
+  OK    /usr/bin/hayato-swap -> hayato menu swap
+  OK    /usr/bin/hayato-display -> hayato menu display
+  OK    /usr/bin/hayato-tz -> hayato menu tz
+  OK    /usr/bin/hayato-dns -> hayato menu dns
+  OK    /usr/bin/hayato-vnc -> hayato menu vnc
+  OK    /usr/bin/hayato-settings -> hayato menu settings
+  OK    /usr/bin/hayato-ssh -> hayato menu ssh
+  OK    /usr/bin/hayato-quake -> hayato quake
+  OK    /usr/bin/hayato-notes -> hayato menu notes
+  OK    /usr/bin/hayato-files -> hayato menu files
+  OK    /usr/bin/hayato-find -> hayato menu find
+  OK    /usr/bin/hayato-grep -> hayato menu grep
+  OK    /usr/bin/hayato-view -> hayato open
+  OK    /usr/bin/hayato-task -> hayato task attach
+  OK    /usr/bin/hayato-media -> hayato menu media
+  OK    /usr/bin/hayato-notify-history -> hayato menu notify
+  OK    /usr/bin/hayato-clip -> hayato menu clip
+  OK    /usr/bin/hayato-emoji -> hayato menu emoji
+  OK    /usr/bin/hayato-capture -> hayato menu capture
+  OK    /usr/bin/hayato-studio -> hayato menu studio
+  OK    /usr/bin/hayato-qr -> hayato menu qr
+  OK    /usr/bin/hayato-lens -> hayato menu lens
+  OK    /usr/bin/hayato-drop -> hayato menu drop
+  OK    /usr/bin/hayato-share -> hayato share
+  OK    /usr/bin/hayato-connect -> hayato connect
+  OK    /usr/bin/hayato-remind -> hayato menu remind
+  OK    /usr/bin/hayato-calc -> hayato menu calc
+  OK    /usr/bin/hayato-color -> hayato menu colour
+  OK    /usr/bin/bar-audio -> hayato menu audio
+  OK    /usr/bin/bar-bt -> hayato menu bluetooth
+  OK    /usr/bin/hayato-apps -> hayato menu apps
+  OK    /usr/bin/hayato-window -> hayato menu window
+  OK    /usr/bin/hayato-run -> hayato menu run
+  OK    /usr/bin/hayato-learn -> hayato menu learn
+  OK    /usr/bin/hayato-keys -> hayato menu keys
+  OK    /usr/bin/hayato-pkg -> hayato menu pkg
+  OK    /usr/bin/hayato-dev -> hayato menu dev
+  OK    /usr/bin/hayato-about -> hayato menu about
+  OK    /usr/bin/bar-net -> hayato menu net
+  OK    /usr/bin/hayato-agents -> hayato menu agents
+  OK    /usr/bin/hayato-places -> hayato menu places
+  OK    /usr/bin/hayato-clean -> hayato menu clean
+  OK    /usr/bin/hayato-kill -> hayato menu kill
+  OK    /usr/bin/hayato-download -> hayato menu download
+  OK    /usr/bin/hayato-layout -> hayato menu layout
+  OK    /usr/bin/hayato-file-actions -> hayato menu file-actions
+  OK    /usr/bin/translate -> hayato menu translate
+  OK    /usr/bin/dictate -> hayato menu dictate
+  OK    /usr/bin/hayato-theme-picker -> hayato menu theme
+  OK    /usr/bin/hayato-installer -> hayato installer
+  OK    /usr/bin/hayato-install-run -> hayato installer
+  OK    /usr/bin/hayato-install-log -> hayato installer
+  OK    /usr/bin/hayato-greeter -> hayato greeter
+  OK    hayato --help lists task attach (the task surface reattaches by id)
+  OK    hayato --help lists ask (one question to the default agent)
+  OK    the menu keeps every row bar-menu had (17 root rows, 173 total rows)
+  OK    the root menu has the Ask row (ai group)
+  OK    ~/.config/bin/bar-menu is the framework's root menu (Alt+Space, the bar's button)
+  OK    ~/.config/bin/bar-audio is a framework symlink the table knows
+  OK    ~/.config/bin/bar-bt is a framework symlink the table knows
+  OK    ~/.config/bin/bar-menu is a framework symlink the table knows
+  OK    ~/.config/bin/bar-net is a framework symlink the table knows
+  OK    ~/.config/bin/dictate is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-about is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-agents is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-calc is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-capture is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-clean is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-clip is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-color is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-dev is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-display is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-dns is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-download is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-emoji is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-file-actions is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-files is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-find is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-format is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-grep is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-installer is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-install-log is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-install-run is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-keys is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-kill is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-layout is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-learn is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-media is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-notes is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-notify-history is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-pkg is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-places is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-power is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-qr is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-quake is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-remind is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-settings is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-ssh is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-swap is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-theme-picker is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-tz is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-view is a framework symlink the table knows
+  OK    ~/.config/bin/hayato-vnc is a framework symlink the table knows
+  OK    ~/.config/bin/translate is a framework symlink the table knows
+  OK    no script shadows a name the command table installs
+  OK    every surface specs 010-012 port is a command (menu settings…power, media…dev, apps…palette)
+  OK    every surface spec 017 ports is a command (menu net…dictate)
+  OK    hayato menu net --status returns valid JSON for waybar (spec 017)
+  OK    hayato menu clean --dry-run returns cache estimations (spec 017)
+  OK    hayato menu places --rows prints places table (spec 017)
+  OK    hayato --help lists `menu software`
+  OK    hayato menu software --rows prints Discover hub rows
+  OK    hayato menu software --search maps "video editor" to curated apps
+  OK    hayato --help lists `connect`
+  OK    hayato connect --status reports trust store state
+  OK    hayato connect --bar collapses cleanly when idle
+  OK    org.hayato.connect.desktop application entry present
+  OK    interactive TUI surfaces own their progress without external toasts (spec 020)
+  OK    hayato --glyphs declares half-block QR codepoints U+2580/U+2584 (spec 020)
+  OK    all 10 action+list menus separate tool actions into ActionStrip (spec 020)
+  OK    QR PNG saving and dictation push-to-talk/notification actions present (spec 020)
+  OK    $launcher runs `hayato menu apps` (spec 012)
+  OK    $runner runs `hayato menu run` (spec 012)
+  OK    $switcher runs `hayato menu window` (spec 012)
+  OK    sway floats and centres hayato-pick
+  OK    sway floats and centres hayato-task
+  OK    the frame's characters render (no installed font is missing one)
+  OK    the rows' glyphs render (117 codepoints, every one covered by Symbols Nerd Font Mono, Font Awesome 6 Free Solid, Font Awesome 6 Brands Regular)
+  OK    the alphabet's font matches its build pin (Symbols Nerd Font Mono, Nerd Fonts 3.5.1)
+  OK    all 117 alphabet names resolve to installed font codepoints (0 text fallbacks)
+  OK    every command draws through the App shell (no Frame in hayato-cli)
+  OK    every notify-send in ~/.config/bin that names an app also names a picture (-i)
+  OK    hayato notify can name the file a click opens (--open PATH)
+  OK    a busy result carries the open-path hint for its written file
+  OK    a saved profile or diagnostics card names its file for a click
+  OK    hayato-notify resolves /usr/share/icons/Hayato and Nerd Font glyphs natively
+  OK    hayato --help lists notify (a card from the command line, with the house rules)
+  OK    the Hayato theme draws every picture a card can ask for (39 names)
+  OK    no Rust call site builds a card without a picture (no_icon() is only asked for explicitly)
+
+==> Games
+  OK    the game library is installed
+  OK    the ~/Games shelf exists (a folder per platform, bios/, and the README)
+  WARN  [Games] hayato-games resolves to /home/brunux/Dev/Hayato/desktop/rust/target/release/hayato-games, not /usr/bin/hayato-games (a checkout earlier in PATH?)
+  OK    the library scan answers (1 games)
+  OK    the sample Hayato game is listed
+  OK    every retro row names a core
+  OK    the ROM scan roots are reported
+  OK    a zip in its platform folder is a game
+  OK    a zip on a disc platform is ignored (the cue inside cannot find its bins)
+  OK    the game theme and the sample game are installed
+  OK    the TUI library answers --rows
+  OK    the Controller screen answers --rows
+  OK    the pad table has sixteen buttons
+  OK    the kernel has the PlayStation HID driver (hid_sony)
+  OK    the kernel has the DualShock 4 driver (hid_playstation)
+  OK    BlueZ can cable-pair a PlayStation pad (sixaxis is built in)
+  OK    RetroArch is installed (1.22.2 Dec  5 2026)
+  OK    the kiosk RetroArch overlay is the Wayland one
+  OK    every libretro core the library lists is installed
+  OK    the DualShock 4 profile is installed
+  OK    the experimental N64 core is installed
+  OK    the arcade core is installed (FBNeo)
+  OK    wtype is installed (the controller mapper's key injector)
+  OK    the gamepad mapper is running
+  OK    the idle gamepad mapper woke 0 times in 5 s (under 5/s with no pad)
+
+==> The theme engine
+  OK    the active theme is hackerman (Hackerman)
+  OK    every surface is generated and carries the theme header
+  OK    every surface is byte-identical to a fresh render
+  OK    every built-in theme parses and clears its contrast floor
+  OK    the binding for `hayato theme next` is present
+  OK    the binding for `hayato theme wallpaper next` is present
+  OK    the visual theme picker is available (hayato menu theme --list)
+
+==> The agent's tools (hayato mcp)
+  OK    hayato mcp serves 18 tools, manifest m-423c6c778b89b941
+  OK    no apply-level tool is exposed (every tool is read, act or propose)
+  OK    hayato mcp answers initialize and tools/list (18 tools)
+  OK    every window a tool opens is installed and executable
+  OK    OpenCode registers hayato mcp as a local server
+  OK    OpenCode asks before leaving the workspace or running sudo
+  OK    the agent's instructions describe this manifest (m-423c6c778b89b941)
+  OK    07-agents.md explains what the agent can read, do and only propose
+  OK    no screenshot outlived the server that took it
+
+==> The brand
+  OK    os-release says Hayato 0.7.1 (ID=hayato)
+  OK    desktop wallpaper present
+  OK    sway paints the theme wallpaper
+  OK    lock screen wallpaper present
+  OK    lock screen keeps the mountain wallpaper
+  OK    the theme carries the mark at 16, 24 and 48 px (hayato.png, hayato.svg)
+  OK    fastfetch config present
+  OK    fastfetch wordmark present
+  OK    the greeter is configured for Hayato
+  OK    virtual terminals greet Hayato
+  OK    no org.nureb.* entries survive
+
+==> Fonts and icons
+  OK    font family present: JetBrains Mono
+  OK    font family present: FontAwesome
+  OK    font family present: Font Awesome 6 Free Solid
+  OK    font family present: Font Awesome 6 Brands Regular
+  OK    font family present: Material Design Icons
+  OK    font family present: Symbols Nerd Font
+  OK    font family present: Liberation Mono
+  OK    10-nerd-font-symbols.conf is disabled (monospace queries remain clean)
+  OK    monospace resolves to text font (DejaVu Sans Mono)
+  OK    Liberation Mono resolves to text font (Liberation Mono)
+  OK    Roboto Mono resolves to text font (DejaVu Sans Mono)
+  OK    the old picker library is retired (native hayato glyph system in effect)
+  OK    launcher icons complete (Hayato theme, every session entry resolves)
+  OK    command palette icons present (the run mode resolves binaries by name)
+
+==> Desktop Display & Audio Stack
+  OK    hayato-display is executable
+  OK    Settings has the display arrangement row
+  OK    the saved arrangement is read at login (config.d included)
+  OK    wdisplays is installed (manual arrangement)
+  OK    the display menu brings the panel back with no monitor (no dead end)
+  OK    a key turns the internal panel back on with no picture (blind recovery)
+  OK    hayato-display --panel-on exists
+  OK    sway-suspend helper is executable
+
+==> Admin rights
+  OK    sway-suspend uses logind, never sudo
+  OK    sway-hibernate uses logind, never sudo
+  OK    every sudo argv in hayato-cli runs on the primed timestamp (sudo -n)
+  INFO  admin rights: sudo -n works now (cached timestamp or the live image's NOPASSWD)
+
+==> Audio
+  OK    audio server: PulseAudio (on PipeWire 1.6.12)
+  OK    sound card: alsa_card.platform-sound
+  OK    ALSA codec: mt8192_mt6359 mt8192mt6359rt1 mt8192_mt6359_rt1015p_rt5682
+  OK    card active profile: HiFi
+  OK    sinks: alsa_output.platform-sound.HiFi__Headphones__sink alsa_output.platform-sound.HiFi__Speaker__sink 
+  OK    alsa 'default' PCM available (pipewire-alsa)
+  OK    no /home/<user> literal in the shipped session files
+  OK    the sway modifier is defined once
+  OK    every Hayato .desktop entry passes desktop-file-validate
+
+==> Declared packages
+  OK    all 164 declared package(s) are installed
+
+==> Journal
+  WARN  [Journal] 18 error-priority line(s) this boot; the last ones:
+          Dec 08 11:03:55 hayato kernel: Bluetooth: hci0: Out-of-order packet arrived (7 != 5)
+          Dec 08 11:03:55 hayato kernel: Bluetooth: hci0: Out-of-order packet arrived (0 != 5)
+          Dec 08 11:03:57 hayato kernel: Bluetooth: hci0: Invalid header checksum
+          Dec 08 11:03:57 hayato kernel: Bluetooth: hci0: Out-of-order packet arrived (6 != 5)
+          Dec 08 11:03:57 hayato kernel: Bluetooth: hci0: Out-of-order packet arrived (7 != 5)
+          Dec 08 11:03:57 hayato kernel: Bluetooth: hci0: Out-of-order packet arrived (0 != 5)
+
+==> Summary  599 OK, 5 WARN, 0 FAIL

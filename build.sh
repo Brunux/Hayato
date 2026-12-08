@@ -122,7 +122,7 @@ case "$cmd" in
 			echo "error: shellcheck is not installed (run: sudo ./core/scripts/00-deps.sh)" >&2
 			exit 1
 		fi
-		shellcheck -S error "$ROOT_DIR/build.sh" "$ROOT_DIR"/scripts/*.sh \
+		shellcheck -S warning "$ROOT_DIR/build.sh" "$ROOT_DIR"/scripts/*.sh \
 			"$HAYATO_CORE_DIR"/scripts/*.sh "$HAYATO_CORE_DIR"/boot/*.sh \
 			"$HAYATO_DEVICES_DIR"/scripts/*.sh "$HAYATO_DESKTOP_DIR"/scripts/*.sh
 		echo "Developer checks passed."
