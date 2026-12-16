@@ -1,6 +1,6 @@
 <p align="center"><img src="https://raw.githubusercontent.com/Brunux/hayato-desktop/main/brand/social-preview.png" width="720" alt="Hayato_ - Debian for ARM Chromebooks &amp; Mainline ARM64. Keyboard first. Light. Fast. Fun."></p>
 
-# Hayato (`0.7.1`)
+# Hayato (`0.8.0`)
 
 **Website:** [brunux.github.io/Hayato](https://brunux.github.io/Hayato/) · **Brand:** [`desktop/brand/`](https://github.com/Brunux/hayato-desktop/tree/main/brand) · **Releases:** [GitHub Releases](https://github.com/Brunux/Hayato/releases)
 
@@ -29,7 +29,7 @@ and `specs/026-hayato-rebrand.md` documents the brand system.
 - **AI Agents & Local Harness (`` Alt+` `` / `Alt+Shift+A`)**: Quake-style local AI console (with optional local Qwen model, web search/fetch, zero-idle-cost OS tools, and MCP integration) alongside the Agents hub for Claude Code, Codex, OpenCode, Gemini CLI, and GitHub Copilot.
 - **Files & Filer (`Alt+Ctrl+F` / `Alt+Shift+F`)**: Fast keyboard Files hub (`Browse`, `Find`, `Contents`, `Places` with `fd`/`rg`) plus the native GTK4 **Filer** window (`hayato-filer`).
 - **Cassette (`Alt+M`)**: Dual-source music player supporting local libraries and Spotify Connect with a modular interactive setup wizard (`hayato-cassette --setup`).
-- **Capture, Share & Games**: Unified Capture/Studio (`Alt+Ctrl+C`: screenshots, screen/webcam recording, OCR/QR, colour picker), Share/Phone Connect (`hayato share`: ephemeral LAN QR & LocalSend v2), and the Games library (RetroArch + HTML games + USB/Bluetooth gamepad navigation).
+- **Capture, Share & Games**: Unified Capture/Studio (`Alt+Ctrl+C`: screenshots, screen/webcam recording, OCR/QR, colour picker), Share/Phone Connect (`hayato share`: ephemeral LAN QR & LocalSend v2), and the Games library (RetroArch + 9 built-in Phaser 3.90 Cyberdeck games including **Breakout**, **Pong**, **Freeway**, **Asterix**, **Seaquest**, **Pac-Man**, **Snake**, **Frozen Bubble**, and **`/dev/zero`** multiplayer hacking raids + USB/Bluetooth gamepad navigation).
 
 ## Essential Shortcuts
 

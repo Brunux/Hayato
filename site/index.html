@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hayato_ — Debian ARM64 for Chromebooks &amp; Mainline ARM64 · light. fast. fun.</title>
-<meta name="description" content="Hayato v0.7.1 is Debian (forky, arm64) for Google Hayato (MT8192) &amp; Kukui/Duet (MT8183) Chromebooks, ARM64 UEFI systems/VMs, Raspberry Pi 4/5, and U-Boot SBCs: a keyboard-first swayfx desktop with a pure-Rust hayato TUI suite, local Qwen3.5-0.8B/1.7B + MCP Quake agent console with voice dictation, Obsidian OLED Noir &amp; 17 synced themes, Golden Eagle screensavers, and ready-to-flash images.">
+<meta name="description" content="Hayato v0.8.0 is Debian (forky, arm64) for Google Hayato (MT8192) &amp; Kukui/Duet (MT8183) Chromebooks, ARM64 UEFI systems/VMs, Raspberry Pi 4/5, and U-Boot SBCs: a keyboard-first swayfx desktop with a pure-Rust hayato TUI suite, 9 built-in Cyberdeck games including /dev/zero multiplayer hacking raids, 190+ curated Software catalog apps, local Qwen3.5-0.8B/1.7B + MCP Quake agent console with voice dictation, Obsidian OLED Noir &amp; 17 synced themes, and ready-to-flash images.">
 <link rel="canonical" href="https://brunux.github.io/Hayato/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Brunux">
@@ -50,8 +50,8 @@
       "image": "https://brunux.github.io/Hayato/brand/social-preview.png",
       "applicationCategory": "Operating system",
       "operatingSystem": "Linux (Debian forky, arm64)",
-      "softwareVersion": "0.7.1",
-      "downloadUrl": "https://github.com/Brunux/Hayato/releases/tag/v0.7.1",
+      "softwareVersion": "0.8.0",
+      "downloadUrl": "https://github.com/Brunux/Hayato/releases/tag/v0.8.0",
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "author": { "@type": "Person", "name": "Brunux", "url": "https://github.com/Brunux" },
@@ -980,7 +980,7 @@ footer {
         <span class="sw" aria-hidden="true"></span>
         <span id="theme-name">tokyo-night</span>
       </button>
-      <a class="ver-pill" href="https://github.com/Brunux/Hayato/releases/tag/v0.7.1">v0.7.1</a>
+      <a class="ver-pill" href="https://github.com/Brunux/Hayato/releases/tag/v0.8.0">v0.8.0</a>
     </div>
   </div>
 </header>
@@ -990,7 +990,7 @@ footer {
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div>
-        <span class="status-line"><span class="pulse" aria-hidden="true"></span>v0.7.1 · debian forky · arm64 · 4 targets</span>
+        <span class="status-line"><span class="pulse" aria-hidden="true"></span>v0.8.0 · debian forky · arm64 · 4 targets</span>
         <h1 class="sr-only">Hayato — Debian ARM64 for Chromebooks and Mainline ARM64</h1>
         <pre class="pixel-logo" id="pixel-logo" aria-hidden="true">█   █                     ▄          
 █▄▄▄█  ▀▀▀▄ █   █  ▀▀▀▄ ▀▀█▀▀ ▄▀▀▀▄  
@@ -999,7 +999,7 @@ footer {
         <p class="hero-lede">Real Debian arm64 for Chromebooks &amp; ARM64 boards.<br>Keyboard first. <em>Light. Fast. Fun.</em></p>
         <p class="hero-sub">Built to turn 4&nbsp;GB ARM Chromebooks, SBCs, and VMs into snappy daily drivers. Plain Debian <code>forky</code> underneath, a <code>swayfx</code> desktop on top, and one Rust binary (<code>hayato</code>) that handles the unified hubs, local Qwen + MCP Quake agent console, login screen, 17 themes (including Obsidian OLED Noir), Golden Eagle screensavers, games, and disk installer.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/Brunux/Hayato/releases/tag/v0.7.1">↓ Grab v0.7.1</a>
+          <a class="btn btn-primary" href="https://github.com/Brunux/Hayato/releases/tag/v0.8.0">↓ Grab v0.8.0</a>
           <a class="btn" href="#demos">▸ See it live</a>
           <a class="btn" href="#features">≡ Everything inside</a>
           <a class="btn" href="https://github.com/Brunux/Hayato">&lt;/&gt; GitHub</a>
@@ -1122,7 +1122,7 @@ footer {
     <div class="wrap">
       <div class="sec-head">
         <span class="kicker">WHAT'S IN THE BOX · FULL LIST</span>
-        <h2 id="feat-h">Everything packed into Hayato v0.7.1</h2>
+        <h2 id="feat-h">Everything packed into Hayato v0.8.0</h2>
         <p>It's impossible to show everything in a few GIFs, so here's the full rundown — from the Chromebook kernels and boot splash to the 52+ Rust TUI tools, offline voice dictation, retro games, and AI tooling. Hit <code>/</code> to search or filter by category.</p>
       </div>
 
@@ -1200,7 +1200,7 @@ footer {
             <li><strong>Games shelf (<code>menu games</code>):</strong> puts your retro ROMs in <code>~/Games</code> right next to local HTML games, with platform tabs, favorites, recents, and an in-window manual.</li>
             <li><strong>Auto-generated cartridge art:</strong> draws pixel-block cover monograms from each game's title so your shelf still looks great even with zero downloaded art.</li>
             <li><strong>Lean RetroArch setup:</strong> comes with <code>FBNeo</code> (arcade) and <code>Mupen64Plus-Next</code> (N64) cores trimmed and ready for ARM64.</li>
-            <li><strong>Local HTML games host:</strong> <code>hayato-games</code> runs HTML/CSS/JS games in a sandboxed WebKitGTK window with controller support and saved high scores (playable <strong>Snake</strong> included).</li>
+            <li><strong>9 built-in Cyberdeck games + WebKitGTK host:</strong> <code>hayato-games</code> ships offline Phaser 3.90 Cyberdeck games — <strong>Breakout</strong>, <strong>Pong</strong>, <strong>Freeway</strong>, <strong>Asterix</strong>, <strong>Seaquest</strong>, <strong>Pac-Man</strong>, <strong>Snake</strong>, <strong>Frozen Bubble</strong>, and <strong><code>/dev/zero</code></strong> (3-Act Linux hacking &amp; Reverse-Turing social deduction raid with Solo Bot &amp; zero-daemon multiplayer modes).</li>
             <li><strong>Controller-friendly menus:</strong> <code>hayato gamepad</code> maps DualShock 3/4 and standard pads to arrows/Enter/Esc across every menu, with a pairing guide in <code>menu controller</code>.</li>
             <li><strong>Notes &amp; viewers:</strong> <code>menu notes</code> for quick markdown notes (<code>editxr</code>), stylus notes &amp; PDF signing (<code>xournalpp</code>), plus <code>imv</code>, <code>mpv</code>, <code>papers</code>, and <code>foliate</code>.</li>
           </ul>
@@ -1221,12 +1221,12 @@ footer {
 
         <!-- 7. Installer & Security Hardening -->
         <article class="feat-group span-all" data-cat="security">
-          <div class="fg-head"><h3>07 · Disk Installer, Backups &amp; Security</h3><span class="fg-tag">installer · hardened v0.7.1</span></div>
+          <div class="fg-head"><h3>07 · Disk Installer, Hibernate, Backups &amp; Security</h3><span class="fg-tag">installer · hardened v0.8.0</span></div>
           <ul class="fg-list">
-            <li><strong>6-step Rust disk installer:</strong> <code>hayato installer</code> (or headless <code>--clone</code>) checks your hardware, power, and disks before cloning the live OS onto internal storage — defaults to Cancel, double-confirms, and blocks you from wiping the drive you booted from.</li>
+            <li><strong>6-step Rust disk installer + Hibernate:</strong> <code>hayato installer</code> (or headless <code>--clone</code>) checks your hardware, power, and disks before cloning the live OS onto internal storage with optional <code>resume=LABEL=hayato_swap</code> hibernate across all three bootloaders — defaults to Cancel, double-confirms, and blocks you from wiping the drive you booted from.</li>
             <li><strong>Encrypted system snapshots:</strong> <code>backup-system.sh</code> (with <code>pigz</code> + opt-in <code>BACKUP_ENCRYPT=gpg</code> AES-256) and <code>restore-system.sh</code> back up and restore a whole install without guesswork.</li>
             <li><strong>535+ live health checks:</strong> <code>check-core.sh</code>, <code>check-device.sh</code>, <code>check-desktop.sh</code>, and <code>check-system.sh</code> sanity-check the kernel, hardware, fonts, and desktop config.</li>
-            <li><strong>Hardened defaults (v0.7.1):</strong> no <code>NOPASSWD</code> sudo on installed systems, PGP-signed APT &amp; GitHub upgrades, per-device Connect capabilities with 6-digit SAS pairing, SSH off by default, <code>0700</code> home directories, loopback-only VNC, and SHA256-pinned binaries.</li>
+            <li><strong>Hardened defaults:</strong> no <code>NOPASSWD</code> sudo on installed systems, PGP-signed APT &amp; GitHub upgrades, per-device Connect capabilities with 6-digit SAS pairing, SSH off by default, <code>0700</code> home directories, loopback-only VNC, and SHA256-pinned binaries.</li>
           </ul>
         </article>
       </div>
@@ -1263,31 +1263,31 @@ footer {
   <section id="install" aria-labelledby="inst-h">
     <div class="wrap">
       <div class="sec-head">
-        <span class="kicker">RELEASE v0.7.1 · FLASH &amp; GO</span>
+        <span class="kicker">RELEASE v0.8.0 · FLASH &amp; GO</span>
         <h2 id="inst-h">Try it on USB/SD, then install to disk</h2>
-        <p>Grab the image for your board from <a href="https://github.com/Brunux/Hayato/releases/tag/v0.7.1">v0.7.1 Releases</a>, verify it with <code>SHA256SUMS</code>, flash it to a card or USB stick, and boot. When you're ready to keep it, <code>hayato installer</code> clones the running system straight onto internal storage.</p>
+        <p>Grab the image for your board from <a href="https://github.com/Brunux/Hayato/releases/tag/v0.8.0">v0.8.0 Releases</a>, verify it with <code>SHA256SUMS</code>, flash it to a card or USB stick, and boot. When you're ready to keep it, <code>hayato installer</code> clones the running system straight onto internal storage.</p>
       </div>
 
       <div class="install-grid">
         <div class="dl-card">
           <div class="dl-top"><code>google-asurada.img.xz</code><span class="dl-boot">depthcharge</span></div>
           <p>Google Hayato / Asurada (MediaTek MT8192) Chromebooks with tuned <code>7.2.7-mt81</code> kernel.</p>
-          <a href="https://github.com/Brunux/Hayato/releases/download/v0.7.1/google-asurada.img.xz">↓ Download image</a>
+          <a href="https://github.com/Brunux/Hayato/releases/download/v0.8.0/google-asurada.img.xz">↓ Download image</a>
         </div>
         <div class="dl-card">
           <div class="dl-top"><code>google-kukui.img.xz</code><span class="dl-boot">depthcharge</span></div>
           <p>Google Kukui / Lenovo IdeaPad Duet (MediaTek MT8183) Chromebooks with <code>7.2.7-mt81</code> kernel.</p>
-          <a href="https://github.com/Brunux/Hayato/releases/download/v0.7.1/google-kukui.img.xz">↓ Download image</a>
+          <a href="https://github.com/Brunux/Hayato/releases/download/v0.8.0/google-kukui.img.xz">↓ Download image</a>
         </div>
         <div class="dl-card">
           <div class="dl-top"><code>arm64-uefi.img.xz</code><span class="dl-boot">uefi · systemd-boot</span></div>
           <p>Generic ARM64 UEFI laptops/servers, QEMU/UTM/Parallels VMs, and Raspberry Pi 4/5 with EDK2 UEFI.</p>
-          <a href="https://github.com/Brunux/Hayato/releases/download/v0.7.1/arm64-uefi.img.xz">↓ Download image</a>
+          <a href="https://github.com/Brunux/Hayato/releases/download/v0.8.0/arm64-uefi.img.xz">↓ Download image</a>
         </div>
         <div class="dl-card">
           <div class="dl-top"><code>arm64-extlinux.img.xz</code><span class="dl-boot">extlinux · U-Boot</span></div>
           <p>U-Boot ARM64 SBCs (Rockchip, Allwinner, Amlogic, Pi U-Boot) with 1–16&nbsp;MiB reserved SPL gap.</p>
-          <a href="https://github.com/Brunux/Hayato/releases/download/v0.7.1/arm64-extlinux.img.xz">↓ Download image</a>
+          <a href="https://github.com/Brunux/Hayato/releases/download/v0.8.0/arm64-extlinux.img.xz">↓ Download image</a>
         </div>
       </div>
 
@@ -1341,7 +1341,7 @@ footer {
         <p><a href="https://github.com/Brunux/hayato-devices"><code>devices/</code></a> keeps kernels (<code>7.2.7-mt81</code> and mainline fragments), udev/keyd/IRQ tweaks, and per-board overlays neatly isolated.</p>
       </div>
       <dl class="facts">
-        <div><dt>Version</dt><dd><code>v0.7.1</code> · Debian <code>forky</code> (<code>arm64</code>)</dd></div>
+        <div><dt>Version</dt><dd><code>v0.8.0</code> · Debian <code>forky</code> (<code>arm64</code>)</dd></div>
         <div><dt>Targets</dt><dd><code>google-asurada</code> · <code>google-kukui</code> · <code>arm64-uefi</code> · <code>arm64-extlinux</code></dd></div>
         <div><dt>Kernels</dt><dd><code>7.2.7-mt81</code> (Chromebooks) · Debian <code>linux-image-arm64</code> (UEFI/SBC)</dd></div>
         <div><dt>Desktop</dt><dd><code>swayfx</code> · <code>waybar</code> · <code>foot</code> · <code>hayato</code> (Rust/Ratatui)</dd></div>
@@ -1362,7 +1362,7 @@ footer {
     </div>
     <ul class="foot-links">
       <li><a href="https://github.com/Brunux/Hayato">GitHub Umbrella Repo</a></li>
-      <li><a href="https://github.com/Brunux/Hayato/releases/tag/v0.7.1">Release v0.7.1 Images &amp; DEBs</a></li>
+      <li><a href="https://github.com/Brunux/Hayato/releases/tag/v0.8.0">Release v0.8.0 Images &amp; DEBs</a></li>
       <li><a href="https://github.com/Brunux/hayato-desktop/tree/main/uis/sway/files/usr/share/doc/hayato">User Manual (Chapters 01–12)</a></li>
       <li><a href="https://github.com/Brunux/hayato-core">hayato-core</a> · <a href="https://github.com/Brunux/hayato-desktop">hayato-desktop</a> · <a href="https://github.com/Brunux/hayato-devices">hayato-devices</a></li>
     </ul>
