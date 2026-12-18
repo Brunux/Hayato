@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hayato_ — Debian ARM64 for Chromebooks &amp; Mainline ARM64 · light. fast. fun.</title>
-<meta name="description" content="Hayato v0.8.0 is Debian (forky, arm64) for Google Hayato (MT8192) &amp; Kukui/Duet (MT8183) Chromebooks, ARM64 UEFI systems/VMs, Raspberry Pi 4/5, and U-Boot SBCs: a keyboard-first swayfx desktop with a pure-Rust hayato TUI suite, 9 built-in Cyberdeck games including /dev/zero multiplayer hacking raids, 190+ curated Software catalog apps, local Qwen3.5-0.8B/1.7B + MCP Quake agent console with voice dictation, Obsidian OLED Noir &amp; 17 synced themes, and ready-to-flash images.">
+<meta name="description" content="Hayato v0.8.0 is Debian (forky, arm64) for Google Hayato (MT8192) &amp; Kukui/Duet (MT8183) Chromebooks, ARM64 UEFI systems/VMs, Raspberry Pi 4/5, and U-Boot SBCs: a keyboard-first swayfx desktop with a pure-Rust hayato TUI suite, native GTK4 Filer, local Qwen3.5 + MCP Quake agent console, 9 built-in Cyberdeck games including /dev/zero, Steam depot downloader, 190+ curated Software catalog apps, and 17 synced themes including Obsidian OLED Noir.">
 <link rel="canonical" href="https://brunux.github.io/Hayato/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Brunux">
@@ -66,150 +66,149 @@
 @font-face { font-family: "JetBrains Mono"; src: url("fonts/JetBrainsMono-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
 @font-face { font-family: "Silkscreen"; src: url("fonts/Silkscreen-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
-/* ── Hayato Theme Tokens (live-switchable via ^T) ── */
+/* ── All 17 Authentic Hayato Themes (synced from hayato-theme/src/builtin/*.toml) ── */
 :root,
 [data-theme="tokyo-night"] {
-  --bg: #1a1b26;
-  --bg-deep: #16161e;
-  --surface: #24283b;
-  --surface-hi: #292e42;
-  --border: #3b4261;
-  --border-dim: #292e42;
-  --text: #c0caf5;
-  --body: #a9b1d6;
-  --muted: #565f89;
-  --accent: #7dcfff;
-  --accent-hi: #a4daff;
-  --cursor: #ff9e64;
-  --gold: #e0af68;
-  --ok: #9ece6a;
-  --danger: #f7768e;
-  --shadow: rgba(0, 0, 0, 0.45);
-  --nav-bg: rgba(22, 22, 30, 0.88);
+  --bg: #1a1b26; --bg-deep: #14151d; --surface: #1f2335; --surface-hi: #2d3246;
+  --border: #3f4254; --border-dim: #2e303f;
+  --text: #c0caf5; --body: #a9b2d8; --muted: #7a82a7;
+  --accent: #7dcfff; --accent-hi: #90cefc; --cursor: #ff9e64;
+  --gold: #e0af68; --ok: #9ece6a; --danger: #f7768e;
+  --shadow: rgba(0,0,0,0.48); --nav-bg: rgba(20,21,29,0.88);
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --wrap: 1180px;
+  --pixel: "Silkscreen", "JetBrains Mono", monospace;
+  --wrap: 1200px;
 }
-
 [data-theme="obsidian"] {
-  --bg: #000000;
-  --bg-deep: #000000;
-  --surface: #0a0a0a;
-  --surface-hi: #141414;
-  --border: #262626;
-  --border-dim: #1a1a1a;
-  --text: #fafafa;
-  --body: #d4d4d4;
-  --muted: #737373;
-  --accent: #38bdf8;
-  --accent-hi: #7dd3fc;
-  --cursor: #ffffff;
-  --gold: #e5e5e5;
-  --ok: #4ade80;
-  --danger: #f87171;
-  --shadow: rgba(0, 0, 0, 0.85);
-  --nav-bg: rgba(0, 0, 0, 0.92);
+  --bg: #000000; --bg-deep: #000000; --surface: #0a0a0a; --surface-hi: #141414;
+  --border: #262626; --border-dim: #1a1a1a;
+  --text: #fafafa; --body: #d4d4d4; --muted: #8a8a8a;
+  --accent: #38bdf8; --accent-hi: #7dd3fc; --cursor: #38bdf8;
+  --gold: #f59e0b; --ok: #22c55e; --danger: #ef4444;
+  --shadow: rgba(0,0,0,0); --nav-bg: rgba(0,0,0,0.92);
 }
-
 [data-theme="hackerman"] {
-  --bg: #0b0f10;
-  --bg-deep: #070a0b;
-  --surface: #12191c;
-  --surface-hi: #182328;
-  --border: #22443a;
-  --border-dim: #162a24;
-  --text: #d4f5e9;
-  --body: #9ad8c1;
-  --muted: #4c7a6b;
-  --accent: #00ff9c;
-  --accent-hi: #66ffc2;
-  --cursor: #00d4ff;
-  --gold: #a6ff00;
-  --ok: #00ff9c;
-  --danger: #ff4d6d;
-  --shadow: rgba(0, 0, 0, 0.65);
-  --nav-bg: rgba(7, 10, 11, 0.90);
+  --bg: #0b0c16; --bg-deep: #080911; --surface: #151828; --surface-hi: #272c3b;
+  --border: #394049; --border-dim: #242832;
+  --text: #ddf7ff; --body: #c0d6de; --muted: #8a98af;
+  --accent: #82fb9c; --accent-hi: #9bfab8; --cursor: #00d4ff;
+  --gold: #f3f99d; --ok: #82fb9c; --danger: #ff5c57;
+  --shadow: rgba(0,0,0,0.48); --nav-bg: rgba(8,9,17,0.88);
 }
-
-[data-theme="solarized"] {
-  --bg: #002b36;
-  --bg-deep: #001f27;
-  --surface: #073642;
-  --surface-hi: #0d4554;
-  --border: #1e4a55;
-  --border-dim: #0d3a46;
-  --text: #eee8d5;
-  --body: #93a1a1;
-  --muted: #657b83;
-  --accent: #2aa198;
-  --accent-hi: #48c9bf;
-  --cursor: #e8743b;
-  --gold: #b58900;
-  --ok: #859900;
-  --danger: #dc322f;
-  --shadow: rgba(0, 0, 0, 0.45);
-  --nav-bg: rgba(0, 31, 39, 0.90);
+[data-theme="omacon"] {
+  --bg: #130c2b; --bg-deep: #0e0921; --surface: #20153f; --surface-hi: #332550;
+  --border: #45365a; --border-dim: #2e2344;
+  --text: #f5caff; --body: #d5afe1; --muted: #9473b9;
+  --accent: #ff66ff; --accent-hi: #fc82ff; --cursor: #00ffff;
+  --gold: #ffd700; --ok: #00ffaa; --danger: #ff5588;
+  --shadow: rgba(0,0,0,0.48); --nav-bg: rgba(14,9,33,0.88);
 }
-
-[data-theme="gruvbox"] {
-  --bg: #282828;
-  --bg-deep: #1d2021;
-  --surface: #32302f;
-  --surface-hi: #3c3836;
-  --border: #504945;
-  --border-dim: #3c3836;
-  --text: #ebdbb2;
-  --body: #d5c4a1;
-  --muted: #928374;
-  --accent: #83a598;
-  --accent-hi: #a3c4b7;
-  --cursor: #fe8019;
-  --gold: #fabd2f;
-  --ok: #b8bb26;
-  --danger: #fb4934;
-  --shadow: rgba(0, 0, 0, 0.5);
-  --nav-bg: rgba(29, 32, 33, 0.90);
+[data-theme="lumon"] {
+  --bg: #16242d; --bg-deep: #111b22; --surface: #1b2d40; --surface-hi: #2c3e50;
+  --border: #415059; --border-dim: #2d3c45;
+  --text: #d9eef7; --body: #bed2db; --muted: #7a92a3;
+  --accent: #8bc9eb; --accent-hi: #a1d3ee; --cursor: #e5c07b;
+  --gold: #e5c07b; --ok: #6fb8e3; --danger: #e06c75;
+  --shadow: rgba(0,0,0,0.48); --nav-bg: rgba(17,27,34,0.88);
 }
-
+[data-theme="matte-black"] {
+  --bg: #0e0e10; --bg-deep: #0b0b0c; --surface: #18181b; --surface-hi: #2a2a2d;
+  --border: #3d3d3f; --border-dim: #28282a;
+  --text: #e4e4e7; --body: #c6c6c9; --muted: #94949a;
+  --accent: #a1a1aa; --accent-hi: #b4b4bb; --cursor: #eab308;
+  --gold: #eab308; --ok: #22c55e; --danger: #ef4444;
+  --shadow: rgba(0,0,0,0.48); --nav-bg: rgba(11,11,12,0.88);
+}
+[data-theme="catppuccin"] {
+  --bg: #1e1e2e; --bg-deep: #171723; --surface: #181825; --surface-hi: #282938;
+  --border: #44465a; --border-dim: #333446;
+  --text: #cdd6f4; --body: #b4bcd8; --muted: #8d92ab;
+  --accent: #cba6f7; --accent-hi: #ccb3f6; --cursor: #fab387;
+  --gold: #f9e2af; --ok: #a6e3a1; --danger: #f38ba8;
+  --shadow: rgba(0,0,0,0.48); --nav-bg: rgba(23,23,35,0.88);
+}
+[data-theme="dracula"] {
+  --bg: #282a36; --bg-deep: #1e2029; --surface: #343746; --surface-hi: #464855;
+  --border: #56575f; --border-dim: #41434d;
+  --text: #f8f8f2; --body: #dbdbd8; --muted: #a6aec7;
+  --accent: #bd93f9; --accent-hi: #ceaff7; --cursor: #ff79c6;
+  --gold: #f1fa8c; --ok: #50fa7b; --danger: #ff5555;
+  --shadow: rgba(0,0,0,0.48); --nav-bg: rgba(30,32,41,0.88);
+}
+[data-theme="kanagawa"] {
+  --bg: #1f1f28; --bg-deep: #18181e; --surface: #2a2a37; --surface-hi: #3a3a43;
+  --border: #494748; --border-dim: #36353a;
+  --text: #dcd7ba; --body: #c2bda6; --muted: #918f90;
+  --accent: #7e9cd8; --accent-hi: #98add0; --cursor: #ffa066;
+  --gold: #e6c384; --ok: #98bb6c; --danger: #cc756d;
+  --shadow: rgba(0,0,0,0.48); --nav-bg: rgba(24,24,30,0.88);
+}
 [data-theme="nord"] {
-  --bg: #2e3440;
-  --bg-deep: #242933;
-  --surface: #3b4252;
-  --surface-hi: #434c5e;
-  --border: #4c566a;
-  --border-dim: #3b4252;
-  --text: #eceff4;
-  --body: #d8dee9;
-  --muted: #7b88a1;
-  --accent: #88c0d0;
-  --accent-hi: #8fbcbb;
-  --cursor: #d08770;
-  --gold: #ebcb8b;
-  --ok: #a3be8c;
-  --danger: #bf616a;
-  --shadow: rgba(0, 0, 0, 0.45);
-  --nav-bg: rgba(36, 41, 51, 0.90);
+  --bg: #2e3440; --bg-deep: #232831; --surface: #3b4252; --surface-hi: #495060;
+  --border: #535965; --border-dim: #424854;
+  --text: #d8dee9; --body: #c0c6d1; --muted: #8b93a3;
+  --accent: #88c0d0; --accent-hi: #9ec8d7; --cursor: #d08770;
+  --gold: #ebcb8b; --ok: #a3be8c; --danger: #c88d96;
+  --shadow: rgba(0,0,0,0.48); --nav-bg: rgba(35,40,49,0.88);
 }
-
+[data-theme="one-dark"] {
+  --bg: #282c34; --bg-deep: #1e2128; --surface: #2c313a; --surface-hi: #373d46;
+  --border: #454953; --border-dim: #383c45;
+  --text: #abb2bf; --body: #999fac; --muted: #808794;
+  --accent: #61afef; --accent-hi: #76b0e2; --cursor: #d19a66;
+  --gold: #e5c07b; --ok: #98c379; --danger: #e06c75;
+  --shadow: rgba(0,0,0,0.48); --nav-bg: rgba(30,33,40,0.88);
+}
+[data-theme="rose-pine"] {
+  --bg: #191724; --bg-deep: #13111b; --surface: #1f1d2e; --surface-hi: #302e40;
+  --border: #454352; --border-dim: #312f3d;
+  --text: #e0def4; --body: #c4c2d7; --muted: #a19eb8;
+  --accent: #c4a7e7; --accent-hi: #ccb6eb; --cursor: #ebbcba;
+  --gold: #f6c177; --ok: #6e99b2; --danger: #eb6f92;
+  --shadow: rgba(0,0,0,0.48); --nav-bg: rgba(19,17,27,0.88);
+}
+[data-theme="gruvbox"] {
+  --bg: #282828; --bg-deep: #1e1e1e; --surface: #32302f; --surface-hi: #433f3b;
+  --border: #534f46; --border-dim: #3f3d39;
+  --text: #ebdbb2; --body: #d0c29f; --muted: #baab90;
+  --accent: #fabd2f; --accent-hi: #f6c554; --cursor: #fe8019;
+  --gold: #d79921; --ok: #98971a; --danger: #d76451;
+  --shadow: rgba(0,0,0,0.48); --nav-bg: rgba(30,30,30,0.88);
+}
+[data-theme="everforest"] {
+  --bg: #2d353b; --bg-deep: #22282d; --surface: #343f44; --surface-hi: #424b4d;
+  --border: #525553; --border-dim: #414648;
+  --text: #d3c6aa; --body: #bcb29a; --muted: #a2a28e;
+  --accent: #a7c080; --accent-hi: #b3c28c; --cursor: #e69875;
+  --gold: #dbbc7f; --ok: #a7c080; --danger: #e67e80;
+  --shadow: rgba(0,0,0,0.48); --nav-bg: rgba(34,40,45,0.88);
+}
+[data-theme="solarized"] {
+  --bg: #002b36; --bg-deep: #002129; --surface: #073642; --surface-hi: #14404b;
+  --border: #2aa198; --border-dim: #123943;
+  --text: #93a1a1; --body: #7e9092; --muted: #738589;
+  --accent: #2aa198; --accent-hi: #47a19b; --cursor: #e8743b;
+  --gold: #b58900; --ok: #859900; --danger: #c25957;
+  --shadow: rgba(0,0,0,0.48); --nav-bg: rgba(0,33,41,0.88);
+}
 [data-theme="catppuccin-latte"] {
-  --bg: #eff1f5;
-  --bg-deep: #e6e9ef;
-  --surface: #ffffff;
-  --surface-hi: #dce0e8;
-  --border: #bcc0cc;
-  --border-dim: #ccd0da;
-  --text: #4c4f69;
-  --body: #5c5f77;
-  --muted: #7c7f93;
-  --accent: #1e66f5;
-  --accent-hi: #04a5e5;
-  --cursor: #fe640b;
-  --gold: #df8e1d;
-  --ok: #40a02b;
-  --danger: #d20f39;
-  --shadow: rgba(76, 79, 105, 0.14);
-  --nav-bg: rgba(230, 233, 239, 0.90);
+  --bg: #eff1f5; --bg-deep: #e3e5e9; --surface: #e6e9ef; --surface-hi: #d8dbe3;
+  --border: #c5c7d1; --border-dim: #d8dae1;
+  --text: #4c4f69; --body: #5c5f77; --muted: #6c6f85;
+  --accent: #2e5ec4; --accent-hi: #365aab; --cursor: #c05d2c;
+  --gold: #956125; --ok: #2d7a1e; --danger: #d20f39;
+  --shadow: rgba(20,20,30,0.12); --nav-bg: rgba(227,229,233,0.92);
+}
+[data-theme="flexoki-light"] {
+  --bg: #fffcf0; --bg-deep: #f2efe4; --surface: #f2f0e5; --surface-hi: #dedcd2;
+  --border: #c1beb6; --border-dim: #dedbd0;
+  --text: #100f0f; --body: #282726; --muted: #6c6a65;
+  --accent: #205ea6; --accent-hi: #1c487c; --cursor: #bc5215;
+  --gold: #916700; --ok: #4b6600; --danger: #af3029;
+  --shadow: rgba(20,20,30,0.12); --nav-bg: rgba(242,239,228,0.92);
 }
 
+/* ── Base ── */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -219,23 +218,24 @@ body {
   background: var(--bg);
   color: var(--body);
   font-family: var(--mono);
-  font-size: 15px;
-  line-height: 1.65;
+  font-size: 14.5px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
-
-a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted transparent; transition: color 0.15s ease, border-color 0.15s ease; }
+a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted transparent; transition: color 0.14s ease, border-color 0.14s ease; }
 a:hover { color: var(--accent-hi); border-bottom-color: var(--accent-hi); }
 :focus-visible { outline: 2px solid var(--cursor); outline-offset: 2px; border-radius: 3px; }
 img { max-width: 100%; height: auto; display: block; }
 h1, h2, h3 { color: var(--text); margin: 0; line-height: 1.2; }
-h2 { font-size: clamp(22px, 3vw, 30px); font-weight: 800; letter-spacing: -0.03em; }
-h3 { font-size: 15px; font-weight: 700; }
+h2 { font-size: clamp(22px, 3vw, 31px); font-weight: 800; letter-spacing: -0.03em; }
+h3 { font-size: 14.5px; font-weight: 700; }
 p { margin: 0; }
 code, kbd, pre { font-family: var(--mono); }
 code { color: var(--accent); font-size: 0.92em; }
-
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--cursor); color: var(--bg-deep); padding: 6px 12px; font-weight: 700; z-index: 60; }
+.skip:focus { left: 8px; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 22px; }
 .cur { color: var(--cursor); }
 .gold { color: var(--gold); }
@@ -245,713 +245,586 @@ code { color: var(--accent); font-size: 0.92em; }
 @keyframes blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .blink { animation: none; } }
 
-.skip { position: absolute; left: -999px; top: 8px; background: var(--cursor); color: var(--bg-deep); padding: 6px 12px; font-weight: 700; z-index: 50; }
-.skip:focus { left: 8px; }
-
-/* ── Top Waybar-style Sticky Bar ── */
+/* ── Floating Waybar-Style Header ── */
 .bar-nav {
-  position: sticky;
-  top: 0;
-  z-index: 20;
+  position: sticky; top: 0; z-index: 30;
   background: var(--nav-bg);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-dim);
 }
 .bar-nav .wrap {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  min-height: 52px;
-  flex-wrap: wrap;
+  display: flex; align-items: center; gap: 14px;
+  min-height: 50px;
 }
 .brand-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--text);
-  font-weight: 800;
-  font-size: 16px;
-  letter-spacing: -0.03em;
-  border: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--text); font-weight: 800; font-size: 15px; letter-spacing: -0.03em; border: none; flex: none;
 }
 .brand-pill:hover { color: var(--text); border: none; }
 .brand-pill .mark {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 7px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  border-radius: 4px;
-  font-size: 14px;
+  display: inline-flex; align-items: center;
+  padding: 2px 7px; border: 1px solid var(--border);
+  background: var(--surface); border-radius: 4px; font-size: 13.5px;
 }
 .nav-links {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+  display: flex; align-items: center; gap: 4px;
+  list-style: none; margin: 0; padding: 0;
 }
 .nav-links a {
-  display: inline-block;
-  padding: 4px 9px;
-  font-size: 13px;
-  color: var(--muted);
-  border-radius: 4px;
-  border: 1px solid transparent;
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 9px; font-size: 12.5px; color: var(--muted);
+  border-radius: 4px; border: 1px solid transparent; white-space: nowrap;
 }
-.nav-links a:hover {
-  color: var(--text);
-  background: var(--surface);
-  border-color: var(--border-dim);
+.nav-links a .ws { color: var(--cursor); font-size: 11px; opacity: 0.7; }
+.nav-links a:hover, .nav-links a.active {
+  color: var(--text); background: var(--surface); border-color: var(--border);
 }
-.bar-right {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
+.nav-links a.active .ws { opacity: 1; }
+.bar-right { margin-left: auto; display: flex; align-items: center; gap: 8px; position: relative; }
 .theme-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 10px;
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  font-family: var(--mono);
-  font-size: 12.5px;
-  cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 10px; background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: 4px;
+  font-family: var(--mono); font-size: 12px; cursor: pointer;
+  transition: border-color 0.14s ease;
 }
 .theme-btn:hover { border-color: var(--accent); }
 .theme-btn .k { color: var(--cursor); font-weight: 700; }
-.theme-btn .sw { width: 9px; height: 9px; border-radius: 2px; background: linear-gradient(135deg, var(--gold), var(--accent)); }
+.theme-btn .sw { width: 10px; height: 10px; border-radius: 2px; background: linear-gradient(135deg, var(--gold), var(--accent)); border: 1px solid var(--border); }
+.theme-btn .cnt { color: var(--muted); font-size: 11px; }
 .ver-pill {
-  font-size: 12px;
-  color: var(--ok);
-  padding: 4px 8px;
-  border: 1px solid var(--border-dim);
-  background: var(--bg-deep);
-  border-radius: 4px;
+  font-family: var(--pixel); font-size: 11px;
+  color: var(--ok); padding: 5px 8px;
+  border: 1px solid var(--border); background: var(--bg-deep); border-radius: 4px;
+  white-space: nowrap;
 }
 .ver-pill:hover { border-color: var(--ok); color: var(--ok); }
 
-/* ── Terminal Window Frame (ASCII Box Aesthetic) ── */
+/* 17-Theme Palette Drawer */
+.theme-drawer {
+  position: absolute; top: calc(100% + 8px); right: 0; width: 320px; max-width: calc(100vw - 24px);
+  background: var(--bg-deep); border: 1px solid var(--border); border-radius: 6px;
+  box-shadow: 0 24px 60px var(--shadow); padding: 10px; z-index: 50;
+  display: none;
+}
+.theme-drawer.open { display: block; }
+[data-theme="obsidian"] .theme-drawer { box-shadow: none; }
+.td-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 2px 4px 8px; margin-bottom: 6px;
+  border-bottom: 1px solid var(--border-dim);
+  font-size: 11.5px; color: var(--muted);
+}
+.td-head strong { color: var(--text); }
+.td-grid {
+  display: grid; gap: 3px; max-height: 360px; overflow-y: auto; padding-right: 2px;
+}
+.td-item {
+  display: flex; align-items: center; gap: 9px; width: 100%;
+  padding: 6px 8px; border-radius: 4px; border: 1px solid transparent;
+  background: transparent; color: var(--body); font-family: var(--mono); font-size: 12px;
+  cursor: pointer; text-align: left;
+}
+.td-item:hover { background: var(--surface); color: var(--text); }
+.td-item.active { background: var(--surface-hi); border-color: var(--accent); color: var(--text); font-weight: 700; }
+.td-swatches { display: inline-flex; border: 1px solid var(--border); border-radius: 2px; overflow: hidden; flex: none; }
+.td-swatches i { display: block; width: 9px; height: 14px; }
+.td-badge {
+  margin-left: auto; font-size: 10px; padding: 1px 5px;
+  border: 1px solid var(--border-dim); border-radius: 3px; color: var(--muted); text-transform: uppercase;
+}
+.td-item.active .td-badge { color: var(--cursor); border-color: var(--cursor); }
+.td-foot {
+  margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--border-dim);
+  display: flex; justify-content: space-between; font-size: 11px; color: var(--muted);
+}
+
+/* ── Signature Terminal Frame ── */
 .term {
   background: var(--bg-deep);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 6px;
   overflow: hidden;
-  box-shadow: 0 20px 50px var(--shadow);
+  box-shadow: 0 20px 50px var(--shadow), inset 0 1px 0 color-mix(in srgb, var(--text) 6%, transparent);
 }
+[data-theme="obsidian"] .term { box-shadow: none; }
 .term-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 9px 14px;
-  background: var(--surface);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 8px 13px; background: var(--surface);
   border-bottom: 1px solid var(--border-dim);
-  font-size: 12.5px;
-  color: var(--muted);
-  flex-wrap: wrap;
+  font-size: 12px; color: var(--muted); flex-wrap: wrap;
 }
-.term-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--text);
-  font-weight: 700;
+.term-title { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font-weight: 700; }
+.term-title .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cursor); display: inline-block; }
+.term-meta { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Dot-Matrix Micro-Grid Backdrop on Signature Bands */
+.grid-bg {
+  background-image: radial-gradient(color-mix(in srgb, var(--border) 50%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
-.term-title .dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--cursor);
-  display: inline-block;
-}
-.term-meta { font-size: 12px; color: var(--muted); }
 
 /* ── Hero ── */
-.hero {
-  padding: 56px 0 68px;
-  border-bottom: 1px solid var(--border-dim);
-}
+.hero { padding: 52px 0 60px; border-bottom: 1px solid var(--border-dim); }
 .hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
-  gap: 36px;
-  align-items: center;
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 36px; align-items: center;
 }
 .status-line {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12.5px;
-  color: var(--accent);
-  background: var(--surface);
-  border: 1px solid var(--border-dim);
-  padding: 4px 11px;
-  border-radius: 4px;
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--accent); background: var(--surface);
+  border: 1px solid var(--border); padding: 4px 10px; border-radius: 4px;
 }
-.status-line .pulse {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--ok);
-}
+.status-line .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
 .pixel-logo {
-  margin: 22px 0 0;
-  font-size: clamp(10px, 1.7vw, 17px);
-  line-height: 1.05;
-  letter-spacing: 0;
-  color: var(--text);
-  user-select: none;
-  white-space: pre;
-  overflow-x: auto;
+  margin: 20px 0 0;
+  font-size: clamp(9.5px, 1.65vw, 16.5px); line-height: 1.05;
+  color: var(--text); user-select: none; white-space: pre; overflow-x: auto;
 }
 .pixel-logo .u { color: var(--cursor); }
 .pixel-logo .g { color: var(--accent); }
-.sr-only {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
-}
 .hero-lede {
-  margin-top: 22px;
-  font-size: clamp(17px, 2.1vw, 22px);
-  color: var(--text);
-  font-weight: 700;
-  line-height: 1.4;
+  margin-top: 20px; font-size: clamp(18px, 2.2vw, 23px);
+  color: var(--text); font-weight: 800; line-height: 1.35; letter-spacing: -0.02em;
 }
 .hero-lede em { font-style: normal; color: var(--gold); }
-.hero-sub {
-  margin-top: 14px;
-  color: var(--body);
-  font-size: 14.5px;
-  max-width: 58ch;
-}
-.cta-row {
-  margin-top: 26px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
+.hero-sub { margin-top: 12px; color: var(--body); font-size: 14px; max-width: 56ch; }
+.cta-row { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 9px; }
 .btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border-radius: 5px;
-  font-family: var(--mono);
-  font-size: 13.5px;
-  font-weight: 700;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-  cursor: pointer;
-  transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 15px; border-radius: 5px;
+  font-family: var(--mono); font-size: 13px; font-weight: 700;
+  border: 1px solid var(--border); border-bottom-width: 2px;
+  background: var(--surface); color: var(--text); cursor: pointer;
+  transition: transform 0.08s ease, border-color 0.14s ease, background-color 0.14s ease;
 }
 .btn:hover { transform: translateY(-1px); border-color: var(--accent); color: var(--text); }
-.btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--bg-deep);
-}
-.btn-primary:hover {
-  background: var(--accent-hi);
-  border-color: var(--accent-hi);
-  color: var(--bg-deep);
-}
-.targets-strip {
-  margin-top: 22px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  font-size: 12px;
-}
+.btn:active { transform: translateY(1px); border-bottom-width: 1px; }
+.btn-primary { background: var(--accent); border-color: var(--accent); border-bottom-color: color-mix(in srgb, var(--accent) 65%, #000); color: var(--bg-deep); }
+.btn-primary:hover { background: var(--accent-hi); border-color: var(--accent-hi); color: var(--bg-deep); }
+.targets-strip { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 7px; font-size: 11.5px; }
 .t-chip {
-  padding: 3px 8px;
-  background: var(--bg-deep);
-  border: 1px solid var(--border-dim);
-  border-radius: 4px;
-  color: var(--muted);
+  padding: 3px 8px; background: var(--bg-deep);
+  border: 1px solid var(--border-dim); border-radius: 4px; color: var(--muted);
 }
-.t-chip b { color: var(--text); font-weight: 700; }
+.t-chip b { color: var(--text); }
 
-/* Interactive Golden Eagle ASCII Stage */
-.eagle-stage {
-  display: flex;
-  flex-direction: column;
-}
-.eagle-controls {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
+/* Golden Eagle Stage */
+.eagle-controls { display: flex; gap: 5px; flex-wrap: wrap; }
 .eagle-btn {
-  padding: 2px 8px;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  background: var(--bg-deep);
-  color: var(--muted);
-  border: 1px solid var(--border-dim);
-  border-radius: 3px;
-  cursor: pointer;
+  padding: 2px 7px; font-family: var(--mono); font-size: 11px;
+  background: var(--bg-deep); color: var(--muted);
+  border: 1px solid var(--border-dim); border-radius: 3px; cursor: pointer;
 }
 .eagle-btn:hover { color: var(--text); border-color: var(--accent); }
 .eagle-btn[aria-pressed="true"] {
-  color: var(--bg-deep);
-  background: var(--gold);
-  border-color: var(--gold);
-  font-weight: 700;
+  color: var(--bg-deep); background: var(--gold); border-color: var(--gold); font-weight: 700;
 }
 .eagle-body {
-  padding: 18px 14px 16px;
-  display: grid;
-  place-items: center;
-  min-height: 330px;
-  background: radial-gradient(circle at 50% 42%, rgba(224, 175, 104, 0.07), transparent 68%), var(--bg-deep);
+  padding: 18px 12px; display: grid; place-items: center; min-height: 318px;
+  background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--gold) 9%, transparent), transparent 68%), var(--bg-deep);
 }
 .eagle-art {
-  margin: 0;
-  font-size: clamp(7.2px, 1.02vw, 10.6px);
-  line-height: 1.05;
-  white-space: pre;
-  user-select: none;
+  margin: 0; font-size: clamp(7px, 1vw, 10.4px); line-height: 1.05;
+  white-space: pre; user-select: none;
   background: linear-gradient(180deg, var(--accent) 0%, var(--cursor) 52%, var(--gold) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .eagle-foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 8px 14px;
-  border-top: 1px solid var(--border-dim);
-  background: var(--surface);
-  font-size: 12px;
-  color: var(--muted);
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 7px 13px; border-top: 1px solid var(--border-dim);
+  background: var(--surface); font-size: 11.5px; color: var(--muted); flex-wrap: wrap;
 }
 
 /* ── Section Layout ── */
-section { padding: 72px 0; }
+section { padding: 68px 0; }
 .alt { background: var(--bg-deep); border-top: 1px solid var(--border-dim); border-bottom: 1px solid var(--border-dim); }
-.sec-head { margin-bottom: 32px; max-width: 72ch; }
+.sec-head { margin-bottom: 26px; max-width: 74ch; }
+.sec-head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 24px; }
+.sec-head-row .sec-head { margin-bottom: 0; }
 .kicker {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--cursor);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 8px;
+  display: inline-block; font-size: 11.5px; font-weight: 700;
+  color: var(--cursor); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 7px;
 }
-.sec-head p { margin-top: 10px; color: var(--body); font-size: 14.5px; }
+.sec-head p { margin-top: 9px; color: var(--body); font-size: 14px; }
 
-/* ── Live Showcase GIFs ── */
-.demo-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-.demo-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 13px;
-  background: var(--surface);
-  color: var(--muted);
-  border: 1px solid var(--border-dim);
-  border-radius: 5px;
-  font-family: var(--mono);
-  font-size: 13px;
-  font-weight: 700;
+/* ── Live Showcase Stage (GIFs + Hi-Res Stills + Lightbox) ── */
+.mode-switch { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.mode-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 12px; border-radius: 4px;
+  background: var(--surface); color: var(--muted);
+  border: 1px solid var(--border); font-family: var(--mono); font-size: 12px; font-weight: 700;
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
 }
-.demo-tab:hover { color: var(--text); border-color: var(--accent); }
-.demo-tab[aria-selected="true"] {
-  color: var(--text);
-  border-color: var(--accent);
-  background: var(--surface-hi);
-}
-.demo-tab .idx { color: var(--cursor); font-size: 11.5px; }
-.demo-tab .cmd { color: var(--muted); font-weight: 400; font-size: 12px; }
-.demo-tab[aria-selected="true"] .cmd { color: var(--accent); }
+.mode-btn:hover { color: var(--text); border-color: var(--accent); }
+.mode-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg-deep); }
+.mode-btn .dot-rec { width: 7px; height: 7px; border-radius: 50%; background: var(--danger); }
+.mode-btn[aria-pressed="true"] .dot-rec { background: var(--bg-deep); }
 
-.demo-viewport {
-  position: relative;
-  background: #101118;
-  aspect-ratio: 1366 / 912;
-  overflow: hidden;
+.stage-viewport {
+  position: relative; background: #0f1018;
+  aspect-ratio: 1366 / 912; overflow: hidden; cursor: zoom-in;
 }
-.demo-viewport img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+.stage-viewport img { width: 100%; height: 100%; object-fit: contain; }
+.stage-zoom-pill {
+  position: absolute; bottom: 12px; right: 12px;
+  padding: 5px 10px; border-radius: 4px;
+  background: color-mix(in srgb, var(--bg-deep) 88%, transparent);
+  border: 1px solid var(--border); color: var(--text);
+  font-family: var(--mono); font-size: 11.5px; cursor: pointer;
+  backdrop-filter: blur(6px);
 }
-.demo-caption {
-  padding: 13px 16px;
-  border-top: 1px solid var(--border-dim);
+.stage-zoom-pill:hover { border-color: var(--accent); color: var(--accent); }
+.stage-bar {
+  padding: 12px 15px; border-top: 1px solid var(--border-dim);
   background: var(--surface);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-  font-size: 13.5px;
-  color: var(--body);
+  display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
 }
-.demo-caption strong { color: var(--text); }
-.demo-strip {
-  margin-top: 18px;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px;
+.stage-cap { font-size: 13px; color: var(--body); max-width: 72ch; }
+.stage-cap strong { color: var(--text); }
+.stage-actions { display: flex; align-items: center; gap: 7px; flex: none; }
+.cmd-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 4px 10px; border-radius: 4px;
+  background: var(--bg-deep); border: 1px solid var(--border);
+  color: var(--accent); font-family: var(--mono); font-size: 12px; cursor: pointer;
 }
+.cmd-pill:hover { border-color: var(--accent); }
+.cmd-pill .act { color: var(--muted); font-size: 11px; }
+.tag-ver {
+  display: inline-block; padding: 1px 6px; border-radius: 3px;
+  border: 1px solid var(--border); background: var(--bg-deep);
+  font-size: 10.5px; color: var(--ok); font-weight: 700;
+}
+.tag-ver.arch { color: var(--muted); }
+
+.filmstrip {
+  margin-top: 14px;
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(156px, 1fr);
+  gap: 10px; overflow-x: auto; padding-bottom: 6px;
+  scroll-snap-type: x mandatory;
+}
+.filmstrip::-webkit-scrollbar { height: 6px; }
+.filmstrip::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
 .thumb-card {
-  padding: 0;
-  background: var(--surface);
-  border: 1px solid var(--border-dim);
-  border-radius: 6px;
-  overflow: hidden;
-  cursor: pointer;
-  text-align: left;
-  font-family: var(--mono);
-  transition: border-color 0.15s ease, transform 0.12s ease;
+  scroll-snap-align: start; padding: 0;
+  background: var(--surface); border: 1px solid var(--border-dim); border-radius: 5px;
+  overflow: hidden; cursor: pointer; text-align: left; font-family: var(--mono);
+  transition: border-color 0.14s ease, transform 0.12s ease;
 }
 .thumb-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-.thumb-card.active { border-color: var(--cursor); }
+.thumb-card.active { border-color: var(--cursor); background: var(--surface-hi); }
 .thumb-card img { width: 100%; aspect-ratio: 1366 / 912; object-fit: cover; }
 .thumb-card .lbl {
-  display: block;
-  padding: 6px 8px;
-  font-size: 11.5px;
-  color: var(--text);
-  font-weight: 700;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding: 6px 8px; font-size: 11px; color: var(--text); font-weight: 700;
 }
+.thumb-card .lbl span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.thumb-card .kind { font-size: 9.5px; color: var(--muted); text-transform: uppercase; flex: none; }
+.thumb-card.active .kind { color: var(--cursor); }
 
-/* ── Metrics Strip ── */
 .stats-grid {
-  margin-top: 32px;
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 10px;
+  margin-top: 26px; display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px;
 }
 .stat-box {
-  padding: 14px 12px;
-  background: var(--surface);
-  border: 1px solid var(--border-dim);
-  border-radius: 6px;
-  text-align: center;
+  padding: 13px 10px; background: var(--surface);
+  border: 1px solid var(--border-dim); border-radius: 6px; text-align: center;
 }
-.stat-box .num {
-  display: block;
-  font-size: 22px;
-  font-weight: 800;
-  color: var(--accent);
-  line-height: 1.1;
-}
-.stat-box .lab {
-  display: block;
-  margin-top: 5px;
-  font-size: 11.5px;
-  color: var(--muted);
-}
+.stat-box .num { display: block; font-size: 22px; font-weight: 800; color: var(--accent); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat-box .lab { display: block; margin-top: 5px; font-size: 11px; color: var(--muted); }
 
-/* ── Comprehensive Feature Matrix ── */
-.feat-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 22px;
+/* ── The 20-Row Main Menu Studio (#features) ── */
+.menu-toolbar {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  align-items: center; justify-content: space-between; margin-bottom: 16px;
 }
-.filter-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
+.filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
 .f-pill {
-  padding: 5px 11px;
-  background: var(--surface);
-  color: var(--muted);
-  border: 1px solid var(--border-dim);
-  border-radius: 4px;
-  font-family: var(--mono);
-  font-size: 12.5px;
-  cursor: pointer;
+  padding: 5px 10px; background: var(--surface); color: var(--muted);
+  border: 1px solid var(--border-dim); border-radius: 4px;
+  font-family: var(--mono); font-size: 12px; cursor: pointer; white-space: nowrap;
 }
 .f-pill:hover { color: var(--text); border-color: var(--accent); }
 .f-pill[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--bg-deep);
-  border-color: var(--accent);
-  font-weight: 700;
+  background: var(--accent); color: var(--bg-deep); border-color: var(--accent); font-weight: 700;
 }
 .feat-search {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 10px;
-  background: var(--bg-deep);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  min-width: 240px;
+  display: flex; align-items: center; gap: 7px;
+  padding: 5px 10px; background: var(--bg-deep);
+  border: 1px solid var(--border); border-radius: 4px; min-width: 240px;
 }
 .feat-search span { color: var(--cursor); font-weight: 700; }
 .feat-search input {
-  background: transparent;
-  border: none;
-  color: var(--text);
-  font-family: var(--mono);
-  font-size: 13px;
-  width: 100%;
-  outline: none;
+  background: transparent; border: none; color: var(--text);
+  font-family: var(--mono); font-size: 12.5px; width: 100%; outline: none;
 }
 .feat-search input::placeholder { color: var(--muted); }
 
-.feat-groups {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+.studio-shell {
+  display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  min-height: 590px;
 }
-.feat-group {
-  background: var(--surface);
-  border: 1px solid var(--border-dim);
-  border-radius: 7px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
+.studio-list-pane {
+  border-right: 1px solid var(--border-dim);
+  display: flex; flex-direction: column; min-width: 0;
+  max-height: 670px; overflow-y: auto; padding: 10px 10px 12px;
 }
-.feat-group.hidden { display: none; }
-.feat-group.span-all { grid-column: 1 / -1; }
-.fg-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.studio-list-pane:focus { outline: none; }
+.studio-list-pane::-webkit-scrollbar { width: 6px; }
+.studio-list-pane::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+.menu-group-hd {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 9px 8px 4px; font-size: 11px; font-weight: 700;
+  letter-spacing: 0.07em; text-transform: uppercase; color: var(--gold);
+}
+.menu-group-hd:first-child { padding-top: 2px; }
+.menu-group-hd span:last-child { color: var(--muted); font-weight: 400; }
+.menu-row {
+  display: grid; grid-template-columns: 20px minmax(92px, auto) minmax(0, 1fr) auto;
+  align-items: center; gap: 9px; width: 100%;
+  padding: 7px 9px; border-radius: 4px;
+  border: 1px solid transparent; border-left: 3px solid transparent;
+  background: transparent; color: var(--body);
+  font-family: var(--mono); font-size: 12.5px;
+  text-align: left; cursor: pointer;
+}
+.menu-row:hover { background: var(--surface); color: var(--text); }
+.menu-row.active {
+  background: var(--surface-hi); color: var(--text);
+  border-color: var(--border-dim); border-left-color: var(--accent);
+}
+.menu-row .chev { color: var(--cursor); font-weight: 800; opacity: 0; }
+.menu-row.active .chev { opacity: 1; }
+.menu-row .r-label { color: var(--text); font-weight: 700; white-space: nowrap; }
+.menu-row .r-sub { color: var(--muted); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu-row .r-idx { color: var(--muted); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.menu-row.active .r-idx { color: var(--accent); }
+.menu-row.flash { border-left-color: var(--cursor); background: color-mix(in srgb, var(--cursor) 14%, var(--surface-hi)); }
+.menu-empty { padding: 32px 16px; text-align: center; color: var(--muted); font-size: 13px; }
+.menu-empty button { margin-top: 10px; }
+
+/* Right Inspector Pane */
+.studio-inspector {
+  display: flex; flex-direction: column; min-width: 0;
+  padding: 16px 18px 18px; gap: 14px; background: var(--bg-deep);
+}
+.insp-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.insp-eyebrow { font-size: 11px; color: var(--gold); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700; }
+.insp-title { font-size: 21px; font-weight: 800; color: var(--text); margin-top: 2px; letter-spacing: -0.02em; }
+.insp-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.insp-shot {
+  position: relative; border: 1px solid var(--border); border-radius: 5px;
+  overflow: hidden; background: #0f1018; aspect-ratio: 1366 / 912; cursor: zoom-in;
+}
+.insp-shot img { width: 100%; height: 100%; object-fit: cover; }
+.insp-shot .shot-badge {
+  position: absolute; top: 8px; left: 8px;
+  padding: 2px 7px; border-radius: 3px;
+  background: color-mix(in srgb, var(--bg-deep) 88%, transparent);
+  border: 1px solid var(--border); color: var(--accent);
+  font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+}
+.insp-desc { font-size: 13.5px; color: var(--body); line-height: 1.6; }
+.insp-meta {
+  display: grid; gap: 10px; padding: 12px; border-radius: 5px;
+  background: var(--surface); border: 1px solid var(--border-dim);
+}
+.insp-cmd-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.insp-cmd { font-size: 13px; color: var(--accent); font-weight: 700; }
+.insp-cmd::before { content: "$ "; color: var(--cursor); }
+.insp-keys { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+.insp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.insp-chip {
+  padding: 2px 8px; border-radius: 3px;
+  background: var(--bg-deep); border: 1px solid var(--border-dim);
+  color: var(--text); font-size: 11.5px;
+}
+
+.studio-keybar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 7px 14px; background: var(--surface);
+  border-top: 1px solid var(--border-dim); font-size: 11.5px; color: var(--muted);
+  white-space: nowrap; overflow: hidden;
+}
+.studio-keybar .kh { display: inline-flex; gap: 12px; overflow: hidden; text-overflow: ellipsis; }
+.studio-keybar b { color: var(--text); }
+.studio-keybar .k-end { flex: none; color: var(--accent); }
+
+/* Mobile Accordion Inside Studio */
+.mob-card-detail {
+  display: none; grid-column: 1 / -1; margin-top: 8px; padding: 12px;
+  background: var(--bg-deep); border: 1px solid var(--border); border-radius: 5px;
   gap: 10px;
-  padding: 11px 16px;
-  background: var(--bg-deep);
-  border-bottom: 1px solid var(--border-dim);
 }
-.fg-head h3 { font-size: 14px; color: var(--text); }
-.fg-tag { font-size: 11.5px; color: var(--gold); }
-.fg-list {
-  list-style: none;
-  margin: 0;
-  padding: 12px 16px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.fg-list li {
-  position: relative;
-  padding-left: 16px;
-  font-size: 13.5px;
-  color: var(--body);
-  line-height: 1.55;
-}
-.fg-list li.hidden { display: none; }
-.fg-list li::before {
-  content: "›";
-  position: absolute;
-  left: 0;
-  top: 0;
-  color: var(--cursor);
-  font-weight: 800;
-}
-.fg-list strong { color: var(--text); }
-.feat-empty {
-  display: none;
-  padding: 24px;
-  text-align: center;
-  background: var(--surface);
-  border: 1px dashed var(--border);
-  border-radius: 7px;
-  color: var(--muted);
-  font-size: 13.5px;
-}
-.feat-empty.show { display: block; }
 
 /* ── Keybindings ── */
 .keys-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 32px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 28px;
 }
 .key-row {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 10px 0;
-  border-bottom: 1px dashed var(--border-dim);
-  font-size: 13.5px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 10px; border: 1px solid transparent; border-bottom: 1px dashed var(--border-dim);
+  border-radius: 4px; font-size: 13px; background: transparent; color: var(--body);
+  font-family: var(--mono); text-align: left; width: 100%; cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
 }
-.combo { display: flex; gap: 5px; min-width: 195px; flex-wrap: wrap; flex: none; }
+.key-row:hover { background: var(--surface); border-color: var(--border); color: var(--text); }
+.key-row:hover .k-jump { color: var(--cursor); opacity: 1; }
+.key-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.combo { display: flex; gap: 4px; min-width: 170px; flex-wrap: wrap; flex: none; }
+.k-jump { font-size: 11px; color: var(--muted); opacity: 0.7; white-space: nowrap; flex: none; }
 kbd {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2px 8px;
-  min-width: 28px;
-  height: 26px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-bottom-width: 2px;
-  border-radius: 4px;
-  color: var(--text);
-  font-size: 12px;
-  font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 2px 7px; min-width: 26px; height: 24px;
+  background: var(--surface); border: 1px solid var(--border); border-bottom-width: 2px;
+  border-radius: 4px; color: var(--text); font-size: 11.5px; font-weight: 700;
 }
 kbd.hot { border-color: var(--accent); color: var(--accent); }
 
-/* ── Install & APT ── */
+/* ── Target-Locked Install Flow ── */
 .install-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  margin-bottom: 24px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px;
 }
 .dl-card {
-  background: var(--surface);
-  border: 1px solid var(--border-dim);
-  border-radius: 7px;
-  padding: 16px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  background: var(--surface); border: 1px solid var(--border-dim); border-radius: 6px;
+  padding: 14px; display: flex; flex-direction: column; gap: 7px; cursor: pointer; text-align: left;
+  font-family: var(--mono); transition: border-color 0.14s ease, background-color 0.14s ease;
 }
-.dl-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
+.dl-card:hover { border-color: var(--accent); }
+.dl-card[aria-pressed="true"] {
+  border-color: var(--accent); background: var(--surface-hi);
+  box-shadow: inset 0 2px 0 var(--accent);
 }
-.dl-top code { font-weight: 700; font-size: 14px; color: var(--gold); }
-.dl-boot { font-size: 11.5px; color: var(--accent); padding: 2px 7px; border: 1px solid var(--border); border-radius: 3px; background: var(--bg-deep); }
-.dl-card p { font-size: 13px; color: var(--body); }
+.dl-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+.dl-top code { font-weight: 700; font-size: 12.5px; color: var(--gold); }
+.dl-boot {
+  font-size: 10px; color: var(--accent); padding: 1px 6px;
+  border: 1px solid var(--border); border-radius: 3px; background: var(--bg-deep);
+}
+.dl-card p { font-size: 12px; color: var(--body); line-height: 1.5; }
+.dl-card a { margin-top: auto; font-size: 12px; font-weight: 700; align-self: flex-start; }
 
-.steps { display: grid; gap: 16px; }
+.steps { display: grid; gap: 14px; }
 .step-box {
-  background: var(--surface);
-  border: 1px solid var(--border-dim);
-  border-radius: 7px;
-  padding: 16px 18px;
+  background: var(--surface); border: 1px solid var(--border-dim); border-radius: 6px; padding: 15px 17px;
 }
-.step-box h3 { color: var(--text); font-size: 14.5px; margin-bottom: 8px; }
+.step-box h3 { color: var(--text); font-size: 14px; margin-bottom: 6px; }
 .step-box h3 span { color: var(--cursor); margin-right: 6px; }
-.step-box p { font-size: 13.5px; color: var(--body); }
+.step-box p { font-size: 13px; color: var(--body); }
 .code-blk {
-  position: relative;
-  margin-top: 10px;
-  background: var(--bg-deep);
-  border: 1px solid var(--border);
-  border-radius: 5px;
+  position: relative; margin-top: 9px;
+  background: var(--bg-deep); border: 1px solid var(--border); border-radius: 5px;
 }
 .code-blk pre {
-  margin: 0;
-  padding: 12px 74px 12px 14px;
-  overflow-x: auto;
-  font-size: 13px;
-  color: var(--text);
-  line-height: 1.55;
+  margin: 0; padding: 11px 72px 11px 13px;
+  overflow-x: auto; font-size: 12.5px; color: var(--text); line-height: 1.55;
 }
 .code-blk .p { color: var(--cursor); user-select: none; }
 .code-blk .c { color: var(--muted); }
 .copy-btn {
-  position: absolute;
-  top: 7px;
-  right: 7px;
-  padding: 3px 9px;
-  background: var(--surface);
-  color: var(--muted);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  cursor: pointer;
+  position: absolute; top: 7px; right: 7px;
+  padding: 3px 9px; background: var(--surface); color: var(--muted);
+  border: 1px solid var(--border); border-radius: 4px;
+  font-family: var(--mono); font-size: 11px; cursor: pointer;
 }
 .copy-btn:hover { color: var(--text); border-color: var(--accent); }
-
 .warn-box {
-  margin-top: 20px;
-  padding: 14px 16px;
-  border-radius: 6px;
+  margin-top: 18px; padding: 13px 15px; border-radius: 5px;
   border: 1px solid var(--cursor);
-  background: rgba(255, 158, 100, 0.08);
-  font-size: 13.5px;
-  color: var(--body);
+  background: color-mix(in srgb, var(--cursor) 9%, transparent);
+  font-size: 13px; color: var(--body);
 }
 .warn-box strong { color: var(--cursor); }
 
-/* ── Under the hood ── */
+/* ── Under the Hood ── */
 .hood-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 36px;
-  align-items: start;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: start;
 }
-.prose p + p { margin-top: 14px; }
-.prose p { font-size: 14px; color: var(--body); }
-.prose strong { color: var(--text); }
-.facts {
-  margin: 0;
-  border-top: 1px solid var(--border-dim);
-}
+.prose p + p { margin-top: 12px; }
+.prose p { font-size: 13.5px; color: var(--body); }
+.facts { margin: 0; border-top: 1px solid var(--border-dim); }
 .facts div {
-  display: grid;
-  grid-template-columns: 135px minmax(0, 1fr);
-  gap: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border-dim);
-  font-size: 13.5px;
+  display: grid; grid-template-columns: 145px minmax(0, 1fr); gap: 12px;
+  padding: 9px 0; border-bottom: 1px solid var(--border-dim); font-size: 13px;
 }
 .facts dt { color: var(--gold); font-weight: 700; }
 .facts dd { margin: 0; color: var(--body); }
 
 /* ── Footer ── */
-footer {
-  padding: 52px 0 44px;
-  border-top: 1px solid var(--border-dim);
-  background: var(--bg-deep);
-}
-.foot-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 28px;
-  align-items: flex-start;
-}
+footer { padding: 48px 0 40px; border-top: 1px solid var(--border-dim); background: var(--bg-deep); }
+.foot-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 26px; align-items: flex-start; }
 .foot-brand { font-size: 26px; font-weight: 800; color: var(--text); letter-spacing: -0.04em; }
-.arcade { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
-.play { font-family: "Silkscreen", var(--mono); color: var(--cursor); font-size: 1.25em; margin: 0 3px; }
-.etym { margin-top: 10px; max-width: 44ch; font-size: 13px; color: var(--muted); }
-.foot-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 13.5px; }
+.arcade { margin-top: 10px; font-size: 13px; color: var(--muted); }
+.play { font-family: var(--pixel); color: var(--cursor); font-size: 1.15em; margin: 0 3px; }
+.etym { margin-top: 9px; max-width: 44ch; font-size: 12.5px; color: var(--muted); }
+.foot-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 13px; }
+
+/* ── Native Zero-CDN Lightbox <dialog> ── */
+dialog.lightbox {
+  padding: 0; border: 1px solid var(--border); border-radius: 7px;
+  background: var(--bg-deep); color: var(--text);
+  width: min(1220px, 95vw); max-height: 94vh;
+  box-shadow: 0 32px 90px rgba(0,0,0,0.72);
+  overflow: hidden;
+}
+dialog.lightbox::backdrop {
+  background: color-mix(in srgb, var(--bg-deep) 88%, transparent);
+  backdrop-filter: blur(8px);
+}
+dialog.lightbox[open] { display: flex; flex-direction: column; }
+.lb-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 9px 14px; background: var(--surface); border-bottom: 1px solid var(--border-dim);
+  flex-wrap: wrap; font-size: 12.5px;
+}
+.lb-controls { display: flex; align-items: center; gap: 6px; }
+.lb-btn {
+  padding: 4px 9px; border-radius: 4px;
+  background: var(--bg-deep); color: var(--text);
+  border: 1px solid var(--border); font-family: var(--mono); font-size: 11.5px; cursor: pointer;
+}
+.lb-btn:hover { border-color: var(--accent); color: var(--accent); }
+.lb-stage {
+  flex: 1; min-height: 0; overflow: auto;
+  display: grid; place-items: center; background: #0d0e15; padding: 10px;
+}
+.lb-stage img { max-width: 100%; max-height: 72vh; object-fit: contain; border-radius: 3px; }
+.lb-stage.zoom-1x img { max-width: none; max-height: none; width: auto; height: auto; }
+.lb-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 9px 14px; background: var(--surface); border-top: 1px solid var(--border-dim);
+  font-size: 12.5px; color: var(--body); flex-wrap: wrap;
+}
+.lb-foot strong { color: var(--text); }
 
 /* ── Responsive ── */
-@media (max-width: 960px) {
-  .hero-grid, .feat-groups, .keys-grid, .install-grid, .hood-grid { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 1020px) {
+  .install-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .demo-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (max-width: 620px) {
+@media (max-width: 880px) {
+  .hero-grid, .keys-grid, .hood-grid { grid-template-columns: minmax(0, 1fr); }
+  .studio-shell { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .studio-list-pane { border-right: none; max-height: none; }
+  .studio-inspector { display: none; }
+  .menu-row { min-height: 44px; grid-template-columns: 18px minmax(88px, auto) minmax(0, 1fr) auto; }
+  .menu-row.active .mob-card-detail { display: flex; flex-direction: column; }
   .nav-links { display: none; }
+}
+@media (max-width: 600px) {
+  .install-grid { grid-template-columns: minmax(0, 1fr); }
   .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .demo-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .combo { min-width: 0; }
   .key-row { flex-direction: column; align-items: flex-start; gap: 6px; }
-  .facts div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  section { padding: 52px 0; }
+  .facts div { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  section { padding: 48px 0; }
+  .feat-search { width: 100%; min-width: 0; }
 }
 </style>
 </head>
@@ -966,20 +839,26 @@ footer {
     </a>
     <nav aria-label="Primary">
       <ul class="nav-links">
-        <li><a href="#demos">[demos]</a></li>
-        <li><a href="#features">[features]</a></li>
-        <li><a href="#keys">[keys]</a></li>
-        <li><a href="#install">[install]</a></li>
-        <li><a href="#hood">[architecture]</a></li>
-        <li><a href="https://github.com/Brunux/Hayato">[github]</a></li>
+        <li><a href="#demos" data-spy="demos"><span class="ws">1</span>stage</a></li>
+        <li><a href="#features" data-spy="features"><span class="ws">2</span>menu</a></li>
+        <li><a href="#keys" data-spy="keys"><span class="ws">3</span>keys</a></li>
+        <li><a href="#install" data-spy="install"><span class="ws">4</span>flash</a></li>
+        <li><a href="#hood" data-spy="hood"><span class="ws">5</span>stack</a></li>
+        <li><a href="https://github.com/Brunux/Hayato"><span class="ws">&gt;</span>github</a></li>
       </ul>
     </nav>
     <div class="bar-right">
-      <button class="theme-btn" id="theme-cycle" type="button" title="Cycle theme (press t)">
+      <button class="theme-btn" id="theme-toggle" type="button" aria-expanded="false" aria-controls="theme-drawer" title="Open 17-theme drawer (Shift+T) or press t to cycle">
         <span class="k">^T</span>
         <span class="sw" aria-hidden="true"></span>
         <span id="theme-name">tokyo-night</span>
+        <span class="cnt">17</span>
       </button>
+      <div class="theme-drawer" id="theme-drawer" role="region" aria-label="Live Hayato themes">
+        <div class="td-head"><strong>Hayato · 17 Palettes</strong><span>live preview</span></div>
+        <div class="td-grid" id="theme-grid"></div>
+        <div class="td-foot"><span>press <b>t</b> to cycle</span><span><b>Esc</b> close</span></div>
+      </div>
       <a class="ver-pill" href="https://github.com/Brunux/Hayato/releases/tag/v0.8.0">v0.8.0</a>
     </div>
   </div>
@@ -987,7 +866,7 @@ footer {
 
 <main id="main">
   <!-- ════════ HERO ════════ -->
-  <section class="hero" id="top">
+  <section class="hero grid-bg" id="top">
     <div class="wrap hero-grid">
       <div>
         <span class="status-line"><span class="pulse" aria-hidden="true"></span>v0.8.0 · debian forky · arm64 · 4 targets</span>
@@ -996,24 +875,24 @@ footer {
 █▄▄▄█  ▀▀▀▄ █   █  ▀▀▀▄ ▀▀█▀▀ ▄▀▀▀▄  
 █   █ ▄▀▀▀█ ▀▄▄▄█ ▄▀▀▀█   █   █   █  
 ▀   ▀  ▀▀▀▀  ▄▄▄▀  ▀▀▀▀    ▀▀  ▀▀▀  <span class="u blink">▀▀▀▀</span></pre>
-        <p class="hero-lede">Real Debian arm64 for Chromebooks &amp; ARM64 boards.<br>Keyboard first. <em>Light. Fast. Fun.</em></p>
-        <p class="hero-sub">Built to turn 4&nbsp;GB ARM Chromebooks, SBCs, and VMs into snappy daily drivers. Plain Debian <code>forky</code> underneath, a <code>swayfx</code> desktop on top, and one Rust binary (<code>hayato</code>) that handles the unified hubs, local Qwen + MCP Quake agent console, login screen, 17 themes (including Obsidian OLED Noir), Golden Eagle screensavers, games, and disk installer.</p>
+        <p class="hero-lede">Real Debian arm64. Keyboard first.<br><em>Light. Fast. Fun.</em></p>
+        <p class="hero-sub">Plain Debian <code>forky</code> under a crisp <code>swayfx</code> desktop, driven by one pure-Rust binary (<code>hayato</code>), a native GTK4 file manager (<code>hayato-filer</code>), an on-device Qwen + MCP Quake console, 9 built-in Cyberdeck games including <code>/dev/zero</code>, and 17 live-synced themes built for 4&nbsp;GB Chromebooks, SBCs, and VMs.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/Brunux/Hayato/releases/tag/v0.8.0">↓ Grab v0.8.0</a>
-          <a class="btn" href="#demos">▸ See it live</a>
-          <a class="btn" href="#features">≡ Everything inside</a>
+          <a class="btn" href="#features">≡ Try the 20-row menu</a>
+          <a class="btn" href="#demos">▸ Live stage</a>
           <a class="btn" href="https://github.com/Brunux/Hayato">&lt;/&gt; GitHub</a>
         </div>
         <div class="targets-strip">
           <span class="t-chip"><b>google-asurada</b> MT8192</span>
           <span class="t-chip"><b>google-kukui</b> MT8183</span>
-          <span class="t-chip"><b>arm64-uefi</b> VMs / RPi / Laptops</span>
+          <span class="t-chip"><b>arm64-uefi</b> VMs / RPi</span>
           <span class="t-chip"><b>arm64-extlinux</b> U-Boot SBCs</span>
         </div>
       </div>
 
-      <!-- Interactive Golden Eagle ASCII Mascot Frame -->
-      <div class="term eagle-stage">
+      <!-- Interactive Golden Eagle ASCII Stage -->
+      <div class="term">
         <div class="term-head">
           <span class="term-title"><span class="dot" aria-hidden="true"></span>hayato-screensaver</span>
           <div class="eagle-controls" role="group" aria-label="Switch Golden Eagle ASCII pose">
@@ -1033,288 +912,131 @@ footer {
     </div>
   </section>
 
-  <!-- ════════ LIVE SHOWCASE GIFS ════════ -->
+  <!-- ════════ CUSTOM TOOLS LIVE STAGE ════════ -->
   <section class="alt" id="demos" aria-labelledby="demos-h">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="kicker">RECORDED LIVE ON A GOOGLE HAYATO · v0.7.1</span>
-        <h2 id="demos-h">See it running for real</h2>
-        <p>No mockups or renders here — every GIF below was recorded straight off my 4&nbsp;GB Google Hayato (MT8192) running <code>swayfx</code> and <code>hayato</code>. Click around to see the login screen, Golden Eagle screensavers, live theme picker, root menu, and games shelf.</p>
-      </div>
-
-      <div class="demo-tabs" role="tablist" aria-label="Live Hayato desktop demos">
-        <button class="demo-tab" type="button" role="tab" aria-selected="true"
-          data-idx="0"
-          data-src="demos/greeter.gif"
-          data-title="hayato-greeter · greetd IPC"
-          data-cmd="F4 / ^T theme · ^Z sleep · ^R reboot · ^P power"
-          data-cap="<strong>The login screen:</strong> a clean pixel <code>Hayato_</code> banner with a subtle glitch pulse, user pills, blinking block cursor, a quiet bottom-right clock, and live <code>F4</code> theme switching right before you even log in.">
-          <span class="idx">01</span> Greeter <span class="cmd">greetd</span>
-        </button>
-        <button class="demo-tab" type="button" role="tab" aria-selected="false"
-          data-idx="1"
-          data-src="demos/screensaver.gif"
-          data-title="hayato-screensaver · Golden Eagle"
-          data-cmd="tte wipe/decrypt/beams · gold → amber → cyan"
-          data-cap="<strong>Golden Eagle screensavers:</strong> three 2×2 pixel-block Golden Eagles (Crest, Dive, and Head) that animate with <code>tte</code> terminal effects in a gold-to-cyan gradient while the laptop is idle.">
-          <span class="idx">02</span> Screensaver <span class="cmd">tte</span>
-        </button>
-        <button class="demo-tab" type="button" role="tab" aria-selected="false"
-          data-idx="2"
-          data-src="demos/themes.gif"
-          data-title="hayato menu theme · 17 palettes"
-          data-cmd="Alt+Ctrl+T · 15 synced surfaces"
-          data-cap="<strong>17 themes, one click:</strong> preview Obsidian OLED Noir, Tokyo Night, wallpapers, Waybar, ANSI colors, and contrast scores live — hit Enter and Sway, Waybar, <code>foot</code>, notifications, lock screen, and greeter all switch together.">
-          <span class="idx">03</span> 17 Themes <span class="cmd">Alt+Ctrl+T</span>
-        </button>
-        <button class="demo-tab" type="button" role="tab" aria-selected="false"
-          data-idx="3"
-          data-src="demos/menu.gif"
-          data-title="hayato menu · 52 commands"
-          data-cmd="Alt+Space · 117 verified glyphs"
-          data-cap="<strong>The root menu:</strong> hit <code>Alt+Space</code> and start typing. 52 commands in one floating Rust TUI with 117 crisp Nerd Font icons (no broken tofu boxes anywhere).">
-          <span class="idx">04</span> Root Menu <span class="cmd">Alt+Space</span>
-        </button>
-        <button class="demo-tab" type="button" role="tab" aria-selected="false"
-          data-idx="4"
-          data-src="demos/games.gif"
-          data-title="hayato menu games · Retro + HTML"
-          data-cmd="RetroArch + WebKitGTK · gamepad ready"
-          data-cap="<strong>Games shelf:</strong> retro ROMs from <code>~/Games</code> (FBNeo &amp; N64) right next to local HTML games (Snake is already built in). Even without cover art it draws pixel cartridge art from the title, and works with a controller.">
-          <span class="idx">05</span> Games <span class="cmd">hayato-games</span>
-        </button>
+      <div class="sec-head-row">
+        <div class="sec-head">
+          <span class="kicker">RECORDED LIVE ON A GOOGLE HAYATO (MT8192) · v0.8.0</span>
+          <h2 id="demos-h">Real hardware. Custom tools. Zero mockups.</h2>
+          <p>Every GIF and screenshot below came straight off a 4&nbsp;GB Chromebook running Hayato <code>v0.8.0</code>. Switch between animated loops and crisp <code>1366×912</code> stills, or click the frame to inspect full size.</p>
+        </div>
+        <div class="mode-switch" role="group" aria-label="Showcase media mode">
+          <button class="mode-btn" type="button" data-mode="gif" aria-pressed="true"><span class="dot-rec" aria-hidden="true"></span>Live GIFs (<span id="gif-count">9</span>)</button>
+          <button class="mode-btn" type="button" data-mode="png" aria-pressed="false">Hi-Res Stills (<span id="png-count">21</span>)</button>
+        </div>
       </div>
 
       <div class="term">
         <div class="term-head">
-          <span class="term-title"><span class="dot" aria-hidden="true"></span><span id="demo-title">hayato-greeter · greetd IPC</span></span>
-          <span class="term-meta" id="demo-cmd">F4 / ^T theme · ^Z sleep · ^R reboot · ^P power</span>
+          <span class="term-title"><span class="dot" aria-hidden="true"></span><span id="stage-title">Hayato · Root Menu &amp; One Search</span></span>
+          <span class="term-meta"><span id="stage-meta">Alt+Space · 1140×740 Studio</span> &nbsp;<span class="tag-ver" id="stage-ver">v0.8.0</span></span>
         </div>
-        <div class="demo-viewport">
-          <img id="demo-img" src="demos/greeter.gif" width="900" height="601" alt="Live recording of Hayato desktop">
+        <div class="stage-viewport" id="stage-viewport" role="button" tabindex="0" aria-label="Open screenshot fullscreen in lightbox">
+          <img id="stage-img" src="demos/menu.gif" width="900" height="601" fetchpriority="high" alt="Live recording of Hayato v0.8.0 Root Menu">
+          <button class="stage-zoom-pill" id="stage-zoom-btn" type="button">⤢ Inspect fullscreen [f]</button>
         </div>
-        <div class="demo-caption">
-          <span id="demo-cap"><strong>The login screen:</strong> a clean pixel <code>Hayato_</code> banner with a subtle glitch pulse, user pills, blinking block cursor, a quiet bottom-right clock, and live <code>F4</code> theme switching right before you even log in.</span>
+        <div class="stage-bar">
+          <div class="stage-cap" id="stage-cap"><strong>Root Menu &amp; One Search:</strong> 20 curated rows across 6 headings. Start typing to search tools, 54 deep Settings rows, apps, 17 themes, or Ask.</div>
+          <div class="stage-actions">
+            <button class="cmd-pill" id="stage-cmd-btn" type="button" title="Copy command"><span id="stage-cmd">hayato menu</span><span class="act" id="stage-cmd-act">copy</span></button>
+          </div>
         </div>
       </div>
 
-      <div class="demo-strip" aria-label="Quick preview thumbnails">
-        <button class="thumb-card active" type="button" data-idx="0"><img src="demos/greeter.gif" loading="lazy" alt="Greeter preview"><span class="lbl">01 · greeter</span></button>
-        <button class="thumb-card" type="button" data-idx="1"><img src="demos/screensaver.gif" loading="lazy" alt="Golden Eagle screensaver preview"><span class="lbl">02 · screensaver</span></button>
-        <button class="thumb-card" type="button" data-idx="2"><img src="demos/themes.gif" loading="lazy" alt="17-Theme Engine preview"><span class="lbl">03 · 17 themes</span></button>
-        <button class="thumb-card" type="button" data-idx="3"><img src="demos/menu.gif" loading="lazy" alt="Root menu preview"><span class="lbl">04 · root menu</span></button>
-        <button class="thumb-card" type="button" data-idx="4"><img src="demos/games.gif" loading="lazy" alt="Games shelf preview"><span class="lbl">05 · games shelf</span></button>
-      </div>
+      <div class="filmstrip" id="filmstrip" aria-label="Custom tool previews"></div>
 
-      <div class="stats-grid" aria-label="Hayato key numbers">
-        <div class="stat-box"><span class="num">52+</span><span class="lab">Rust TUI commands</span></div>
+      <div class="stats-grid" aria-label="Hayato v0.8.0 numbers">
+        <div class="stat-box"><span class="num">20</span><span class="lab">root menu rows</span></div>
         <div class="stat-box"><span class="num">17</span><span class="lab">synced themes</span></div>
         <div class="stat-box"><span class="num">15</span><span class="lab">compiled surfaces</span></div>
         <div class="stat-box"><span class="num">117</span><span class="lab">verified glyphs</span></div>
-        <div class="stat-box"><span class="num">18</span><span class="lab">MCP agent tools</span></div>
-        <div class="stat-box"><span class="num">4</span><span class="lab">ARM64 image targets</span></div>
+        <div class="stat-box"><span class="num">9</span><span class="lab">Cyberdeck games</span></div>
+        <div class="stat-box"><span class="num">4</span><span class="lab">ARM64 targets</span></div>
       </div>
     </div>
   </section>
 
-  <!-- ════════ COMPREHENSIVE FEATURE MATRIX ════════ -->
-  <section id="features" aria-labelledby="feat-h">
+  <!-- ════════ THE 20-ROW MAIN MENU (#features — STRICTLY hayato menu --rows) ════════ -->
+  <section class="grid-bg" id="features" aria-labelledby="feat-h">
     <div class="wrap">
       <div class="sec-head">
-        <span class="kicker">WHAT'S IN THE BOX · FULL LIST</span>
-        <h2 id="feat-h">Everything packed into Hayato v0.8.0</h2>
-        <p>It's impossible to show everything in a few GIFs, so here's the full rundown — from the Chromebook kernels and boot splash to the 52+ Rust TUI tools, offline voice dictation, retro games, and AI tooling. Hit <code>/</code> to search or filter by category.</p>
+        <span class="kicker">FEATURES · STRICTLY THE MAIN MENU</span>
+        <h2 id="feat-h">Every item in the <code>Alt+Space</code> Root Menu</h2>
+        <p>No bloated marketing laundry list — just the exact 20 entries from <code>hayato menu --rows</code>, grouped the way you see them on screen. Click a row, press <kbd>↑</kbd>/<kbd>↓</kbd>, or hit <kbd>/</kbd> to search and preview the real <code>v0.8.0</code> tool.</p>
       </div>
 
-      <div class="feat-toolbar">
-        <div class="filter-pills" role="group" aria-label="Filter features by category">
-          <button class="f-pill" type="button" data-cat="all" aria-pressed="true">all (7)</button>
-          <button class="f-pill" type="button" data-cat="boot" aria-pressed="false">boot &amp; hardware</button>
-          <button class="f-pill" type="button" data-cat="desktop" aria-pressed="false">desktop &amp; themes</button>
-          <button class="f-pill" type="button" data-cat="tui" aria-pressed="false">rust tui &amp; cli</button>
-          <button class="f-pill" type="button" data-cat="games" aria-pressed="false">games &amp; notes</button>
-          <button class="f-pill" type="button" data-cat="ai" aria-pressed="false">ai, mcp &amp; dev</button>
-          <button class="f-pill" type="button" data-cat="security" aria-pressed="false">installer &amp; security</button>
-        </div>
+      <div class="menu-toolbar">
+        <div class="filter-pills" id="menu-pills" role="group" aria-label="Filter main menu groups"></div>
         <label class="feat-search">
           <span>/</span>
-          <input id="feat-q" type="search" placeholder="filter features (e.g. zram, mcp, qr, retro)..." aria-label="Filter Hayato features">
+          <input id="menu-q" type="search" placeholder="search 20 menu rows (e.g. qr, spotify, dev/zero)..." aria-label="Search main menu rows">
         </label>
       </div>
 
-      <div class="feat-groups" id="feat-groups">
-        <!-- 1. Boot & Hardware -->
-        <article class="feat-group" data-cat="boot">
-          <div class="fg-head"><h3>01 · Boot, Kernel &amp; Hardware</h3><span class="fg-tag">devices/ · core/</span></div>
-          <ul class="fg-list">
-            <li><strong>4 ready-to-flash ARM64 targets:</strong> <code>google-asurada</code> (Hayato MT8192), <code>google-kukui</code> (Kukui / Lenovo Duet MT8183), <code>arm64-uefi</code> (UEFI laptops, QEMU/UTM/Parallels VMs, RPi 4/5 with EDK2), and <code>arm64-extlinux</code> (U-Boot SBCs).</li>
-            <li><strong>3 bootloaders, one codebase:</strong> ChromeOS <code>depthcharge</code> (lz4 signed FIT), standard <code>uefi</code> (<code>systemd-boot</code>), and U-Boot <code>extlinux</code> — all handled cleanly through the same boot backend.</li>
-            <li><strong>Tuned kernels + broad firmware:</strong> custom <code>7.2.7-mt81</code> kernel for MediaTek Chromebooks, plus Debian <code>linux-image-arm64</code> with Wi-Fi/SoC firmware (<code>brcm80211</code>, <code>qcom-soc</code>, <code>atheros</code>, <code>iwlwifi</code>, <code>realtek</code>, <code>mediatek</code>) baked in.</li>
-            <li><strong>Tuned for 4&nbsp;GB RAM:</strong> ThinLTO kernel &amp; Rust binary, MGLRU, <code>zram</code> (lz4) with <code>swappiness=160</code>, <code>lz4</code> initramfs, <code>foot --server</code>, IRQ isolation, and an easy tool to turn a spare SD card into extra swap (<code>hayato menu swap</code>).</li>
-            <li><strong>Chromebook stuff that just works:</strong> USB-C DisplayPort out, tablet-mode auto-rotation + <code>wvkbd</code> on-screen keyboard, <code>keyd</code> Search-key &amp; top-row mapping, backlight, audio, and webcam.</li>
-            <li><strong>Never touches stock firmware:</strong> your device's bootloader stays untouched, so you can always go back.</li>
-          </ul>
-        </article>
-
-        <!-- 2. Boot Splash, Greeter & Idle -->
-        <article class="feat-group" data-cat="desktop">
-          <div class="fg-head"><h3>02 · Boot Splash, Login &amp; Screensavers</h3><span class="fg-tag">plymouth · greetd · tte</span></div>
-          <ul class="fg-list">
-            <li><strong>Pixel-hacker Plymouth boot splash:</strong> custom 5×8 pixel <code>Hayato_</code> with cyan decode glyphs (<code>0 1 # / = +</code>), blinking orange underscore, and <code>plymouth.ignore-serial-consoles</code> so it actually shows up on ARM64 boards.</li>
-            <li><strong>Minimalist <code>hayato-greeter</code> (greetd):</strong> pure-Rust login screen with the half-block <code>Hayato_</code> hero, subtle glitch pulse, user pills, blinking cursor, clean icon-only <code>^T ^Z ^R ^P</code> buttons, and an optional bottom-right clock.</li>
-            <li><strong>Live login themes &amp; welcome flow:</strong> tap <code>F4</code> / <code>^T</code> to flip through all 17 themes right on the login screen; live SD/USB boots open the <strong>System Tour</strong> while first boot after install opens the <strong>Setup Assistant</strong>.</li>
-            <li><strong>3 Golden Eagle screensavers:</strong> three 2×2 pixel-block Golden Eagles (<code>Crest</code>, <code>Dive</code>, <code>Head</code>) cycling <code>tte</code> effects (<code>decrypt</code>, <code>beams</code>, <code>binarypath</code>, <code>rain</code>, <code>sweep</code>, <code>wipe</code>) in gold → amber → cyber-cyan.</li>
-            <li><strong>Clean idle chain:</strong> <code>swayidle</code> kicks in the Golden Eagle screensaver at 150s, locks with themed <code>swaylock</code> at 300s, turns off the display at 360s, then suspends.</li>
-          </ul>
-        </article>
-
-        <!-- 3. Wayland SwayFX & 16-Theme Engine -->
-        <article class="feat-group" data-cat="desktop">
-          <div class="fg-head"><h3>03 · SwayFX Desktop &amp; 17 Themes</h3><span class="fg-tag">swayfx · waybar · hayato-theme</span></div>
-          <ul class="fg-list">
-            <li><strong>SwayFX Wayland session:</strong> lightweight tiling with rounded corners, subtle blur, shadows, scratchpad, and consistent <code>Alt</code> / <code>Alt+Ctrl</code> shortcuts.</li>
-            <li><strong>Floating Waybar:</strong> <code>H_</code> menu button, automatic workspace icons via <code>workstyle</code>, battery/Wi-Fi/audio status, and clickable quick toggles.</li>
-            <li><strong>17 built-in themes (dark, OLED noir &amp; light):</strong> <strong>Obsidian</strong> (true <code>#000000</code> OLED Noir with hairline borders), Tokyo Night, Solarized Dark, Catppuccin Mocha, Rose Pine, Nord, Gruvbox Dark, Everforest Dark, Kanagawa, Dracula, One Dark, Hackerman, Lumon, Matte Black, Omacon, Catppuccin Latte, and Flexoki Light.</li>
-            <li><strong>15 surfaces stay in sync:</strong> every theme compiles from one <code>theme.toml</code> into Sway, Waybar, <code>foot</code>, Starship, <code>hayato-notify</code>, greeter, <code>swaylock</code>, GTK, <code>btop</code>, <code>bat</code>, and more — with 3 wallpapers per theme, live Sixel preview, and contrast checks.</li>
-            <li><strong>Native notifications &amp; OSD:</strong> <code>hayato-notify</code> draws Wayland toast cards, keeps notification history, handles Do-Not-Disturb, and shows volume/brightness bars.</li>
-            <li><strong>117 checked icons:</strong> every icon in the UI is tested against Debian <code>forky</code>'s fonts so you never see missing-glyph boxes.</li>
-          </ul>
-        </article>
-
-        <!-- 4. Pure-Rust TUI & CLI Suite -->
-        <article class="feat-group" data-cat="tui">
-          <div class="fg-head"><h3>04 · One Rust Binary, 52+ TUI Tools</h3><span class="fg-tag">hayato-cli · ratatui</span></div>
-          <ul class="fg-list">
-            <li><strong>One Search &amp; 6 unified tabbed hubs:</strong> <code>Alt+Space</code> / <code>Super</code> tap searches tools, deep settings, apps, themes, and Ask in one bar; <strong>Help</strong>, <strong>Capture</strong>, <strong>Share</strong>, <strong>Files</strong>, <strong>Agents</strong>, and <strong>Software</strong> switch tabs with <code>Ctrl+1..N</code>, <code>Ctrl+PgDn/PgUp</code>, or clicks.</li>
-            <li><strong>Files &amp; search:</strong> <code>menu files</code> (terminal browser with Sixel/<code>bat</code> preview), <code>menu find</code>, <code>menu grep</code> (ripgrep), <code>menu places</code>, <code>menu file-actions</code> (zip/extract/convert/du), plus <code>favnyr</code> GUI file manager and smart <code>hayato open</code>.</li>
-            <li><strong>Screenshots, clipboard &amp; handy tools:</strong> <code>menu capture</code> (screenshots, <code>swappy</code> markup, <code>wf-recorder</code> video, offline OCR, QR scan), <code>menu clip</code> (text + image history), <code>menu qr</code>, <code>menu emoji</code>, <code>menu calc</code>, <code>menu colour</code>, <code>menu translate</code>, <code>menu remind</code>, and <code>menu download</code> (<code>yt-dlp</code>).</li>
-            <li><strong>System controls without leaving the keyboard:</strong> <code>menu net</code> (Wi-Fi + captive portal + QR share), <code>menu bluetooth</code>, <code>menu audio</code>, <code>menu media</code>, <code>menu display</code> (external monitors), <code>menu layout</code>, <code>menu tz</code>, <code>menu dns</code>, <code>menu ssh</code>, <code>menu vnc</code> (SSH loopback only), <code>menu settings</code>, <code>menu pkg</code>, <code>menu clean</code>, <code>menu kill</code>, <code>menu format</code>, <code>menu power</code>, and <code>menu about</code>.</li>
-            <li><strong>Built-in docs &amp; live <code>?</code> help:</strong> press <code>?</code> in any screen for a live key-help overlay, <code>menu keys</code> for every active Sway shortcut, and <code>menu learn</code> for the 12-chapter manual right in the terminal.</li>
-          </ul>
-        </article>
-
-        <!-- 5. Games, Media & Notes -->
-        <article class="feat-group" data-cat="games">
-          <div class="fg-head"><h3>05 · Retro &amp; Web Games, Notes &amp; Media</h3><span class="fg-tag">hayato-games · editxr · xournalpp</span></div>
-          <ul class="fg-list">
-            <li><strong>Games shelf (<code>menu games</code>):</strong> puts your retro ROMs in <code>~/Games</code> right next to local HTML games, with platform tabs, favorites, recents, and an in-window manual.</li>
-            <li><strong>Auto-generated cartridge art:</strong> draws pixel-block cover monograms from each game's title so your shelf still looks great even with zero downloaded art.</li>
-            <li><strong>Lean RetroArch setup:</strong> comes with <code>FBNeo</code> (arcade) and <code>Mupen64Plus-Next</code> (N64) cores trimmed and ready for ARM64.</li>
-            <li><strong>9 built-in Cyberdeck games + WebKitGTK host:</strong> <code>hayato-games</code> ships offline Phaser 3.90 Cyberdeck games — <strong>Breakout</strong>, <strong>Pong</strong>, <strong>Freeway</strong>, <strong>Asterix</strong>, <strong>Seaquest</strong>, <strong>Pac-Man</strong>, <strong>Snake</strong>, <strong>Frozen Bubble</strong>, and <strong><code>/dev/zero</code></strong> (3-Act Linux hacking &amp; Reverse-Turing social deduction raid with Solo Bot &amp; zero-daemon multiplayer modes).</li>
-            <li><strong>Controller-friendly menus:</strong> <code>hayato gamepad</code> maps DualShock 3/4 and standard pads to arrows/Enter/Esc across every menu, with a pairing guide in <code>menu controller</code>.</li>
-            <li><strong>Notes &amp; viewers:</strong> <code>menu notes</code> for quick markdown notes (<code>editxr</code>), stylus notes &amp; PDF signing (<code>xournalpp</code>), plus <code>imv</code>, <code>mpv</code>, <code>papers</code>, and <code>foliate</code>.</li>
-          </ul>
-        </article>
-
-        <!-- 6. AI, MCP & Developer Workflow -->
-        <article class="feat-group" data-cat="ai">
-          <div class="fg-head"><h3>06 · AI Agents, MCP &amp; Dev Tools</h3><span class="fg-tag">hayato-mcp · whisper · apt</span></div>
-          <ul class="fg-list">
-            <li><strong>Safe desktop MCP server (<code>hayato mcp</code>):</strong> 18 stdio tools split into <code>read</code> (status, screenshot, windows, theme, packages, clipboard), <code>act</code> (open menus, switch themes, notify), and <code>propose</code> (install, format, swap, power — only opens a confirmation screen for you, never runs destructive stuff on its own).</li>
-            <li><strong>AI agents launcher:</strong> <code>menu agents</code> (<code>Alt+Shift+A</code>) manages Claude Code, Codex, OpenCode (already wired to <code>hayato-mcp</code>), Gemini CLI, and GitHub Copilot with isolated accounts.</li>
-            <li><strong>Local Quake Agent Console (<code>Alt+`</code>):</strong> native Ratatui command deck running <strong>Qwen3.5-0.8B</strong> by default (~17.6 t/s on 4× A76, with <strong>Qwen3-1.7B</strong> one-press downloadable via <code>^M</code>), in-process <code>hayato-mcp</code> desktop tools, Deny-by-default approval cards for shell/file writes, <strong>built-in <code>^D</code> offline voice dictation</strong>, OOM protection for Swayfx, and optional PanVK GPU offload.</li>
-            <li><strong>Offline voice dictation (<code>Alt+Ctrl+X</code>):</strong> <code>parecord</code> → <code>whisper-cli</code> → <code>wtype</code>. Hold for push-to-talk or tap for hands-free — types straight into whatever window you're in, 100% offline.</li>
-            <li><strong>Encrypted dev profile backup (<code>menu dev</code>):</strong> pack up your dotfiles, SSH/agent configs, and state into a GPG AES-256 archive and restore it on another machine in seconds.</li>
-            <li><strong>Cloudsmith APT repo:</strong> run <code>hayato-apt enable</code> once and normal <code>apt upgrade</code> keeps <code>hayato</code>, <code>hayato-core</code>, and board packages current.</li>
-          </ul>
-        </article>
-
-        <!-- 7. Installer & Security Hardening -->
-        <article class="feat-group span-all" data-cat="security">
-          <div class="fg-head"><h3>07 · Disk Installer, Hibernate, Backups &amp; Security</h3><span class="fg-tag">installer · hardened v0.8.0</span></div>
-          <ul class="fg-list">
-            <li><strong>6-step Rust disk installer + Hibernate:</strong> <code>hayato installer</code> (or headless <code>--clone</code>) checks your hardware, power, and disks before cloning the live OS onto internal storage with optional <code>resume=LABEL=hayato_swap</code> hibernate across all three bootloaders — defaults to Cancel, double-confirms, and blocks you from wiping the drive you booted from.</li>
-            <li><strong>Encrypted system snapshots:</strong> <code>backup-system.sh</code> (with <code>pigz</code> + opt-in <code>BACKUP_ENCRYPT=gpg</code> AES-256) and <code>restore-system.sh</code> back up and restore a whole install without guesswork.</li>
-            <li><strong>535+ live health checks:</strong> <code>check-core.sh</code>, <code>check-device.sh</code>, <code>check-desktop.sh</code>, and <code>check-system.sh</code> sanity-check the kernel, hardware, fonts, and desktop config.</li>
-            <li><strong>Hardened defaults:</strong> no <code>NOPASSWD</code> sudo on installed systems, PGP-signed APT &amp; GitHub upgrades, per-device Connect capabilities with 6-digit SAS pairing, SSH off by default, <code>0700</code> home directories, loopback-only VNC, and SHA256-pinned binaries.</li>
-          </ul>
-        </article>
+      <div class="term">
+        <div class="term-head">
+          <span class="term-title"><span class="dot" aria-hidden="true"></span>Hayato · Menu</span>
+          <span class="term-meta" id="menu-count">20 / 20 tools</span>
+        </div>
+        <div class="studio-shell">
+          <div class="studio-list-pane" id="menu-list" tabindex="0" role="listbox" aria-label="Hayato root menu items"></div>
+          <div class="studio-inspector" id="menu-inspector" aria-live="polite"></div>
+        </div>
+        <div class="studio-keybar">
+          <span class="kh"><span><b>↑↓</b> move</span><span><b>/</b> search</span><span><b>Enter</b> fullscreen</span><span><b>c</b> copy cmd</span><span><b>Esc</b> clear</span></span>
+          <span class="k-end" id="studio-status">hayato menu --rows</span>
+        </div>
       </div>
-      <div class="feat-empty" id="feat-empty">No features matched that search — try clearing the filter.</div>
     </div>
   </section>
 
-  <!-- ════════ KEYBINDINGS ════════ -->
+  <!-- ════════ DAY-ONE KEYBINDINGS ════════ -->
   <section class="alt" id="keys" aria-labelledby="keys-h">
     <div class="wrap">
       <div class="sec-head">
         <span class="kicker">KEYBOARD FIRST · NO MOUSE NEEDED</span>
-        <h2 id="keys-h">The shortcuts you'll actually use on day one</h2>
-        <p>Window stuff lives on <kbd>Alt</kbd>, tools live on <kbd>Alt</kbd>+<kbd>Ctrl</kbd>, and <kbd>Search</kbd> is just your app launcher. Forget a shortcut? Hit <kbd class="hot">Alt</kbd>+<kbd class="hot">Ctrl</kbd>+<kbd class="hot">K</kbd> and search all of them live.</p>
+        <h2 id="keys-h">Day-one shortcuts linked straight to the menu</h2>
+        <p>Click any shortcut below to jump straight to its row in the interactive Root Menu studio above. Forget a binding on the device? Press <kbd class="hot">Alt</kbd>+<kbd class="hot">Ctrl</kbd>+<kbd class="hot">K</kbd> to search all 122 live Sway keys.</p>
       </div>
-      <div class="keys-grid">
-        <div class="key-row"><span class="combo"><kbd class="hot">Search</kbd></span><span>App launcher (<code>hayato menu apps</code>)</span></div>
-        <div class="key-row"><span class="combo"><kbd class="hot">Alt</kbd><kbd class="hot">Space</kbd></span><span>Root menu — all 52 commands</span></div>
-        <div class="key-row"><span class="combo"><kbd>Alt</kbd><kbd>Tab</kbd></span><span>Window switcher (Sway IPC)</span></div>
-        <div class="key-row"><span class="combo"><kbd>Alt</kbd><kbd>Return</kbd></span><span>Terminal (<code>foot</code>)</span></div>
-        <div class="key-row"><span class="combo"><kbd>Alt</kbd><kbd>`</kbd></span><span>Local Qwen + MCP Quake console (<code>^D</code> dictate, <code>^M</code> model)</span></div>
-        <div class="key-row"><span class="combo"><kbd>Alt</kbd><kbd>Ctrl</kbd><kbd>T</kbd></span><span>17-theme picker &amp; wallpapers</span></div>
-        <div class="key-row"><span class="combo"><kbd>Alt</kbd><kbd>Ctrl</kbd><kbd>F</kbd></span><span>File browser with Sixel preview</span></div>
-        <div class="key-row"><span class="combo"><kbd>Alt</kbd><kbd>Ctrl</kbd><kbd>K</kbd></span><span>Searchable live keybindings</span></div>
-        <div class="key-row"><span class="combo"><kbd>Alt</kbd><kbd>Ctrl</kbd><kbd>A</kbd>/<kbd>B</kbd>/<kbd>W</kbd>/<kbd>P</kbd></span><span>Audio, Bluetooth, Wi-Fi, Power</span></div>
-        <div class="key-row"><span class="combo"><kbd>Alt</kbd><kbd>Ctrl</kbd><kbd>X</kbd></span><span>Offline Whisper dictation</span></div>
-        <div class="key-row"><span class="combo"><kbd>Alt</kbd><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>A</kbd></span><span>AI agents &amp; isolated profiles</span></div>
-        <div class="key-row"><span class="combo"><kbd>Alt</kbd><kbd>Escape</kbd></span><span>Lock, sleep, logout, reboot, shutdown</span></div>
-      </div>
+      <div class="keys-grid" id="keys-grid"></div>
     </div>
   </section>
 
-  <!-- ════════ INSTALL & APT ════════ -->
+  <!-- ════════ TARGET-LOCKED FLASH & INSTALL ════════ -->
   <section id="install" aria-labelledby="inst-h">
     <div class="wrap">
       <div class="sec-head">
-        <span class="kicker">RELEASE v0.8.0 · FLASH &amp; GO</span>
-        <h2 id="inst-h">Try it on USB/SD, then install to disk</h2>
-        <p>Grab the image for your board from <a href="https://github.com/Brunux/Hayato/releases/tag/v0.8.0">v0.8.0 Releases</a>, verify it with <code>SHA256SUMS</code>, flash it to a card or USB stick, and boot. When you're ready to keep it, <code>hayato installer</code> clones the running system straight onto internal storage.</p>
+        <span class="kicker">RELEASE v0.8.0 · TARGET-LOCKED FLASH FLOW</span>
+        <h2 id="inst-h">Pick your board. Flash. Boot. Keep.</h2>
+        <p>Select one of the four <code>v0.8.0</code> ARM64 targets below — the verify, flash, and boot commands rewrite themselves for that exact image.</p>
       </div>
 
-      <div class="install-grid">
-        <div class="dl-card">
-          <div class="dl-top"><code>google-asurada.img.xz</code><span class="dl-boot">depthcharge</span></div>
-          <p>Google Hayato / Asurada (MediaTek MT8192) Chromebooks with tuned <code>7.2.7-mt81</code> kernel.</p>
-          <a href="https://github.com/Brunux/Hayato/releases/download/v0.8.0/google-asurada.img.xz">↓ Download image</a>
-        </div>
-        <div class="dl-card">
-          <div class="dl-top"><code>google-kukui.img.xz</code><span class="dl-boot">depthcharge</span></div>
-          <p>Google Kukui / Lenovo IdeaPad Duet (MediaTek MT8183) Chromebooks with <code>7.2.7-mt81</code> kernel.</p>
-          <a href="https://github.com/Brunux/Hayato/releases/download/v0.8.0/google-kukui.img.xz">↓ Download image</a>
-        </div>
-        <div class="dl-card">
-          <div class="dl-top"><code>arm64-uefi.img.xz</code><span class="dl-boot">uefi · systemd-boot</span></div>
-          <p>Generic ARM64 UEFI laptops/servers, QEMU/UTM/Parallels VMs, and Raspberry Pi 4/5 with EDK2 UEFI.</p>
-          <a href="https://github.com/Brunux/Hayato/releases/download/v0.8.0/arm64-uefi.img.xz">↓ Download image</a>
-        </div>
-        <div class="dl-card">
-          <div class="dl-top"><code>arm64-extlinux.img.xz</code><span class="dl-boot">extlinux · U-Boot</span></div>
-          <p>U-Boot ARM64 SBCs (Rockchip, Allwinner, Amlogic, Pi U-Boot) with 1–16&nbsp;MiB reserved SPL gap.</p>
-          <a href="https://github.com/Brunux/Hayato/releases/download/v0.8.0/arm64-extlinux.img.xz">↓ Download image</a>
-        </div>
-      </div>
+      <div class="install-grid" id="target-cards" role="group" aria-label="Choose ARM64 target image"></div>
 
       <div class="steps">
         <div class="step-box">
-          <h3><span>01.</span>Verify &amp; flash external media</h3>
-          <p>Download <code>SHA256SUMS</code> alongside your image and write it to microSD or USB (replace <code>&lt;target&gt;</code> and <code>/dev/sdX</code>):</p>
+          <h3><span>01.</span>Verify &amp; flash external media (<code id="step-img-name">google-asurada.img.xz</code>)</h3>
+          <p>Download <code>SHA256SUMS</code> beside the image from <a href="https://github.com/Brunux/Hayato/releases/tag/v0.8.0">v0.8.0 Releases</a> and write it to microSD or USB (replace <code>/dev/sdX</code>):</p>
           <div class="code-blk">
-            <button class="copy-btn" type="button" data-copy="sha256sum -c --ignore-missing SHA256SUMS&#10;xz -dc &lt;target&gt;.img.xz | sudo dd of=/dev/sdX bs=4M status=progress conv=fsync">copy</button>
-<pre><span class="p">$ </span>sha256sum -c --ignore-missing SHA256SUMS
-<span class="p">$ </span>xz -dc &lt;target&gt;.img.xz | sudo dd of=/dev/sdX bs=4M status=progress conv=fsync</pre>
+            <button class="copy-btn" type="button" id="flash-copy">copy</button>
+            <pre id="flash-pre"></pre>
           </div>
         </div>
 
         <div class="step-box">
-          <h3><span>02.</span>Boot &amp; log in</h3>
-          <p>On UEFI/VMs/U-Boot boards, pick the flashed drive in your boot menu. On Chromebooks (<code>google-asurada</code> / <code>google-kukui</code>), enable external boot in Developer Mode and press <kbd>Ctrl</kbd>+<kbd>U</kbd>:</p>
-          <div class="code-blk">
-            <button class="copy-btn" type="button" data-copy="crossystem dev_boot_usb=1 dev_boot_signed_only=0">copy</button>
-<pre><span class="p">$ </span>crossystem dev_boot_usb=1 dev_boot_signed_only=0</pre>
+          <h3><span>02.</span>Boot &amp; log in (<span id="step-boot-label">depthcharge</span>)</h3>
+          <p id="step-boot-desc"></p>
+          <div class="code-blk" id="step-boot-blk">
+            <button class="copy-btn" type="button" id="boot-copy">copy</button>
+            <pre id="boot-pre"></pre>
           </div>
-          <p style="margin-top:10px"><code>hayato-greeter</code> starts automatically. Live user: <code>brunux</code> · no password (just press <kbd>Enter</kbd>). The installer sets your own account password on disk.</p>
+          <p style="margin-top:9px"><code>hayato-greeter</code> starts automatically. Live user: <code>brunux</code> · blank password (press <kbd>Enter</kbd>). The installer sets your own password on internal disk.</p>
         </div>
 
         <div class="step-box">
-          <h3><span>03.</span>Install to internal disk &amp; enable APT upgrades</h3>
-          <p>Press <kbd>Alt</kbd>+<kbd>Space</kbd> → <strong>Install Hayato</strong> (or run <code>hayato installer</code>) to clone onto internal storage, and enable the signed Cloudsmith APT repo for rolling <code>hayato</code> updates:</p>
+          <h3><span>03.</span>Clone to internal disk &amp; enable signed APT upgrades</h3>
+          <p>Run <code>hayato installer</code> (with optional swap Hibernate) to clone onto internal storage, then enable the signed Cloudsmith APT repo:</p>
           <div class="code-blk">
             <button class="copy-btn" type="button" data-copy="hayato installer&#10;sudo hayato-apt enable &amp;&amp; sudo apt update &amp;&amp; sudo apt upgrade">copy</button>
 <pre><span class="p">$ </span>hayato installer          <span class="c"># 6-step guided TUI (or: sudo hayato installer apply --clone --confirm)</span>
@@ -1333,20 +1055,19 @@ footer {
   <section class="alt" id="hood" aria-labelledby="hood-h">
     <div class="wrap hood-grid">
       <div class="prose">
-        <span class="kicker">HOW IT'S BUILT</span>
-        <h2 id="hood-h" style="margin-bottom: 16px">Three small repos, one clean umbrella.</h2>
-        <p>Instead of one giant messy repo, Hayato is split into three focused submodules so board quirks never leak into the desktop and bootloaders stay separate from the UI:</p>
-        <p><a href="https://github.com/Brunux/hayato-core"><code>core/</code></a> builds the Debian <code>forky</code> rootfs, handles the three boot backends (<code>depthcharge</code>, <code>uefi</code>, <code>extlinux</code>), backup/restore, and release imaging.</p>
-        <p><a href="https://github.com/Brunux/hayato-desktop"><code>desktop/</code></a> holds the <code>swayfx</code> config, 17-theme engine, Plymouth splash, Golden Eagle screensavers, manual, and the Rust <code>hayato</code> codebase.</p>
-        <p><a href="https://github.com/Brunux/hayato-devices"><code>devices/</code></a> keeps kernels (<code>7.2.7-mt81</code> and mainline fragments), udev/keyd/IRQ tweaks, and per-board overlays neatly isolated.</p>
+        <span class="kicker">UNDER THE HOOD · THREE SMALL REPOS</span>
+        <h2 id="hood-h" style="margin-bottom: 14px">Everything outside the menu stays cleanly separated.</h2>
+        <p><a href="https://github.com/Brunux/hayato-core"><code>core/</code></a> builds the Debian <code>forky</code> rootfs, pluggable boot backends (<code>depthcharge</code>, <code>uefi</code>, <code>extlinux</code>), encrypted system snapshots, and release imaging.</p>
+        <p><a href="https://github.com/Brunux/hayato-desktop"><code>desktop/</code></a> holds the <code>swayfx</code> session, 17-theme compiler, Plymouth pixel splash, Golden Eagle screensavers, 12-chapter manual, and the Rust workspace (<code>hayato</code>, <code>hayato-filer</code>, <code>hayato-games</code>, <code>hayato-cassette</code>, <code>hayato-notify</code>).</p>
+        <p><a href="https://github.com/Brunux/hayato-devices"><code>devices/</code></a> isolates kernels (<code>7.2.7-mt81</code> and mainline fragments), udev/keyd/IRQ tuning, and per-board overlays so quirks never leak into the desktop.</p>
       </div>
       <dl class="facts">
-        <div><dt>Version</dt><dd><code>v0.8.0</code> · Debian <code>forky</code> (<code>arm64</code>)</dd></div>
-        <div><dt>Targets</dt><dd><code>google-asurada</code> · <code>google-kukui</code> · <code>arm64-uefi</code> · <code>arm64-extlinux</code></dd></div>
+        <div><dt>Release</dt><dd><code>v0.8.0</code> · Debian <code>forky</code> (<code>arm64</code>)</dd></div>
+        <div><dt>4 GB RAM Tuning</dt><dd>ThinLTO · MGLRU · <code>zram</code> (lz4, swappiness=160) · <code>foot --server</code> · optional SD swap</dd></div>
         <div><dt>Kernels</dt><dd><code>7.2.7-mt81</code> (Chromebooks) · Debian <code>linux-image-arm64</code> (UEFI/SBC)</dd></div>
-        <div><dt>Desktop</dt><dd><code>swayfx</code> · <code>waybar</code> · <code>foot</code> · <code>hayato</code> (Rust/Ratatui)</dd></div>
-        <div><dt>APT Repo</dt><dd>Signed Cloudsmith <code>debian/forky</code> + GitHub Releases</dd></div>
-        <div><dt>Witnesses</dt><dd>535+ live system health checks (<code>check-system.sh</code>)</dd></div>
+        <div><dt>Boot &amp; Splash</dt><dd><code>depthcharge</code> / <code>systemd-boot</code> / <code>extlinux</code> + pixel Plymouth + <code>resume=LABEL=hayato_swap</code></dd></div>
+        <div><dt>Security</dt><dd>No <code>NOPASSWD</code> sudo · PGP-signed APT · <code>0700</code> homes · SSH off by default · loopback VNC</dd></div>
+        <div><dt>Checks</dt><dd>535+ live system health checks (<code>check-system.sh</code>)</dd></div>
         <div><dt>Firmware</dt><dd>Stock firmware never flashed</dd></div>
       </dl>
     </div>
@@ -1369,33 +1090,123 @@ footer {
   </div>
 </footer>
 
+<!-- Native Zero-CDN Fullscreen Lightbox -->
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot inspector">
+  <div class="lb-head">
+    <span class="term-title"><span class="dot" aria-hidden="true"></span><span id="lb-title">Hayato</span></span>
+    <div class="lb-controls">
+      <button class="cmd-pill" id="lb-cmd-btn" type="button"><span id="lb-cmd">hayato menu</span><span class="act" id="lb-cmd-act">copy</span></button>
+      <button class="lb-btn" id="lb-zoom" type="button">1:1</button>
+      <button class="lb-btn" id="lb-close" type="button">× Esc</button>
+    </div>
+  </div>
+  <div class="lb-stage" id="lb-stage">
+    <img id="lb-img" src="demos/menu.gif" alt="">
+  </div>
+  <div class="lb-foot">
+    <span id="lb-cap"></span>
+    <div class="lb-controls">
+      <button class="lb-btn" id="lb-prev" type="button">← Prev</button>
+      <span class="muted" id="lb-idx" style="min-width:56px;text-align:center">1 / 1</span>
+      <button class="lb-btn" id="lb-next" type="button">Next →</button>
+    </div>
+  </div>
+</dialog>
+
 <script>
 (() => {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ── 1. Live Theme Switcher (^T or press 't') ── */
-  const themes = ["tokyo-night", "obsidian", "hackerman", "solarized", "gruvbox", "nord", "catppuccin-latte"];
-  const themeBtn = document.getElementById("theme-cycle");
+  /* ── 1. All 17 Authentic Hayato Themes (Live Morph + Drawer) ── */
+  const THEMES = [
+    { slug: "tokyo-night",      name: "Tokyo Night",      mode: "dark",  bg: "#1a1b26", acc: "#7dcfff", cur: "#ff9e64", gold: "#e0af68" },
+    { slug: "obsidian",         name: "Obsidian",         mode: "OLED",  bg: "#000000", acc: "#38bdf8", cur: "#38bdf8", gold: "#f59e0b" },
+    { slug: "hackerman",        name: "Hackerman",        mode: "dark",  bg: "#0b0c16", acc: "#82fb9c", cur: "#00d4ff", gold: "#f3f99d" },
+    { slug: "omacon",           name: "Omacon",           mode: "dark",  bg: "#130c2b", acc: "#ff66ff", cur: "#00ffff", gold: "#ffd700" },
+    { slug: "lumon",            name: "Lumon",            mode: "dark",  bg: "#16242d", acc: "#8bc9eb", cur: "#e5c07b", gold: "#e5c07b" },
+    { slug: "matte-black",      name: "Matte Black",      mode: "dark",  bg: "#0e0e10", acc: "#a1a1aa", cur: "#eab308", gold: "#eab308" },
+    { slug: "catppuccin",       name: "Catppuccin Mocha", mode: "dark",  bg: "#1e1e2e", acc: "#cba6f7", cur: "#fab387", gold: "#f9e2af" },
+    { slug: "dracula",          name: "Dracula",          mode: "dark",  bg: "#282a36", acc: "#bd93f9", cur: "#ff79c6", gold: "#f1fa8c" },
+    { slug: "kanagawa",         name: "Kanagawa",         mode: "dark",  bg: "#1f1f28", acc: "#7e9cd8", cur: "#ffa066", gold: "#e6c384" },
+    { slug: "nord",             name: "Nord",             mode: "dark",  bg: "#2e3440", acc: "#88c0d0", cur: "#d08770", gold: "#ebcb8b" },
+    { slug: "one-dark",         name: "One Dark",         mode: "dark",  bg: "#282c34", acc: "#61afef", cur: "#d19a66", gold: "#e5c07b" },
+    { slug: "rose-pine",        name: "Rose Pine",        mode: "dark",  bg: "#191724", acc: "#c4a7e7", cur: "#ebbcba", gold: "#f6c177" },
+    { slug: "gruvbox",          name: "Gruvbox Dark",     mode: "dark",  bg: "#282828", acc: "#fabd2f", cur: "#fe8019", gold: "#d79921" },
+    { slug: "everforest",       name: "Everforest Dark",  mode: "dark",  bg: "#2d353b", acc: "#a7c080", cur: "#e69875", gold: "#dbbc7f" },
+    { slug: "solarized",        name: "Solarized Dark",   mode: "dark",  bg: "#002b36", acc: "#2aa198", cur: "#e8743b", gold: "#b58900" },
+    { slug: "catppuccin-latte", name: "Catppuccin Latte", mode: "light", bg: "#eff1f5", acc: "#2e5ec4", cur: "#c05d2c", gold: "#956125" },
+    { slug: "flexoki-light",    name: "Flexoki Light",    mode: "light", bg: "#fffcf0", acc: "#205ea6", cur: "#bc5215", gold: "#916700" },
+  ];
+  const themeToggle = document.getElementById("theme-toggle");
+  const themeDrawer = document.getElementById("theme-drawer");
+  const themeGrid = document.getElementById("theme-grid");
   const themeName = document.getElementById("theme-name");
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
   let themeIdx = 0;
 
-  function applyTheme(slug) {
-    const idx = themes.indexOf(slug);
-    themeIdx = idx >= 0 ? idx : 0;
-    const active = themes[themeIdx];
-    document.documentElement.setAttribute("data-theme", active);
-    themeName.textContent = active;
-    try { localStorage.setItem("hayato-site-theme", active); } catch (_) {}
+  function renderThemeDrawer() {
+    themeGrid.innerHTML = THEMES.map((t, i) => `
+      <button class="td-item${i === themeIdx ? " active" : ""}" type="button" data-theme-idx="${i}">
+        <span class="td-swatches" aria-hidden="true">
+          <i style="background:${t.bg}"></i><i style="background:${t.acc}"></i><i style="background:${t.cur}"></i><i style="background:${t.gold}"></i>
+        </span>
+        <span>${t.name}</span>
+        <span class="td-badge">${t.mode}</span>
+      </button>
+    `).join("");
+    themeGrid.querySelectorAll(".td-item").forEach((b) => {
+      b.addEventListener("click", () => {
+        applyTheme(THEMES[Number(b.dataset.themeIdx)].slug);
+        closeDrawer();
+      });
+    });
   }
 
+  function applyTheme(slug) {
+    const idx = THEMES.findIndex((t) => t.slug === slug);
+    themeIdx = idx >= 0 ? idx : 0;
+    const t = THEMES[themeIdx];
+    document.documentElement.setAttribute("data-theme", t.slug);
+    themeName.textContent = t.slug;
+    if (metaTheme) metaTheme.setAttribute("content", t.bg);
+    try { localStorage.setItem("hayato-site-theme", t.slug); } catch (_) {}
+    renderThemeDrawer();
+  }
+
+  function openDrawer() {
+    themeDrawer.classList.add("open");
+    themeToggle.setAttribute("aria-expanded", "true");
+  }
+  function closeDrawer() {
+    themeDrawer.classList.remove("open");
+    themeToggle.setAttribute("aria-expanded", "false");
+  }
+  themeToggle.addEventListener("click", (e) => {
+    e.stopPropagation();
+    themeDrawer.classList.contains("open") ? closeDrawer() : openDrawer();
+  });
+  document.addEventListener("click", (e) => {
+    if (!themeDrawer.contains(e.target) && !themeToggle.contains(e.target)) closeDrawer();
+  });
   try {
     const saved = localStorage.getItem("hayato-site-theme");
-    if (saved && themes.includes(saved)) applyTheme(saved);
-  } catch (_) {}
+    if (saved && THEMES.some((t) => t.slug === saved)) applyTheme(saved);
+    else renderThemeDrawer();
+  } catch (_) { renderThemeDrawer(); }
 
-  themeBtn.addEventListener("click", () => applyTheme(themes[(themeIdx + 1) % themes.length]));
+  /* ── 2. Helper: Copy to Clipboard ── */
+  async function copyText(text, labelEl, doneText = "copied!") {
+    try {
+      await navigator.clipboard.writeText(text);
+      if (labelEl) {
+        const orig = labelEl.textContent;
+        labelEl.textContent = doneText;
+        setTimeout(() => { labelEl.textContent = orig; }, 1300);
+      }
+    } catch (_) {}
+  }
 
-  /* ── 2. Interactive Golden Eagle 2x2 Quadrant-Block Art ── */
+  /* ── 3. Interactive Golden Eagle 2x2 Quadrant-Block Art ── */
   const eagles = {
     crest: `▐▙▄                                            ▄▟▌
 ▝███▄▖                                      ▗▄███▘
@@ -1459,50 +1270,34 @@ footer {
  ▗████▀  ███████▛▀███████▀███████▌                
 ▀▀▀▘    ▐█████▛▘  ██████▘ ▐███▀███▌               
        ▗████▛▘  ▗█████▛    ▐█▛ ▝▜██▙              
-       ██▀▀▘    ▐███▛▘     ▝▘    ▝▜█▄             
+        ██▀▀▘    ▐███▛▘     ▝▘    ▝▜█▄             
                 ▐█▀                ▝▀▘            `
   };
-
   const eagleEl = document.getElementById("eagle-art");
   const eagleBtns = Array.from(document.querySelectorAll(".eagle-btn"));
   const cipher = "01#/=+▒▓░";
   let decodeTimer = null;
-
   function renderEagle(key, animate) {
     const target = eagles[key] || eagles.crest;
     eagleBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.eagle === key)));
     if (decodeTimer) clearInterval(decodeTimer);
-    if (!animate || reducedMotion) {
-      eagleEl.textContent = target;
-      return;
-    }
-    let step = 0;
-    const total = 8;
+    if (!animate || reducedMotion) { eagleEl.textContent = target; return; }
+    let step = 0; const total = 8;
     decodeTimer = setInterval(() => {
       step++;
-      if (step >= total) {
-        clearInterval(decodeTimer);
-        eagleEl.textContent = target;
-        return;
-      }
-      const p = step / total;
-      let out = "";
+      if (step >= total) { clearInterval(decodeTimer); eagleEl.textContent = target; return; }
+      const p = step / total; let out = "";
       for (let i = 0; i < target.length; i++) {
         const ch = target[i];
-        if (ch === "\n" || ch === " " || Math.random() < p) {
-          out += ch;
-        } else {
-          out += cipher[(i + step * 7) % cipher.length];
-        }
+        out += (ch === "\n" || ch === " " || Math.random() < p) ? ch : cipher[(i + step * 7) % cipher.length];
       }
       eagleEl.textContent = out;
-    }, 38);
+    }, 36);
   }
-
   renderEagle("crest", false);
   eagleBtns.forEach((b) => b.addEventListener("click", () => renderEagle(b.dataset.eagle, true)));
 
-  /* ── 3. Subtle Randomized Pixel-Wordmark Glitch Pulse (matches hayato-greeter) ── */
+  /* Subtle pixel-wordmark decode pulse */
   const logoEl = document.getElementById("pixel-logo");
   const baseLogoHTML = logoEl.innerHTML;
   const baseLines = [
@@ -1522,107 +1317,519 @@ footer {
       if (!inkCols.length) return;
       const pick = inkCols[Math.floor(Math.random() * inkCols.length)];
       const glyph = glitchChars[Math.floor(Math.random() * glitchChars.length)];
-      const mutated = baseLines.map((ln, idx) => {
+      logoEl.innerHTML = baseLines.map((ln, idx) => {
         if (idx !== r) return idx === 3 ? ln + '<span class="u blink">▀▀▀▀</span>' : ln;
         const body = ln.slice(0, pick) + '<span class="g">' + glyph + "</span>" + ln.slice(pick + 1);
         return idx === 3 ? body + '<span class="u blink">▀▀▀▀</span>' : body;
       }).join("\n");
-      logoEl.innerHTML = mutated;
       setTimeout(() => { logoEl.innerHTML = baseLogoHTML; }, 140);
-    }, 2400);
+    }, 2600);
   }
 
-  /* ── 4. Live Showcase GIF Tabs + Thumbnails ── */
-  const demoTabs = Array.from(document.querySelectorAll(".demo-tab"));
-  const thumbCards = Array.from(document.querySelectorAll(".thumb-card"));
-  const demoImg = document.getElementById("demo-img");
-  const demoTitle = document.getElementById("demo-title");
-  const demoCmd = document.getElementById("demo-cmd");
-  const demoCap = document.getElementById("demo-cap");
+  /* ── 4. Single-Source Showcase Media Catalog (9 Live GIFs + 21 Hi-Res PNG Stills) ── */
+  const MEDIA = [
+    // Live GIFs (9)
+    { id: "g-menu",        mode: "gif", src: "demos/menu.gif",              label: "01 · Menu",        title: "Hayato · Root Menu & One Search",    meta: "Alt+Space · 1140×740 Studio", ver: "v0.8.0", cmd: "hayato menu",              cap: "<strong>Root Menu &amp; One Search:</strong> 20 curated rows across 6 headings. Start typing to search tools, 54 deep Settings rows, apps, 17 themes, or Ask." },
+    { id: "g-files-filer", mode: "gif", src: "demos/files-filer.gif",       label: "02 · Files+Filer", title: "Files TUI Hub & GTK4 Filer",         meta: "Alt+Ctrl+F · Alt+Ctrl+E",     ver: "v0.8.0", cmd: "hayato-filer ~",           cap: "<strong>Files &amp; Filer:</strong> switch between the keyboard-native 4-tab TUI hub (Browse, Find, Contents, Places) and pure-Rust GTK4 Filer with aligned columns and Quick Look." },
+    { id: "g-agents",      mode: "gif", src: "demos/agents-quake.gif",      label: "03 · Quake AI",    title: "Agents Hub & Local Qwen Console",    meta: "Alt+` · Alt+Shift+A",         ver: "v0.8.0", cmd: "hayato quake",             cap: "<strong>Local Qwen + MCP Deck:</strong> drop-down Ratatui Quake sheet running Qwen3.5-0.8B / 1.7B, 18 desktop MCP tools, Peek↔Tall toggle (^X), and ^D offline dictation." },
+    { id: "g-software",    mode: "gif", src: "demos/software.gif",          label: "04 · Software",    title: "Software · 22-Section Catalog",      meta: "hayato menu software",        ver: "v0.8.0", cmd: "hayato menu software",     cap: "<strong>Software Catalog:</strong> 22 task-first sections, 190+ curated apps, 33 zero-root installers, plus Installed, Updates, Cleanup, and guarded Packages tabs." },
+    { id: "g-cap-share",   mode: "gif", src: "demos/capture-share.gif",     label: "05 · Capture/Share",title: "Capture (5 tabs) & Share (4 tabs)", meta: "Alt+Ctrl+R · hayato share",   ver: "v0.8.0", cmd: "hayato menu capture",      cap: "<strong>Capture &amp; Share Hubs:</strong> Shot, Record, Camera, Scan (OCR/QR), and Colour paired with zero-daemon Send, Receive, Phone Connect, and QR drop." },
+    { id: "g-games",       mode: "gif", src: "demos/games.gif",             label: "06 · Games",       title: "Games Shelf & /dev/zero",            meta: "RetroArch + Phaser 3.90",     ver: "v0.8.0", cmd: "hayato menu games",        cap: "<strong>Games Shelf &amp; /dev/zero:</strong> retro ROMs beside 9 built-in Cyberdeck games with procedural pixel cartridge covers — featuring 3-Act simulated hacking raids." },
+    { id: "g-themes",      mode: "gif", src: "demos/themes.gif",            label: "07 · 17 Themes",   title: "Settings & 17-Theme Live Peek",      meta: "Alt+Ctrl+T · 15 surfaces",    ver: "v0.8.0", cmd: "hayato-theme-picker",      cap: "<strong>17 Synced Themes:</strong> live peek Obsidian OLED Noir, Gruvbox, Catppuccin Latte, and Tokyo Night with 16 ANSI swatches and WCAG 2.1 contrast scores." },
+    { id: "g-greeter",     mode: "gif", src: "demos/greeter.gif",           label: "08 · Greeter",     title: "hayato-greeter · greetd IPC",        meta: "F4 / ^T theme · ^Z ^R ^P",    ver: "v0.7.1", cmd: "hayato-greeter",           cap: "<strong>Login screen:</strong> pure-Rust greetd client with pixel Hayato_ banner, subtle glitch pulse, user pills, blinking cursor, and live theme switching before login." },
+    { id: "g-saver",       mode: "gif", src: "demos/screensaver.gif",       label: "09 · Eagle tte",   title: "hayato-screensaver · Golden Eagle",  meta: "Idle 150s · tte effects",     ver: "v0.7.1", cmd: "hayato-screensaver",       cap: "<strong>Golden Eagle screensavers:</strong> Crest, Dive, and Head 2×2 quadrant-block artworks cycling tte effects in a gold-to-cyan gradient." },
 
-  function selectDemo(idx) {
-    const tab = demoTabs[idx];
-    if (!tab) return;
-    demoTabs.forEach((t, i) => t.setAttribute("aria-selected", String(i === idx)));
-    thumbCards.forEach((c, i) => c.classList.toggle("active", i === idx));
-    demoImg.src = tab.dataset.src;
-    demoTitle.textContent = tab.dataset.title;
-    demoCmd.textContent = tab.dataset.cmd;
-    demoCap.innerHTML = tab.dataset.cap;
+    // Hi-Res v0.8.0 PNG Stills (21)
+    { id: "p-menu-root",   mode: "png", src: "screenshots/v080-menu-root.png",          label: "Menu Root",      title: "Hayato · Menu (20 rows)",          meta: "1366×912 PNG · Alt+Space",     ver: "v0.8.0", cmd: "hayato menu",                       cap: "<strong>Studio Root Menu:</strong> all 20 curated items organized under 6 headings (Work, Capture &amp; Share, Play, AI, System, Session) in a single floating frame." },
+    { id: "p-menu-search", mode: "png", src: "screenshots/v080-menu-search.png",        label: "One Search",     title: "Hayato · Unified Search",          meta: "1366×912 PNG · type to rank",  ver: "v0.8.0", cmd: "hayato menu",                       cap: "<strong>5-tier One Search:</strong> instant matching across tools, deep Settings rows, desktop apps, 17 themes, and inline Ask." },
+    { id: "p-files-hub",   mode: "png", src: "screenshots/v080-files-hub.png",          label: "Files Browse",   title: "Hayato · Files · Browse",          meta: "1366×912 PNG · Alt+Ctrl+F",    ver: "v0.8.0", cmd: "hayato-files",                      cap: "<strong>Files TUI Hub:</strong> dual-pane keyboard browser with live preview, Find (fd), Contents (rg), and Places tabs." },
+    { id: "p-files-places",mode: "png", src: "screenshots/v080-files-places.png",       label: "Files Places",   title: "Hayato · Files · Places",          meta: "1366×912 PNG · Drives",        ver: "v0.8.0", cmd: "hayato menu files --tab places",    cap: "<strong>Files · Places:</strong> jump across home folders, inspect mounted drives, and eject or format safely." },
+    { id: "p-filer",       mode: "png", src: "screenshots/v080-filer.png",              label: "Filer GTK4",     title: "hayato-filer · Native GTK4",       meta: "1366×912 PNG · Alt+Ctrl+E",    ver: "v0.8.0", cmd: "hayato-filer ~",                    cap: "<strong>Native Rust GTK4 Filer:</strong> aligned NAME/SIZE/MODIFIED/PERMS/OWNER columns, drag &amp; drop, undo stack, trash, and removable devices." },
+    { id: "p-notes",       mode: "png", src: "screenshots/v080-notes.png",              label: "Notes",          title: "Hayato · Notes & PDF Ink",         meta: "1366×912 PNG · Markdown",      ver: "v0.8.0", cmd: "hayato-notes",                      cap: "<strong>Notes Hub:</strong> create quick markdown notes, ink sketches, or sign and export PDFs straight into Documents/Signed." },
+    { id: "p-remind",      mode: "png", src: "screenshots/v080-remind.png",             label: "Reminders",      title: "Hayato · Reminders",               meta: "1366×912 PNG · Compact",       ver: "v0.8.0", cmd: "hayato menu remind",                cap: "<strong>Reminders:</strong> compact scheduler (`Ctrl+N`) that hands due reminders to native Wayland toast cards." },
+    { id: "p-capture",     mode: "png", src: "screenshots/v080-capture.png",            label: "Capture Record", title: "Hayato · Capture · Record Deck",   meta: "1366×912 PNG · Alt+Ctrl+R",    ver: "v0.8.0", cmd: "hayato menu capture",               cap: "<strong>Screen Record Deck:</strong> toggle source, region, FPS quality, live mic, and webcam PiP corner/size/mirror in one clean studio." },
+    { id: "p-share",       mode: "png", src: "screenshots/v080-share.png",              label: "Share Phone",    title: "Hayato · Share · Phone Connect",   meta: "1366×912 PNG · TLS + QR",      ver: "v0.8.0", cmd: "hayato share",                      cap: "<strong>Zero-daemon Share Hub:</strong> encrypted phone pairing over LAN with LocalSend v2, clipboard push, remote input, and instant QR handoff." },
+    { id: "p-clip",        mode: "png", src: "screenshots/v080-clip.png",               label: "Clipboard",      title: "Hayato · Clipboard History",       meta: "1366×912 PNG · Text + Images", ver: "v0.8.0", cmd: "hayato menu clip",                  cap: "<strong>Clipboard Inspector:</strong> filter text, links, and images with live right-pane preview, delete, open, or send straight to Share." },
+    { id: "p-cassette",    mode: "png", src: "screenshots/v080-cassette.png",           label: "Cassette",       title: "Hayato · Cassette Music Deck",     meta: "1366×912 PNG · Alt+M",         ver: "v0.8.0", cmd: "hayato-cassette --toggle",          cap: "<strong>Cassette Music Player:</strong> terminal VU deck uniting local audio libraries and optional Spotify Connect with lyrics and device picker." },
+    { id: "p-games-shelf", mode: "png", src: "screenshots/v080-games-shelf.png",        label: "Games Shelf",    title: "Hayato · Games Shelf",             meta: "1366×912 PNG · 9 built-in",    ver: "v0.8.0", cmd: "hayato menu games",                 cap: "<strong>Games Shelf:</strong> RetroArch ROMs beside all 9 built-in Cyberdeck WebKitGTK games with generated pixel-block monogram covers." },
+    { id: "p-devzero",     mode: "png", src: "screenshots/v080-games-devzero.png",      label: "/dev/zero",      title: "/dev/zero · 2038 Hypervisor Cell", meta: "1366×912 PNG · Phaser 3.90",   ver: "v0.8.0", cmd: "hayato-games --play web:dev-zero",  cap: "<strong>/dev/zero:</strong> built-in 3-Act simulated Linux hacking &amp; Reverse-Turing social deduction raid with Solo AI Cell and LAN multiplayer modes." },
+    { id: "p-steam",       mode: "png", src: "screenshots/v080-steam.png",              label: "Steam",          title: "Hayato · Steam Depot Downloader",  meta: "1366×912 PNG · QR sign-in",    ver: "v0.8.0", cmd: "hayato menu steam",                 cap: "<strong>Steam Downloader:</strong> fetch Linux/Windows/macOS depots straight to ~/Downloads/steam with anonymous free-app lookup or QR sign-in." },
+    { id: "p-agents-hub",  mode: "png", src: "screenshots/v080-agents-hub.png",         label: "Agents Hub",     title: "Hayato · Agents · Coding Deck",    meta: "1366×912 PNG · Alt+Shift+A",   ver: "v0.8.0", cmd: "hayato-agents",                     cap: "<strong>Agents Hub:</strong> manage Claude Code, Codex, OpenCode, Gemini CLI, and GitHub Copilot with isolated account profiles across 3 tabs." },
+    { id: "p-quake",       mode: "png", src: "screenshots/v080-quake-console.png",      label: "Quake Console",  title: "Hayato · Agent Console (Qwen3.5)", meta: "1366×912 PNG · Alt+`",         ver: "v0.8.0", cmd: "hayato quake",                      cap: "<strong>On-device Quake Console:</strong> Qwen3.5-0.8B (or 1.7B via ^M), 18 desktop MCP tools, gated shell tools, Peek↔Tall (^X), and ^D offline dictation." },
+    { id: "p-settings",    mode: "png", src: "screenshots/v080-settings.png",           label: "Settings",       title: "Hayato · Settings · Appearance",   meta: "1366×912 PNG · 7 sections",    ver: "v0.8.0", cmd: "hayato-settings",                   cap: "<strong>Settings Control Center:</strong> master-detail studio for Network, Display &amp; Sound, Appearance, Input, Power &amp; Idle, System, and Accessibility." },
+    { id: "p-obsidian",    mode: "png", src: "screenshots/v080-themes-obsidian.png",    label: "Obsidian OLED",  title: "Hayato · Themes · Obsidian Noir",  meta: "1366×912 PNG · 20.1:1 AAA",    ver: "v0.8.0", cmd: "hayato-theme-picker",               cap: "<strong>Obsidian OLED Noir:</strong> true #000000 canvas, #262626 hairlines, 16 ANSI swatches, live wallpaper preview, and 20.1:1 AAA contrast verification." },
+    { id: "p-sw-disc",     mode: "png", src: "screenshots/v080-software-discover.png",  label: "Software",       title: "Hayato · Software · Discover",     meta: "1366×912 PNG · 22 sections",   ver: "v0.8.0", cmd: "hayato menu software",              cap: "<strong>Software Catalog:</strong> 22 task-first sections from Python/Rust/Go to video editing, privacy, and security — showing what's already on disk." },
+    { id: "p-sw-pkg",      mode: "png", src: "screenshots/v080-software-packages.png",  label: "Packages",       title: "Hayato · Software · Packages",     meta: "1366×912 PNG · pkg_guard",     ver: "v0.8.0", cmd: "hayato menu software --tab packages",cap:"<strong>Embedded Package Manager:</strong> inspect, install, and remove Debian Forky packages safely behind pkg_guard pre-flight checks." },
+    { id: "p-help-keys",   mode: "png", src: "screenshots/v080-help-keys.png",          label: "Help · Keys",    title: "Hayato · Help · 122 Live Keys",    meta: "1366×912 PNG · Alt+Ctrl+K",    ver: "v0.8.0", cmd: "hayato menu help --tab keys",       cap: "<strong>Help Hub:</strong> browse the 12-chapter offline manual, live Sway bindings inspector (122 keys), System Tour, and About readout." },
+  ];
+  const mediaById = Object.fromEntries(MEDIA.map((m) => [m.id, m]));
+
+  /* Stage UI Logic */
+  let stageMode = "gif";
+  let stageList = MEDIA.filter((m) => m.mode === "gif");
+  let stageIdx = 0;
+  const stageImg = document.getElementById("stage-img");
+  const stageTitle = document.getElementById("stage-title");
+  const stageMeta = document.getElementById("stage-meta");
+  const stageVer = document.getElementById("stage-ver");
+  const stageCap = document.getElementById("stage-cap");
+  const stageCmd = document.getElementById("stage-cmd");
+  const stageCmdAct = document.getElementById("stage-cmd-act");
+  const filmstrip = document.getElementById("filmstrip");
+  const modeBtns = Array.from(document.querySelectorAll(".mode-btn"));
+
+  document.getElementById("gif-count").textContent = String(MEDIA.filter((m) => m.mode === "gif").length);
+  document.getElementById("png-count").textContent = String(MEDIA.filter((m) => m.mode === "png").length);
+
+  function renderFilmstrip() {
+    filmstrip.innerHTML = stageList.map((m, i) => `
+      <button class="thumb-card${i === stageIdx ? " active" : ""}" type="button" data-idx="${i}">
+        <img src="${m.src}" loading="lazy" decoding="async" alt="${m.title}">
+        <span class="lbl"><span>${m.label}</span><span class="kind">${m.mode}</span></span>
+      </button>
+    `).join("");
+    filmstrip.querySelectorAll(".thumb-card").forEach((c) => {
+      c.addEventListener("click", () => selectStage(Number(c.dataset.idx)));
+    });
   }
 
-  demoTabs.forEach((t, i) => t.addEventListener("click", () => selectDemo(i)));
-  thumbCards.forEach((c, i) => c.addEventListener("click", () => selectDemo(i)));
+  function selectStage(idx) {
+    stageIdx = Math.max(0, Math.min(stageList.length - 1, idx));
+    const m = stageList[stageIdx];
+    stageImg.src = m.src;
+    stageImg.alt = m.title;
+    stageTitle.textContent = m.title;
+    stageMeta.textContent = m.meta;
+    stageVer.textContent = m.ver;
+    stageVer.className = "tag-ver" + (m.ver !== "v0.8.0" ? " arch" : "");
+    stageCap.innerHTML = m.cap;
+    stageCmd.textContent = m.cmd;
+    filmstrip.querySelectorAll(".thumb-card").forEach((c, i) => c.classList.toggle("active", i === stageIdx));
+  }
 
-  /* ── 5. Comprehensive Feature Filter + Live Search ── */
-  const fPills = Array.from(document.querySelectorAll(".f-pill"));
-  const fGroups = Array.from(document.querySelectorAll(".feat-group"));
-  const featInput = document.getElementById("feat-q");
-  let activeCat = "all";
+  function setStageMode(mode) {
+    stageMode = mode;
+    stageList = MEDIA.filter((m) => m.mode === mode);
+    stageIdx = 0;
+    modeBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+    renderFilmstrip();
+    selectStage(0);
+  }
+  modeBtns.forEach((b) => b.addEventListener("click", () => setStageMode(b.dataset.mode)));
+  document.getElementById("stage-cmd-btn").addEventListener("click", () => copyText(stageCmd.textContent, stageCmdAct));
+  setStageMode("gif");
 
-  const featEmpty = document.getElementById("feat-empty");
+  /* ── 5. Native <dialog> Lightbox ── */
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lb-img");
+  const lbTitle = document.getElementById("lb-title");
+  const lbCmd = document.getElementById("lb-cmd");
+  const lbCmdAct = document.getElementById("lb-cmd-act");
+  const lbCap = document.getElementById("lb-cap");
+  const lbIdx = document.getElementById("lb-idx");
+  const lbStage = document.getElementById("lb-stage");
+  const lbZoom = document.getElementById("lb-zoom");
+  let lbItems = stageList;
+  let lbPos = 0;
 
-  function filterFeatures() {
-    const q = featInput.value.trim().toLowerCase();
-    const visibleGroups = [];
-    fGroups.forEach((g) => {
-      const catOk = activeCat === "all" || g.dataset.cat === activeCat;
-      const items = Array.from(g.querySelectorAll("li"));
-      let visibleItems = 0;
-      items.forEach((li) => {
-        const hit = !q || li.textContent.toLowerCase().includes(q);
-        li.classList.toggle("hidden", !hit);
-        if (hit) visibleItems++;
+  function renderLightbox() {
+    const m = lbItems[lbPos];
+    if (!m) return;
+    lbImg.src = m.src;
+    lbImg.alt = m.title;
+    lbTitle.textContent = m.title;
+    lbCmd.textContent = m.cmd;
+    lbCap.innerHTML = m.cap;
+    lbIdx.textContent = `${lbPos + 1} / ${lbItems.length}`;
+  }
+  function openLightbox(items, startIdOrIdx) {
+    lbItems = items && items.length ? items : MEDIA;
+    lbPos = typeof startIdOrIdx === "number"
+      ? startIdOrIdx
+      : Math.max(0, lbItems.findIndex((m) => m.id === startIdOrIdx));
+    lbStage.classList.remove("zoom-1x");
+    lbZoom.textContent = "1:1";
+    renderLightbox();
+    if (typeof lb.showModal === "function") lb.showModal();
+  }
+  function closeLightbox() { if (lb.open) lb.close(); }
+  document.getElementById("stage-viewport").addEventListener("click", () => openLightbox(stageList, stageIdx));
+  document.getElementById("stage-viewport").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(stageList, stageIdx); }
+  });
+  document.getElementById("stage-zoom-btn").addEventListener("click", (e) => {
+    e.stopPropagation(); openLightbox(stageList, stageIdx);
+  });
+  document.getElementById("lb-close").addEventListener("click", closeLightbox);
+  document.getElementById("lb-prev").addEventListener("click", () => { lbPos = (lbPos - 1 + lbItems.length) % lbItems.length; renderLightbox(); });
+  document.getElementById("lb-next").addEventListener("click", () => { lbPos = (lbPos + 1) % lbItems.length; renderLightbox(); });
+  document.getElementById("lb-zoom").addEventListener("click", () => {
+    const z = lbStage.classList.toggle("zoom-1x");
+    lbZoom.textContent = z ? "Fit" : "1:1";
+  });
+  document.getElementById("lb-cmd-btn").addEventListener("click", () => copyText(lbCmd.textContent, lbCmdAct));
+  lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
+
+  /* ── 6. STRICTLY THE 20 MAIN MENU ITEMS (exact `hayato menu --rows`) ── */
+  const GROUPS = [
+    { id: "work",    label: "Work" },
+    { id: "capture", label: "Capture & Share" },
+    { id: "play",    label: "Play" },
+    { id: "ai",      label: "AI" },
+    { id: "system",  label: "System" },
+    { id: "session", label: "Session" },
+  ];
+
+  const MENU_ROWS = [
+    // Work (6)
+    { key: "terminal",     group: "work",    label: "Terminal",     sub: "a shell",                              cmd: "foot",                       keys: "Alt+Return",       chips: ["foot --server", "Starship", "JetBrains Mono", "17-theme ANSI"],           desc: "Instant Wayland terminal running in server mode so every split spawns in milliseconds and reloads colors live when you switch themes.", media: "p-menu-root" },
+    { key: "browser",      group: "work",    label: "Browser",      sub: "the web",                              cmd: "hayato-browser",             keys: "Menu",             chips: ["ARM64 Chromium", "Wayland native", "light profile"],                      desc: "Opens your configured ARM64 web browser tuned for smooth Wayland scaling and low-RAM Chromebook sessions.", media: "p-menu-root" },
+    { key: "files",        group: "work",    label: "Files",        sub: "folders, search, drives",              cmd: "hayato-files",               keys: "Alt+Ctrl+F",       chips: ["Browse", "Find (fd)", "Contents (rg)", "Places", "Sixel preview"],        desc: "Four-tab keyboard file hub combining directory browsing with live preview, fast filename search, ripgrep content search, and drive mounting.", media: "p-files-hub" },
+    { key: "files-window", group: "work",    label: "Filer",        sub: "folders, drag and drop, trash, devices", cmd: "hayato-filer ~",           keys: "Alt+Ctrl+E",       chips: ["Pure-Rust GTK4", "dual-pane", "drag & drop", "trash", "undo stack"],      desc: "Native Rust/GTK4 file manager with crisp aligned columns, Quick Look previews, archives, trash, removable drives, and zero GNOME bloat.", media: "p-filer" },
+    { key: "notes",        group: "work",    label: "Notes",        sub: "notes, ink, sign a PDF",               cmd: "hayato-notes",               keys: "Menu",             chips: ["Markdown", "stylus ink", "sign PDF", "ripgrep search"],                   desc: "One shelf for quick dated Markdown notes, stylus sketching, and signing or annotating PDFs straight into Documents/Signed.", media: "p-notes" },
+    { key: "remind",       group: "work",    label: "Reminders",    sub: "write it now, be told later",          cmd: "hayato menu remind",         keys: "Menu",             chips: ["Ctrl+N quick add", "Wayland toast alerts", "compact 760×480"],            desc: "Fast keyboard reminder scheduler that hands due alerts straight to native Wayland notifications with zero heavy background app.", media: "p-remind" },
+    // Capture & Share (3)
+    { key: "capture",      group: "capture", label: "Capture",      sub: "shot, record, camera, scan, colour",   cmd: "hayato menu capture",        keys: "Alt+Ctrl+R",       chips: ["Shot", "Record", "Camera", "Scan OCR/QR", "Colour picker"],               desc: "Five-tab studio uniting screenshots, wf-recorder screen recording with webcam PiP, camera capture, offline OCR/QR scanning, and a pixel colour picker.", media: "p-capture" },
+    { key: "share",        group: "capture", label: "Share",        sub: "send, receive, phone, QR",             cmd: "hayato share",               keys: "Ctrl+S (in hubs)", chips: ["Send", "Receive", "LocalSend v2", "Phone TLS", "QR drop"],                desc: "Zero-daemon transfer hub: spin up ephemeral LAN links, pair with phones over TLS + QR, push clipboard snippets, or send files via LocalSend v2.", media: "p-share" },
+    { key: "clip",         group: "capture", label: "Clipboard",    sub: "paste history",                        cmd: "hayato menu clip",           keys: "Alt+Ctrl+V",       chips: ["text + links + images", "live inspector", "Share handoff", "cliphist"],   desc: "Searchable paste history grouped by kind with a right-hand inspector preview, instant copy-back, delete, and direct Share handoff.", media: "p-clip" },
+    // Play (3)
+    { key: "cassette",     group: "play",    label: "Music",        sub: "Cassette: library and Spotify",        cmd: "hayato-cassette --toggle",   keys: "Alt+M",            chips: ["Local library", "Spotify Connect", "VU deck", "lyrics", "MPRIS2"],        desc: "Scratchpad Cyberdeck music player combining your local audio library with optional Spotify Connect, live lyrics, and a keyboard-driven queue.", media: "p-cassette" },
+    { key: "games",        group: "play",    label: "Games",        sub: "retro and HTML games",                 cmd: "hayato menu games",          keys: "Menu",             chips: ["/dev/zero", "8 arcade classics", "RetroArch", "gamepad nav"],             desc: "RetroArch ROMs (FBNeo & N64) next to 9 built-in offline Phaser 3.90 Cyberdeck games — featuring /dev/zero, a 3-Act simulated hacking & Reverse-Turing raid.", media: "p-devzero" },
+    { key: "steam",        group: "play",    label: "Steam",        sub: "download games to ~/Downloads/steam",  cmd: "hayato menu steam",          keys: "Menu",             chips: ["Linux / Win / macOS", "App ID or URL", "anonymous free", "QR sign-in"],   desc: "Clean terminal depot downloader that drops Steam builds straight into ~/Downloads/steam with anonymous free-app access or QR sign-in.", media: "p-steam" },
+    // AI (3)
+    { key: "agents",       group: "ai",      label: "Agents",       sub: "Claude Code, Codex, local model",      cmd: "hayato-agents",              keys: "Alt+` / Alt+Shift+A", chips: ["Qwen3.5-0.8B / 1.7B", "18 MCP tools", "Coding", "Console", "Local model"], desc: "Three-tab AI hub launching isolated coding CLIs (Claude Code, Codex, OpenCode, Gemini CLI, Copilot) alongside the on-device Qwen + MCP Quake console.", media: "p-quake" },
+    { key: "ask",          group: "ai",      label: "Ask",          sub: "OpenCode, the answer here",            cmd: "menu:ask",                   keys: "Menu",             chips: ["inline answer", "zero context switch", "OpenCode"],                       desc: "Fire off a single question straight from the Root Menu and read the answer right where you already are.", media: "p-agents-hub" },
+    { key: "dictate",      group: "ai",      label: "Dictation",    sub: "speak, and it is typed",               cmd: "dictate",                    keys: "Alt+Ctrl+X",       chips: ["offline Whisper", "parecord → wtype", "push-to-talk", "hands-free"],      desc: "100% offline voice dictation powered by whisper-cli that types cleanly into whichever window currently has focus — live-relabels while recording.", media: "p-quake" },
+    // System (3)
+    { key: "settings",     group: "system",  label: "Settings",     sub: "network, sound, look, input…",         cmd: "hayato-settings",            keys: "Alt+Ctrl+T",       chips: ["7 sections", "54 rows", "17 themes", "Wi-Fi/BT/Audio", "Display/Input"],  desc: "Unified master-detail control center syncing Network, Display & Sound, Appearance (17 palettes), Input, Power & Idle, System, and Accessibility.", media: "p-settings" },
+    { key: "software",     group: "system",  label: "Software",     sub: "apps, updates, packages",              cmd: "hayato menu software",       keys: "Menu",             chips: ["Discover (22 sections)", "Installed", "Updates", "Cleanup", "Packages"],  desc: "Task-first software hub organizing 190+ apps and 33 zero-root installers beside safe APT updates, cleanup, and pkg_guard-protected package management.", media: "p-sw-disc" },
+    { key: "learn",        group: "system",  label: "Help",         sub: "manual, keys, tour, about",            cmd: "hayato menu learn",          keys: "Alt+Ctrl+K",       chips: ["Manual (01–12)", "122 Live Keys", "System Tour", "About"],                desc: "Offline 12-chapter manual, searchable live Sway keybindings inspector, interactive first-boot System Tour, and hardware readout.", media: "p-help-keys" },
+    // Session (2)
+    { key: "power",        group: "session", label: "Power",        sub: "lock, sleep, log out, shut down",      cmd: "menu:power",                 keys: "Alt+Esc",          chips: ["Lock", "Suspend", "Hibernate", "Log out", "Reboot", "Shut down"],         desc: "Clean session exit menu with instant lock/sleep/hibernate plus confirmation prompts for log out, reboot, and power off.", media: "g-greeter" },
+    { key: "all",          group: "session", label: "All tools ›",  sub: "every tool, by group",                 cmd: "menu:all",                   keys: "Alt+Space → ›",    chips: ["full directory", "5-tier search", "deep settings", "themes"],             desc: "One step past the 20 everyday rows reveals the complete searchable directory of every specialized utility, diagnostic tool, and deep setting.", media: "p-menu-search" },
+  ];
+
+  const menuPills = document.getElementById("menu-pills");
+  const menuList = document.getElementById("menu-list");
+  const menuInsp = document.getElementById("menu-inspector");
+  const menuQ = document.getElementById("menu-q");
+  const menuCount = document.getElementById("menu-count");
+  const studioStatus = document.getElementById("studio-status");
+  let activeGroup = "all";
+  let activeKey = "files-window";
+  let visibleRows = [...MENU_ROWS];
+
+  function renderPills() {
+    const pills = [{ id: "all", label: `All (${MENU_ROWS.length})` }].concat(
+      GROUPS.map((g) => ({ id: g.id, label: `${g.label} (${MENU_ROWS.filter((r) => r.group === g.id).length})` }))
+    );
+    menuPills.innerHTML = pills.map((p) =>
+      `<button class="f-pill" type="button" data-group="${p.id}" aria-pressed="${p.id === activeGroup}">${p.label}</button>`
+    ).join("");
+    menuPills.querySelectorAll(".f-pill").forEach((b) => {
+      b.addEventListener("click", () => {
+        activeGroup = b.dataset.group;
+        renderPills();
+        renderMenu();
       });
-      const show = catOk && visibleItems > 0;
-      g.classList.toggle("hidden", !show);
-      g.classList.remove("span-all");
-      if (show) visibleGroups.push(g);
     });
-    if (visibleGroups.length % 2 === 1) {
-      visibleGroups[visibleGroups.length - 1].classList.add("span-all");
-    }
-    featEmpty.classList.toggle("show", visibleGroups.length === 0);
   }
-  filterFeatures();
 
-  fPills.forEach((p) => {
-    p.addEventListener("click", () => {
-      activeCat = p.dataset.cat;
-      fPills.forEach((b) => b.setAttribute("aria-pressed", String(b === p)));
-      filterFeatures();
+  function detailMarkup(r, m, idxStr) {
+    const gLabel = GROUPS.find((g) => g.id === r.group).label;
+    return `
+      <div class="insp-head">
+        <div>
+          <div class="insp-eyebrow">${gLabel} · row ${idxStr} / 20</div>
+          <div class="insp-title">${r.label}</div>
+          <div class="insp-sub">"${r.sub}"</div>
+        </div>
+        <span class="tag-ver">${m.ver}</span>
+      </div>
+      <div class="insp-shot" data-open-media="${m.id}" role="button" tabindex="0" aria-label="Open ${r.label} preview fullscreen">
+        <img src="${m.src}" loading="lazy" decoding="async" alt="${m.title}">
+        <span class="shot-badge">${m.mode} · click to zoom</span>
+      </div>
+      <p class="insp-desc">${r.desc}</p>
+      <div class="insp-meta">
+        <div class="insp-cmd-row">
+          <span class="insp-cmd">${r.cmd}</span>
+          <button class="cmd-pill" type="button" data-copy-cmd="${r.cmd}"><span>copy cmd</span></button>
+        </div>
+        <div class="insp-keys"><span>Shortcut:</span><kbd class="hot">${r.keys}</kbd></div>
+        <div class="insp-chips">${r.chips.map((c) => `<span class="insp-chip">${c}</span>`).join("")}</div>
+      </div>
+    `;
+  }
+
+  function renderInspector(r) {
+    if (!r) { menuInsp.innerHTML = `<div class="menu-empty">Select a menu row to inspect it.</div>`; return; }
+    const m = mediaById[r.media] || MEDIA[0];
+    const idxNum = MENU_ROWS.findIndex((x) => x.key === r.key) + 1;
+    const idxStr = String(idxNum).padStart(2, "0");
+    menuInsp.innerHTML = detailMarkup(r, m, idxStr);
+    studioStatus.textContent = r.cmd;
+    const shot = menuInsp.querySelector("[data-open-media]");
+    if (shot) {
+      shot.addEventListener("click", () => openLightbox(MEDIA, m.id));
+      shot.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(MEDIA, m.id); }
+      });
+    }
+    const copyBtn = menuInsp.querySelector("[data-copy-cmd]");
+    if (copyBtn) copyBtn.addEventListener("click", () => copyText(r.cmd, copyBtn.querySelector("span"), "copied!"));
+  }
+
+  function renderMenu(flashKey) {
+    const q = menuQ.value.trim().toLowerCase();
+    visibleRows = MENU_ROWS.filter((r) => {
+      if (activeGroup !== "all" && r.group !== activeGroup) return false;
+      if (!q) return true;
+      const gLabel = GROUPS.find((g) => g.id === r.group).label;
+      return [r.label, r.sub, r.cmd, r.keys, r.desc, gLabel, r.chips.join(" ")].join(" ").toLowerCase().includes(q);
     });
-  });
-  featInput.addEventListener("input", filterFeatures);
+    menuCount.textContent = `${visibleRows.length} / ${MENU_ROWS.length} tools`;
+    if (!visibleRows.length) {
+      menuList.innerHTML = `<div class="menu-empty">No menu rows matched "${q}".<br><button class="btn" type="button" id="clear-menu-btn">Clear filter</button></div>`;
+      document.getElementById("clear-menu-btn").addEventListener("click", () => {
+        menuQ.value = ""; activeGroup = "all"; renderPills(); renderMenu();
+      });
+      renderInspector(null);
+      return;
+    }
+    if (!visibleRows.some((r) => r.key === activeKey)) activeKey = visibleRows[0].key;
 
-  /* ── 6. Copy Buttons ── */
+    let html = "";
+    GROUPS.forEach((g) => {
+      const items = visibleRows.filter((r) => r.group === g.id);
+      if (!items.length) return;
+      html += `<div class="menu-group-hd"><span>${g.label}</span><span>${items.length}</span></div>`;
+      items.forEach((r) => {
+        const idxNum = MENU_ROWS.findIndex((x) => x.key === r.key) + 1;
+        const idxStr = String(idxNum).padStart(2, "0");
+        const isAct = r.key === activeKey;
+        const m = mediaById[r.media] || MEDIA[0];
+        html += `
+          <button class="menu-row${isAct ? " active" : ""}${flashKey === r.key ? " flash" : ""}" type="button" role="option" aria-selected="${isAct}" data-key="${r.key}">
+            <span class="chev" aria-hidden="true">›</span>
+            <span class="r-label">${r.label}</span>
+            <span class="r-sub">${r.sub}</span>
+            <span class="r-idx">${idxStr}</span>
+            <div class="mob-card-detail">
+              <div class="insp-shot" data-mob-media="${m.id}"><img src="${m.src}" loading="lazy" alt="${m.title}"></div>
+              <p class="insp-desc">${r.desc}</p>
+              <div class="insp-cmd-row"><span class="insp-cmd">${r.cmd}</span><kbd class="hot">${r.keys}</kbd></div>
+              <div class="insp-chips">${r.chips.map((c) => `<span class="insp-chip">${c}</span>`).join("")}</div>
+            </div>
+          </button>`;
+      });
+    });
+    menuList.innerHTML = html;
+    menuList.querySelectorAll(".menu-row").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        if (e.target.closest("[data-mob-media]")) {
+          openLightbox(MEDIA, e.target.closest("[data-mob-media]").dataset.mobMedia);
+          return;
+        }
+        activeKey = btn.dataset.key;
+        renderMenu();
+      });
+    });
+    renderInspector(MENU_ROWS.find((r) => r.key === activeKey));
+  }
+
+  function jumpToMenuRow(key) {
+    activeGroup = "all";
+    menuQ.value = "";
+    activeKey = key;
+    renderPills();
+    renderMenu(key);
+    const el = document.getElementById("features");
+    el.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    setTimeout(() => {
+      const btn = menuList.querySelector(`.menu-row[data-key="${key}"]`);
+      if (btn) btn.classList.remove("flash");
+    }, 900);
+  }
+
+  menuQ.addEventListener("input", () => renderMenu());
+  menuList.addEventListener("keydown", (e) => {
+    if (!visibleRows.length) return;
+    const i = visibleRows.findIndex((r) => r.key === activeKey);
+    if (e.key === "ArrowDown" || e.key === "j") {
+      e.preventDefault(); activeKey = visibleRows[(i + 1) % visibleRows.length].key; renderMenu();
+      menuList.querySelector(".menu-row.active")?.scrollIntoView({ block: "nearest" });
+    } else if (e.key === "ArrowUp" || e.key === "k") {
+      e.preventDefault(); activeKey = visibleRows[(i - 1 + visibleRows.length) % visibleRows.length].key; renderMenu();
+      menuList.querySelector(".menu-row.active")?.scrollIntoView({ block: "nearest" });
+    } else if (e.key === "Home") {
+      e.preventDefault(); activeKey = visibleRows[0].key; renderMenu();
+    } else if (e.key === "End") {
+      e.preventDefault(); activeKey = visibleRows[visibleRows.length - 1].key; renderMenu();
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      const r = MENU_ROWS.find((x) => x.key === activeKey);
+      if (r) openLightbox(MEDIA, r.media);
+    } else if (e.key === "c") {
+      const r = MENU_ROWS.find((x) => x.key === activeKey);
+      if (r) copyText(r.cmd, studioStatus, `copied: ${r.cmd}`);
+    }
+  });
+  renderPills();
+  renderMenu();
+
+  /* ── 7. Interactive Day-One Shortcuts Cross-Linked to Menu ── */
+  const SHORTCUTS = [
+    { keys: ["Alt", "Space"], hot: true,  desc: "Root menu — all 20 curated rows & One Search", target: "all" },
+    { keys: ["Alt", "Return"],hot: true,  desc: "Terminal (foot --server)",                      target: "terminal" },
+    { keys: ["Alt", "`"],     hot: true,  desc: "Local Qwen3.5 + MCP Quake agent console",        target: "agents" },
+    { keys: ["Alt", "Ctrl", "T"], hot: false, desc: "17-theme picker & Settings Appearance",      target: "settings" },
+    { keys: ["Alt", "Ctrl", "F"], hot: false, desc: "Files TUI hub (Browse, Find, Contents, Places)", target: "files" },
+    { keys: ["Alt", "Ctrl", "E"], hot: false, desc: "Filer — native Rust GTK4 file manager",      target: "files-window" },
+    { keys: ["Alt", "Ctrl", "R"], hot: false, desc: "Capture hub (Shot, Record, Camera, Scan, Colour)", target: "capture" },
+    { keys: ["Alt", "Ctrl", "V"], hot: false, desc: "Clipboard text, link & image history",       target: "clip" },
+    { keys: ["Alt", "M"],     hot: false, desc: "Music — Cassette library & Spotify",             target: "cassette" },
+    { keys: ["Alt", "Ctrl", "X"], hot: false, desc: "Offline Whisper voice dictation",            target: "dictate" },
+    { keys: ["Alt", "Ctrl", "K"], hot: false, desc: "Help — 122 searchable live Sway shortcuts",  target: "learn" },
+    { keys: ["Alt", "Escape"],hot: false, desc: "Power — Lock, Suspend, Hibernate, Power off",    target: "power" },
+  ];
+  document.getElementById("keys-grid").innerHTML = SHORTCUTS.map((s) => `
+    <button class="key-row" type="button" data-jump="${s.target}">
+      <span class="key-left">
+        <span class="combo">${s.keys.map((k) => `<kbd${s.hot ? ' class="hot"' : ""}>${k}</kbd>`).join("")}</span>
+        <span>${s.desc}</span>
+      </span>
+      <span class="k-jump">menu ›</span>
+    </button>
+  `).join("");
+  document.querySelectorAll("[data-jump]").forEach((b) => {
+    b.addEventListener("click", () => jumpToMenuRow(b.dataset.jump));
+  });
+
+  /* ── 8. Target-Locked Flash Terminal ── */
+  const TARGETS = [
+    {
+      id: "google-asurada", file: "google-asurada.img.xz", boot: "depthcharge",
+      desc: "Google Hayato / Asurada (MediaTek MT8192) Chromebooks with tuned 7.2.7-mt81 kernel.",
+      bootText: "Enable Developer Mode, turn on external boot, then press <kbd>Ctrl</kbd>+<kbd>U</kbd> at the white splash:",
+      bootCmd: "crossystem dev_boot_usb=1 dev_boot_signed_only=0",
+    },
+    {
+      id: "google-kukui", file: "google-kukui.img.xz", boot: "depthcharge",
+      desc: "Google Kukui / Lenovo IdeaPad Duet (MediaTek MT8183) Chromebooks with 7.2.7-mt81 kernel.",
+      bootText: "Enable Developer Mode, turn on external boot, then press <kbd>Ctrl</kbd>+<kbd>U</kbd> at the white splash:",
+      bootCmd: "crossystem dev_boot_usb=1 dev_boot_signed_only=0",
+    },
+    {
+      id: "arm64-uefi", file: "arm64-uefi.img.xz", boot: "uefi · systemd-boot",
+      desc: "ARM64 UEFI laptops/servers, QEMU/UTM/Parallels VMs, and Raspberry Pi 4/5 with EDK2 UEFI.",
+      bootText: "Select the flashed drive (or attach the raw image) in your UEFI boot menu or VM firmware:",
+      bootCmd: "# Boots straight via EFI/BOOT/BOOTAA64.EFI (systemd-boot)",
+    },
+    {
+      id: "arm64-extlinux", file: "arm64-extlinux.img.xz", boot: "extlinux · U-Boot",
+      desc: "U-Boot ARM64 SBCs (Rockchip, Allwinner, Amlogic, Pi U-Boot) with 1–16 MiB reserved SPL gap.",
+      bootText: "Write your board's U-Boot SPL into the reserved gap if required, then boot from microSD/USB:",
+      bootCmd: "# extlinux.conf auto-loads /vmlinuz + initrd.img on boot",
+    },
+  ];
+  const targetCards = document.getElementById("target-cards");
+  const stepImgName = document.getElementById("step-img-name");
+  const flashPre = document.getElementById("flash-pre");
+  const flashCopy = document.getElementById("flash-copy");
+  const stepBootLabel = document.getElementById("step-boot-label");
+  const stepBootDesc = document.getElementById("step-boot-desc");
+  const bootPre = document.getElementById("boot-pre");
+  const bootCopy = document.getElementById("boot-copy");
+  let activeTarget = TARGETS[0];
+
+  function renderTargets() {
+    targetCards.innerHTML = TARGETS.map((t) => `
+      <div class="dl-card" role="button" tabindex="0" data-target="${t.id}" aria-pressed="${t.id === activeTarget.id}">
+        <div class="dl-top"><code>${t.file}</code><span class="dl-boot">${t.boot}</span></div>
+        <p>${t.desc}</p>
+        <a href="https://github.com/Brunux/Hayato/releases/download/v0.8.0/${t.file}">↓ Download</a>
+      </div>
+    `).join("");
+    targetCards.querySelectorAll(".dl-card").forEach((c) => {
+      const pick = (e) => {
+        if (e.target.tagName === "A") return;
+        activeTarget = TARGETS.find((x) => x.id === c.dataset.target);
+        updateTargetSteps();
+      };
+      c.addEventListener("click", pick);
+      c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(e); } });
+    });
+  }
+  function updateTargetSteps() {
+    const t = activeTarget;
+    targetCards.querySelectorAll(".dl-card").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.target === t.id)));
+    stepImgName.textContent = t.file;
+    const fCmd = `sha256sum -c --ignore-missing SHA256SUMS\nxz -dc ${t.file} | sudo dd of=/dev/sdX bs=4M status=progress conv=fsync`;
+    flashPre.innerHTML = `<span class="p">$ </span>sha256sum -c --ignore-missing SHA256SUMS\n<span class="p">$ </span>xz -dc ${t.file} | sudo dd of=/dev/sdX bs=4M status=progress conv=fsync`;
+    flashCopy.dataset.copy = fCmd;
+    stepBootLabel.textContent = t.boot;
+    stepBootDesc.innerHTML = t.bootText;
+    bootPre.innerHTML = t.bootCmd.startsWith("#") ? `<span class="c">${t.bootCmd}</span>` : `<span class="p">$ </span>${t.bootCmd}`;
+    bootCopy.dataset.copy = t.bootCmd;
+  }
+  renderTargets();
+  updateTargetSteps();
+
   document.querySelectorAll(".copy-btn").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(btn.dataset.copy);
-        const orig = btn.textContent;
-        btn.textContent = "copied!";
-        setTimeout(() => { btn.textContent = orig; }, 1400);
-      } catch (_) {}
-    });
+    btn.addEventListener("click", () => copyText(btn.dataset.copy || "", btn));
   });
 
-  /* ── 7. Fun Keyboard Shortcuts (t = theme, 1/2/3 = eagle, / = search features) ── */
+  /* ── 9. Waybar Workspace Scroll-Spy ── */
+  const spyLinks = Array.from(document.querySelectorAll("[data-spy]"));
+  if ("IntersectionObserver" in window) {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const id = en.target.id;
+        spyLinks.forEach((a) => a.classList.toggle("active", a.dataset.spy === id));
+      });
+    }, { rootMargin: "-30% 0px -55% 0px" });
+    spyLinks.forEach((a) => {
+      const sec = document.getElementById(a.dataset.spy);
+      if (sec) obs.observe(sec);
+    });
+  }
+
+  /* ── 10. Global Tactile Hotkeys (browser-safe) ── */
   document.addEventListener("keydown", (e) => {
-    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key === "t" || e.key === "T") {
-      applyTheme(themes[(themeIdx + 1) % themes.length]);
+    const inField = e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA");
+    if (lb.open) {
+      if (e.key === "ArrowLeft") { lbPos = (lbPos - 1 + lbItems.length) % lbItems.length; renderLightbox(); }
+      else if (e.key === "ArrowRight") { lbPos = (lbPos + 1) % lbItems.length; renderLightbox(); }
+      else if (e.key === "Escape") closeLightbox();
+      return;
+    }
+    if (e.key === "Escape") {
+      if (themeDrawer.classList.contains("open")) { closeDrawer(); return; }
+      if (inField && e.target === menuQ) {
+        if (menuQ.value) { menuQ.value = ""; renderMenu(); }
+        else { activeGroup = "all"; renderPills(); renderMenu(); menuQ.blur(); }
+      }
+      return;
+    }
+    if (inField || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "T") {
+      themeDrawer.classList.contains("open") ? closeDrawer() : openDrawer();
+    } else if (e.key === "t") {
+      applyTheme(THEMES[(themeIdx + 1) % THEMES.length].slug);
     } else if (e.key === "1") {
       renderEagle("crest", true);
     } else if (e.key === "2") {
       renderEagle("dive", true);
     } else if (e.key === "3") {
       renderEagle("head", true);
+    } else if (e.key === "f") {
+      openLightbox(stageList, stageIdx);
     } else if (e.key === "/") {
       e.preventDefault();
-      featInput.focus();
-      featInput.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
+      menuQ.focus();
+      menuQ.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
     }
   });
 })();
