@@ -13,7 +13,7 @@ old monorepo context) before updating submodule pins here.
 | Website (`site/`), release notes (`docs/releases/`), hardware test logs (`reports/`), design specs (`specs/`), root `./build.sh` wrapper | `.` (`Brunux/Hayato`) | This file |
 
 ## Quick Routing Rules
-- **UI, Rust binary (`hayato`), theme, Waybar, Sway bindings, or manual pages (`01`–`12`)**:
+- **UI, Rust binary (`hayato`), theme, Waybar, Sway bindings, or manual pages (`01`–`13`)**:
   Work exclusively inside `desktop/`. Pin Cargo builds/Clippy/tests on 8-core ARM64 hosts to big
   cores: `taskset -c 4-7 cargo <cmd> --manifest-path desktop/rust/Cargo.toml -j 4`.
 - **Adding a new ARM mainline board or updating kernel config/patches/board quirks**:

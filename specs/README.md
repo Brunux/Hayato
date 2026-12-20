@@ -230,6 +230,7 @@ specs.
 | 025 | [`025-tool-audit.md`](025-tool-audit.md) — readable tokens, honest states, one header grammar across the 59 commands | 9 | in progress |
 | 026 | [`026-hayato-rebrand.md`](026-hayato-rebrand.md) — the rename to Hayato, the golden-eagle mark, Tokyo Night and three wallpapers per theme | 9 | shipped |
 | 027 | [`027-hayato-connect.md`](027-hayato-connect.md) — Hayato Connect: paired, session-scoped device workspace | 9 | in progress |
+| 028 | [`028-streaming.md`](028-streaming.md) — Streaming: DLNA/UPnP casting of local files and URLs to a TV | 10 | in progress |
 
 The status column is the word that opens each file's `**Status**` line, and CI fails when the two
 disagree (`The index status is the spec's status`, `.github/workflows/specs.yml`). `merged` means

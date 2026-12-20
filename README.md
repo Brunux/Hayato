@@ -18,7 +18,7 @@ and `specs/026-hayato-rebrand.md` documents the brand system.
 | Submodule | Repository | Owns |
 |---|---|---|
 | [`core/`](https://github.com/Brunux/hayato-core) | `Brunux/hayato-core` | Debian arm64 rootfs builder, pluggable boot backends (`depthcharge`, `uefi`, `extlinux`), APT repo tooling (`hayato-apt`), release sanitizer (`make-release.sh`), backup/restore, `10-core.sh` witness |
-| [`desktop/`](https://github.com/Brunux/hayato-desktop) | `Brunux/hayato-desktop` | Wayland SwayFX session, multi-call Rust `hayato` TUI/CLI/installer/greeter/notify/MCP/Cassette/Filer suite, 17-theme engine, Nerd Font glyphs, user manual (`01`–`12`), `30-desktop.sh` witness |
+| [`desktop/`](https://github.com/Brunux/hayato-desktop) | `Brunux/hayato-desktop` | Wayland SwayFX session, multi-call Rust `hayato` TUI/CLI/installer/greeter/notify/MCP/Cassette/Filer suite, 17-theme engine, Nerd Font glyphs, user manual (`01`–`13`), `30-desktop.sh` witness |
 | [`devices/`](https://github.com/Brunux/hayato-devices) | `Brunux/hayato-devices` | `debian-arm64` packaged kernel (`linux-image-arm64`), mainline Linux `arm64-mainline` + composable SoC Kconfig fragments, `mediatek-mt81`, declarative `devices/_template/`, `20-device.sh` witnesses |
 | `.` (Umbrella) | `Brunux/Hayato` | Submodule pins, root `./build.sh` wrapper, landing site (`site/`), release notes (`docs/releases/`), hardware reports (`reports/`), design specs (`specs/`) |
 
