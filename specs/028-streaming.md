@@ -1,6 +1,6 @@
 # Spec 028 — Streaming (DLNA/UPnP TV casting)
 
-- **Status**: in progress (crate, CLI, manual chapter and witnesses landed in `desktop`; installed-binary checks, `check-desktop.sh` on the host and the LG hardware report are pending)
+- **Status**: in progress (crate, CLI, manual chapter, installed binary and `check-desktop.sh` witness are in place; the LG hardware playback report is pending)
 - **Phase**: 10 (plan §16)
 - **Depends on**: spec 002 (design system), 004 (theme engine), 005 (TaskView / ActionRunner), 020 (frictionless UX), 027 (LAN server + share/connect patterns)
 - **Model**: `claude-opus-5-5` (high) — new workspace crate, SSDP/SOAP/HTTP engine, session teardown; fallback `claude-sonnet-5-5` (specs/README.md §6)
@@ -691,7 +691,7 @@ Reconciles §6/§9 with what landed in `desktop/rust/crates/hayato-streaming`:
 - [ ] compatibility: `hayato streaming`, `hayato-streaming` and the All tools row all open the
       same Studio window; `hayato --help` lists `streaming`; every CLI subcommand in §5 exits with
       documented codes and `--json` is valid JSON.
-- [ ] witness: `desktop/scripts/check-desktop.sh` fails if the crate is not in the workspace, the
+- [x] witness: `desktop/scripts/check-desktop.sh` fails if the crate is not in the workspace, the
       binary is not installed, `command.rs`/`menu/table.rs` loses the row, any Phase snapshot at
       80×24 or 152×45 is missing, or `hayato-cli/tests/keys.rs` rejects a hint; `cargo test` in
       `hayato-streaming` includes the no-alloc witness.
