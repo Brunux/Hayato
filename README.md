@@ -1,88 +1,115 @@
-<p align="center"><img src="https://raw.githubusercontent.com/Brunux/hayato-desktop/main/brand/social-preview.png" width="720" alt="Hayato_ - Debian for ARM Chromebooks &amp; Mainline ARM64. Keyboard first. Light. Fast. Fun."></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Brunux/hayato-desktop/main/brand/social-preview.png" width="720" alt="Hayato - Debian for ARM Chromebooks &amp; Mainline ARM64. Keyboard first. Light. Fast. Fun."></p>
 
 # Hayato (`0.8.0`)
 
-**Website:** [brunux.github.io/Hayato](https://brunux.github.io/Hayato/) · **Brand:** [`desktop/brand/`](https://github.com/Brunux/hayato-desktop/tree/main/brand) · **Releases:** [GitHub Releases](https://github.com/Brunux/Hayato/releases)
+A keyboard-first **Debian arm64** (`forky`) desktop OS for MediaTek ChromeOS Chromebooks and generic ARM64 systems, built for fast in-place `apt` upgrades and low memory overhead on 4-8 GB laptops.
 
-A **Debian arm64** (`forky`) desktop OS built for MediaTek ChromeOS Chromebooks
-(`google-asurada` MT8192 & `google-kukui` MT8183) and generic ARM64 systems, organized
-as an umbrella hub over three focused public repositories designed for clean ARM64
-mainline porting, fast in-place `apt` upgrades, and low memory overhead on 4–8 GB laptops.
+**Website:** [brunux.github.io/Hayato](https://brunux.github.io/Hayato/) · **Brand:** [`desktop/brand/`](https://github.com/Brunux/hayato-desktop/tree/main/brand) · **Releases:** [GitHub Releases](https://github.com/Brunux/Hayato/releases) · **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md)
 
-The name is a Japanese word for a falconer; the mascot is a **golden eagle**; the session defaults to
-**Tokyo Night**; the promise is **light. fast. fun.** `desktop/brand/` is the source of the mark,
-and `specs/026-hayato-rebrand.md` documents the brand system.
+## At a Glance
+
+| Area | Details |
+|---|---|
+| **Base** | Debian `forky` (`arm64`) with signed `.deb` packages via Cloudsmith APT & GitHub Releases |
+| **Desktop** | Wayland `SwayFX` + `Waybar` + `foot` (`foot --server`), 17 built-in light/dark themes (Tokyo Night default) |
+| **Targets** | `google-asurada` (MT8192), `google-kukui` (MT8183), `arm64-uefi`, `arm64-extlinux` |
+| **Rust workspace** | 17 crates under `desktop/rust/` (multi-call `hayato` binary, GTK4 `hayato-filer`, `hayato-cassette`, `hayato-steam`, `hayato-streaming`, `hayato-notify`, and more) |
+| **Default live user** | `brunux` (passwordless login: press **Enter**; `sudo` enabled) |
+| **Motto** | Falconer emblem (golden eagle) · **light. fast. fun.** |
 
 ## Repositories
 
+Hayato is organized as an umbrella repository pinning three focused public submodules so changes stay scoped to a single domain.
+
 | Submodule | Repository | Owns |
 |---|---|---|
-| [`core/`](https://github.com/Brunux/hayato-core) | `Brunux/hayato-core` | Debian arm64 rootfs builder, pluggable boot backends (`depthcharge`, `uefi`, `extlinux`), APT repo tooling (`hayato-apt`), release sanitizer (`make-release.sh`), backup/restore, `10-core.sh` witness |
-| [`desktop/`](https://github.com/Brunux/hayato-desktop) | `Brunux/hayato-desktop` | Wayland SwayFX session, multi-call Rust `hayato` TUI/CLI/installer/greeter/notify/MCP/Cassette/Filer suite, 17-theme engine, Nerd Font glyphs, user manual (`01`–`13`), `30-desktop.sh` witness |
-| [`devices/`](https://github.com/Brunux/hayato-devices) | `Brunux/hayato-devices` | `debian-arm64` packaged kernel (`linux-image-arm64`), mainline Linux `arm64-mainline` + composable SoC Kconfig fragments, `mediatek-mt81`, declarative `devices/_template/`, `20-device.sh` witnesses |
+| [`core/`](https://github.com/Brunux/hayato-core) | `Brunux/hayato-core` | Debian arm64 rootfs builder, pluggable boot backends (`depthcharge`, `uefi`, `extlinux`), APT tooling (`hayato-apt`), release sanitizer (`make-release.sh`), backup/restore, `10-core.sh` witness |
+| [`desktop/`](https://github.com/Brunux/hayato-desktop) | `Brunux/hayato-desktop` | Wayland SwayFX session, 17-crate Rust workspace (`hayato`, `hayato-filer`, `hayato-cassette`, `hayato-steam`, `hayato-streaming`, `hayato-notify`), 17-theme engine, user manual (`01`–`13`), `30-desktop.sh` modular witnesses |
+| [`devices/`](https://github.com/Brunux/hayato-devices) | `Brunux/hayato-devices` | `debian-arm64` packaged kernel (`linux-image-arm64`), `arm64-mainline` + composable Kconfig fragments, `mediatek-mt81`, declarative `devices/_template/`, `20-device.sh` witnesses |
 | `.` (Umbrella) | `Brunux/Hayato` | Submodule pins, root `./build.sh` wrapper, landing site (`site/`), release notes (`docs/releases/`), hardware reports (`reports/`), design specs (`specs/`) |
 
 ## What's Inside
 
-- **Keyboard-first Wayland desktop (`SwayFX` + `Waybar` + `foot`)**: 17 curated light/dark themes (Tokyo Night default), dual-density layouts (compact keyboard + tablet touch mode), minimal resident RAM footprint, and unified `Ctrl+Tab` / `Tab` navigation across every hub.
-- **Hayato Software (`hayato menu software`)**: Intent-first catalog with **22 sections** and **190+ tools** (Web, Rust, Go, Python, Terminal power tools, Containers & Cloud, Databases & APIs, Offense & Defense Security, Math/Data/Writing, Electronics & 3D Maker, Media, Office, Games) pairing native Debian Forky `arm64` APT packages with **33 zero-root `~/.local/bin` installer scripts** and a pre-flight `pkg_guard` safety simulator protecting kernels and bootloaders.
-- **AI Agents & Local Harness (`` Alt+` `` / `Alt+Shift+A`)**: Quake-style local AI console (with optional local Qwen model, web search/fetch, zero-idle-cost OS tools, and MCP integration) alongside the Agents hub for Claude Code, Codex, OpenCode, Gemini CLI, and GitHub Copilot.
-- **Files & Filer (`Alt+Ctrl+F` / `Alt+Shift+F`)**: Fast keyboard Files hub (`Browse`, `Find`, `Contents`, `Places` with `fd`/`rg`) plus the native GTK4 **Filer** window (`hayato-filer`).
-- **Cassette (`Alt+M`)**: Dual-source music player supporting local libraries and Spotify Connect with a modular interactive setup wizard (`hayato-cassette --setup`).
-- **Capture, Share & Games**: Unified Capture/Studio (`Alt+Ctrl+C`: screenshots, screen/webcam recording, OCR/QR, colour picker), Share/Phone Connect (`hayato share`: ephemeral LAN QR & LocalSend v2), and the Games library (RetroArch + 9 built-in Phaser 3.90 Cyberdeck games including **Breakout**, **Pong**, **Freeway**, **Asterix**, **Seaquest**, **Pac-Man**, **Snake**, **Frozen Bubble**, and **`/dev/zero`** multiplayer hacking raids + USB/Bluetooth gamepad navigation).
+- **Keyboard-first Wayland desktop (`SwayFX` + `Waybar` + `foot`)**: 17 curated light/dark themes (`tokyo-night` default), dual-density layouts (compact keyboard + tablet touch mode), shared `foot --server` terminal windows, and consistent `Ctrl+1..5` / `Ctrl+Tab` / `Ctrl+PgDn` tab switching across hubs.
+- **17-crate Rust workspace (`desktop/rust/`)**:
+  - Core session & UI: `hayato-cli` (ships `hayato`), `hayato-ui`, `hayato-theme`, `hayato-notify`, `hayato-mcp`.
+  - Productivity & desktop apps: `hayato-software` (22-section catalog, `pkg_guard` safety gate, 33 zero-root `~/.local/bin` installers), `hayato-filer` (native GTK4 file browser), `hayato-agent` (local `llama-server` console & tool router).
+  - Sharing & phone integration: `hayato-share` (LAN HTTP + LocalSend v2), `hayato-connect` (zero-daemon TLS/WSS + KDE Connect).
+  - Media, streaming & games: `hayato-cassette` + `hayato-music-core` (local & Spotify player), `hayato-streaming` (DLNA/UPnP casting to LG webOS TVs), `hayato-steam` (PICS depot lookup, QR sign-in, CDN downloads), `hayato-games` + `hayato-games-core` (RetroArch + 9 built-in HTML games).
+  - Validation tool: `spike-sixel` (`foot` + `ratatui-image` sixel check, not shipped in packages).
+- **Capture, Share & Streaming**: Unified Capture hub (`Alt+Ctrl+C`: Shot, Record, Camera, Scan/OCR/QR, Colour), Share hub (`Alt+Ctrl+U`: Send, Receive, Phone, QR), and DLNA/UPnP TV casting (`hayato streaming`).
+- **Agents & Local Console**: Quake-style drop-down console (`` Alt+` ``) and Agents hub (`Alt+Shift+A`) covering coding agents, the local model console, and desktop MCP tools.
+- **Games & RetroArch**: Slim RetroArch build plus 9 built-in games (**Breakout**, **Pong**, **Freeway**, **Asterix**, **Seaquest**, **Pac-Man**, **Frozen Bubble**, **Snake**, and **`/dev/zero`**), alongside `hayato-steam`.
 
 ## Essential Shortcuts
 
+The primary modifier (`$mod`) is **Alt** (`Mod1`). The Chromebook **Search** key (`Super_L`) acts as a hardware alias for the root menu (`Alt+Space`).
+
 | Key | Action |
 |---|---|
-| `Alt+Space` | Main Hayato menu (Software, Files, Filer, Settings, Capture, Share, Agents, Games) |
-| `Alt+Return` | Open terminal (`foot`) |
-| `Alt+D` / `Alt+Tab` | Application launcher / window switcher |
+| `Alt+Space` / `Search` | Main Hayato menu (`bar-menu`) |
+| `Alt+Return` | Open terminal (`footclient` / `foot`) |
+| `Alt+Shift+Return` | Open default web browser (`hayato-browser`) |
+| `Alt+D` / `Alt+Shift+D` | Application launcher (`hayato menu apps`) / Command palette (`hayato menu run`) |
+| `Alt+Tab` | Window switcher (`hayato menu window`) |
 | `Alt+Q` | Close focused window |
-| `` Alt+` `` / `Alt+Shift+A` | Toggle AI Agent Console / open Agents hub |
-| `Alt+Ctrl+F` / `Alt+Shift+F` | Open Files TUI hub / open GTK4 Filer |
-| `Alt+M` | Toggle Cassette music player |
-| `Alt+Ctrl+C` / `Alt+Shift+S` | Open Capture hub / area screenshot |
-| `Alt+O` | Settings control center |
-| `Alt+/` / `Alt+?` | Keybindings (`Help · Keys`) / bundled user manual (`Help · Manual`) |
-| `Alt+Ctrl+Shift+T` | Cycle through the 17 built-in themes |
+| `Alt+Minus` / `Alt+Shift+Minus` | Show/hide scratchpad / Move window to scratchpad |
+| `Alt+O` | Settings control center (`hayato-settings`) |
+| `Alt+C` | Calculator (`hayato-calc`) |
+| `Alt+M` / `Alt+Shift+M` | Toggle Cassette music player / Toggle mic mute |
+| `` Alt+` `` / `Alt+Shift+A` | Toggle Quake agent console / Open Agents hub |
+| `Alt+Ctrl+F` / `Alt+Shift+F` | Open Files hub / Open GTK4 Filer (`hayato-filer`) |
+| `Alt+Ctrl+G` | Files · Find (`hayato menu files --tab find`) |
+| `Alt+Ctrl+C` / `Alt+Shift+S` | Open Capture hub / Quick area screenshot |
+| `Alt+I` / `Alt+Ctrl+R` | Capture · Scan (OCR/QR/translate) / Capture · Record |
+| `Alt+Ctrl+U` / `Alt+Shift+V` | Open Share hub (`hayato share`) / VPN client (`hayato menu vpn`) |
+| `Alt+Ctrl+V` / `Alt+Ctrl+E` / `Alt+Ctrl+T` | Clipboard history / Emoji picker / Translate selection |
+| `Alt+Ctrl+N` / `Alt+Shift+N` | Notification history & DND / Quick notes |
+| `Alt+,` / `Alt+Shift+,` / `Alt+Ctrl+,` | Act on newest notification / Dismiss newest / Dismiss all |
+| `Alt+Ctrl+A` / `Alt+Ctrl+B` / `Alt+Ctrl+W` | Audio panel / Bluetooth panel / Network panel |
+| `Alt+Ctrl+L` / `Alt+Escape` | Lock screen / Power menu |
+| `Alt+Shift+T` / `Alt+Ctrl+Shift+T` / `Alt+Shift+W` | Interactive theme picker / Next theme / Next wallpaper |
+| `Alt+/` / `Alt+?` | Keybindings (`hayato-keys`) / User manual (`hayato-learn`) |
+| `Alt+Shift+C` | Reload Sway configuration |
+| `Alt+Ctrl+Shift+D` | Emergency: turn internal panel back on (`hayato-display --panel-on`) |
 
-Inside any tabbed hub (`Software`, `Files`, `Capture`, `Share`, `Agents`, `Help`), use **`Ctrl+1..5`**, **`Ctrl+Tab` / `Ctrl+Shift+Tab`**, or **`Ctrl+PgDn` / `Ctrl+PgUp`** to switch tabs (plus plain **`Tab` / `Shift+Tab`** in `Software` and `Agents`).
+> [!TIP]
+> Inside any tabbed hub (`Software`, `Files`, `Capture`, `Share`, `Agents`), press **`Ctrl+1..5`**, **`Ctrl+Tab` / `Ctrl+Shift+Tab`**, or **`Ctrl+PgDn` / `Ctrl+PgUp`** to switch tabs.
 
 ## Flashing a Release Image
 
-Releases ship four ARM64 targets built via our 3-stage Hybrid Matrix workflow:
+Releases ship four ARM64 targets built via the 3-stage Hybrid Matrix CI workflow (`.github/workflows/release.yml`):
 
-| Image | Size | Hardware / Platform | Kernel & Bootloader |
+| Image | Size | Target / Hardware | Kernel & Bootloader |
 |---|---|---|---|
-| **`google-asurada.img.xz`** | `6144 MiB` | Google Asurada Chromebooks (MT8192: Acer Spin 513 `hayato`, `spherion`) | `mediatek-mt81` (`7.2.7`) + `depthcharge` |
-| **`google-kukui.img.xz`** | `6144 MiB` | Google Kukui Chromebooks (MT8183: Lenovo Duet `krane`, `kodama`, `kakadu`, `katsu`, `jacuzzi`) | `mediatek-mt81` (`7.2.7`) + `depthcharge` |
-| **`arm64-uefi.img.xz`** | `8192 MiB` | Generic ARM64 UEFI laptops, desktops, and VMs | Debian `linux-image-arm64` + `systemd-boot` |
-| **`arm64-extlinux.img.xz`** | `8192 MiB` | Generic ARM64 U-Boot SBCs | Debian `linux-image-arm64` + `/boot/extlinux/extlinux.conf` |
+| **`google-asurada.img.xz`** | `6144 MiB` | Google Asurada Chromebooks (MT8192) | `mediatek-mt81` (`7.2.7`) + `depthcharge` |
+| **`google-kukui.img.xz`** | `6144 MiB` | Google Kukui Chromebooks (MT8183: `kukui`, `krane`, `kodama`, `kakadu`, `katsu`, `jacuzzi`) | `mediatek-mt81` (`7.2.7`) + `depthcharge` |
+| **`arm64-uefi.img.xz`** | `8192 MiB` | Generic ARM64 UEFI laptops, desktops, and VMs | Debian `linux-image-arm64` + `uefi` |
+| **`arm64-extlinux.img.xz`** | `8192 MiB` | Generic ARM64 U-Boot / SBC boards | Debian `linux-image-arm64` + `extlinux` |
 
-1. Download `<target>.img.xz` and `SHA256SUMS` from [Releases](https://github.com/Brunux/Hayato/releases).
-2. Verify checksum and write to a microSD/USB drive:
+1. Download `<target>.img.xz` and `SHA256SUMS` from [GitHub Releases](https://github.com/Brunux/Hayato/releases).
+2. Verify the checksum and flash to a microSD card or USB drive:
    ```sh
    sha256sum -c --ignore-missing SHA256SUMS
    xz -dc <target>.img.xz | sudo dd of=/dev/sdX bs=4M status=progress conv=fsync
    ```
-3. Boot the external drive (on ChromeOS developer mode: `crossystem dev_boot_usb=1 dev_boot_signed_only=0`, then **Ctrl+U** at boot). Default live account: user `brunux`, passwordless login (press **Enter**; `sudo` enabled).
-4. Optionally install onto internal storage with the pure-Rust installer:
+3. Boot the external drive (on ChromeOS developer mode: `crossystem dev_boot_usb=1 dev_boot_signed_only=0`, then press **Ctrl+U** at boot). Sign in as `brunux` with an empty password (press **Enter**; `sudo` is enabled).
+4. Optionally install to internal storage using the pure-Rust installer:
    ```sh
-   hayato installer                                  # full-screen TUI wizard (user, timezone, target disk)
+   hayato installer                                  # full-screen TUI wizard
    sudo hayato installer apply --clone --confirm     # headless live-clone install
-   # Legacy manual fallback if needed:
+   # Legacy manual fallback:
    CONFIRM=yes sudo /usr/libexec/hayato/install-emmc.sh
    ```
 
 ## In-Place Upgrades (`apt` & `hayato-apt`)
 
-Every release publishes signed `.deb` packages (`hayato`, `hayato-core`, `hayato-device-*`, `linux-image-hayato-*`, `swayfx`, `workstyle`, `retroarch`) to both the Hayato Cloudsmith APT repository and GitHub Releases:
+Every release publishes signed `.deb` packages (`hayato`, `hayato-core`, `hayato-device-*`, `linux-image-hayato-*`, `swayfx`, `workstyle`, `retroarch`) to both the Cloudsmith APT repository (`debian/forky`) and GitHub Releases:
 
 ```sh
-sudo hayato-apt enable                              # enable signed Cloudsmith APT repo (debian/forky)
+sudo hayato-apt enable                              # enable signed Cloudsmith APT repo
 sudo apt update && sudo apt full-upgrade --no-install-recommends
-# Fallback directly from signed GitHub Releases:
+# Fallback directly from signed GitHub Releases (fails closed on signature mismatch):
 sudo hayato-apt upgrade-from-github
 ```
 
@@ -93,57 +120,71 @@ git clone --recursive https://github.com/Brunux/Hayato.git
 cd Hayato
 
 DEVICE=google-asurada sudo ./core/scripts/00-deps.sh   # host build dependencies (Debian / Alpine)
-DEVICE=google-asurada ./build.sh                       # kernel + swayfx + workstyle + hayato + rootfs + kpart
-DEVICE=google-asurada sudo ./build.sh sd /dev/mmcblk1  # flash microSD/USB
+DEVICE=google-asurada ./build.sh                       # kernel + desktop + rootfs + boot artifact
+DEVICE=google-asurada sudo ./build.sh sd /dev/mmcblk1  # write image to removable SD/USB
 ```
 
-Useful `./build.sh` targets:
-- `./build.sh kernel` — Build and stage device kernel (`devices/scripts/build-kernel.sh`)
-- `./build.sh desktop` — Stage SwayFX, Workstyle, RetroArch, and Rust `hayato` binaries
-- `./build.sh debs` — Package `hayato`, `hayato-core`, and `hayato-device-*` `.deb` archives
-- `./build.sh rootfs` — Debootstrap Debian `forky` arm64 and install kernel + desktop
-- `./build.sh image [IMG]` — Build sanitized disk image via configured `boot_type`
-- `./build.sh release [DIR]` — Build sanitized, compressed `<target>.img.xz` release image and `SHA256SUMS`
-- `./build.sh check` — Run modular health verification (`10-core.sh` + `20-device.sh` + `30-desktop.sh`)
-- `./build.sh validate` — Validate devices, Kconfig fragments, shell scripts, and umbrella paths
-- `./build.sh check-dev` — Run the full local contributor gate (validate, Rust fmt/clippy/tests, Python tests, `shellcheck`)
+> [!NOTE]
+> If you cloned without `--recursive`, run `git submodule update --init --recursive` once before building or running checks.
+
+| Command | Action |
+|---|---|
+| `./build.sh` | Build kernel, desktop, rootfs, and boot artifact (default) |
+| `./build.sh kernel` | Build device kernel stage (`devices/scripts/build-kernel.sh`) |
+| `./build.sh desktop` | Build and stage `swayfx`, `workstyle`, and `hayato` binaries |
+| `./build.sh rootfs` | Build `hayato-core` `.deb`, debootstrap `forky` arm64, install kernel & desktop |
+| `./build.sh debs [OUTDIR]` | Build `hayato`, `hayato-core`, and `hayato-device-*` `.deb` archives |
+| `./build.sh image [IMG]` | Build sanitized disk image via configured `boot_type` |
+| `./build.sh release [DIR]` | Build compressed `<target>.img.xz` release artifacts and `SHA256SUMS` |
+| `./build.sh sd [DEV]` | Write image onto removable SD/USB (default `/dev/mmcblk1`) |
+| `./build.sh emmc` | Install running system to internal eMMC |
+| `./build.sh check [ARGS]` | Run modular health checks (`10-core.sh`, `20-device.sh`, `30-desktop.sh`) |
+| `./build.sh validate` | Validate device manifests, core/device tests, bash syntax, rebrand guard, and `check-agents.sh` |
+| `./build.sh check-dev` | Run `validate`, Rust fmt/clippy/tests, Python unit tests, and `shellcheck -S warning` |
 
 ## Develop Without Building an Image
 
-An image build needs root, `debootstrap`, and 6–8 GiB. Most code/UI changes only need the contributor checks:
+Most UI and Rust changes do not require root, `debootstrap`, or a 6-8 GiB image build:
 
 ```sh
-git submodule update --init --recursive     # first time, or `git submodule init && git submodule update`
-sudo ./core/scripts/00-deps.sh              # installs Rust toolchain, clippy, rustfmt, shellcheck
-./build.sh check-dev                        # runs validate, Rust fmt/clippy/tests, Python tests & shellcheck
+./build.sh check-dev
 ```
 
-Or run individual checks directly:
+Run individual checks or a single desktop check module with `--only <domain>`:
+
 ```sh
 ./build.sh validate
+desktop/scripts/check-desktop.sh --only theme
+desktop/scripts/check-desktop.sh --only framework --only mcp
 cargo fmt --all --manifest-path desktop/rust/Cargo.toml -- --check
 cargo clippy --manifest-path desktop/rust/Cargo.toml --workspace --all-targets --locked -- -D warnings
-cargo test --manifest-path desktop/rust/Cargo.toml --workspace --locked
+cargo test --manifest-path desktop/rust/Cargo.toml --workspace --all-targets --locked
 python3 -m unittest discover -s desktop/scripts/tests -p 'test_*.py'
-shellcheck -S error core/scripts/*.sh core/boot/*.sh desktop/scripts/*.sh devices/scripts/*.sh
 ```
 
-On 8-core ARM64 MT8192 hosts with 4 GB RAM, pin Cargo to big cores (`taskset -c 4-7`) and use `-j 1` (or `-j 2`) to prevent swap thrashing during linking. Every user-facing change ships with three witnesses: executable tests (`check-*.sh` + unit tests), a manual update in `desktop/uis/sway/files/usr/share/doc/hayato/`, and a rule in the owning repo's `AGENTS.md`.
+Available desktop check domains under `desktop/scripts/checks/` are: `session-core`, `session-bar`, `session-tools`, `session-capture`, `session-apps`, `framework`, `games`, `theme`, `mcp`, `brand`, `fonts`, `display-audio`, `admin`, and `audio`.
 
-## Submodule Pins
+For fast local release-like Rust iteration (no LTO, parallel codegen, incremental), use **`[profile.quick]`**:
 
-A checkout made without `--recursive` has no `submodule.*` keys, so run `git submodule init && git submodule update` once. Always commit and push inside the owning submodule (`core/`, `desktop/`, or `devices/`) first, verify `./build.sh validate`, and then bump the gitlink pin in `Hayato`.
+```sh
+cargo build --manifest-path desktop/rust/Cargo.toml --profile quick -p hayato-cli
+```
+
+Keep **`[profile.release]`** (`opt-level = 3`, `lto = "thin"`, `codegen-units = 1`, `panic = "abort"`, `strip = "symbols"`) for CI builds and shipped `.deb` packages. On 8-core ARM64 hosts, pin Cargo builds to big cores (`taskset -c 4-7`) and pass `-j 4` (or lower on 4 GB RAM hosts during linking).
 
 ## Adding a New ARM64 Board
 
-All hardware support lives inside [`hayato-devices`](https://github.com/Brunux/hayato-devices):
-1. Copy `devices/_template/` to `devices/<codename>/`.
-2. Set `deviceinfo_boot_type` (`extlinux`, `uefi`, or `depthcharge`), `deviceinfo_arch`, and `deviceinfo_dtb`.
-3. Select `debian-arm64` (Debian packaged `linux-image-arm64`) or `arm64-mainline` (composable Kconfig fragments `chromebook-ec`, `rockchip-rk3588`, `qcom-laptop`, `rpi5`) in `kernel`.
-4. Place board-specific udev rules, services, or keymaps under `devices/<codename>/files/` and hardware witnesses in `check-device.sh`.
+All hardware support lives in [`hayato-devices`](https://github.com/Brunux/hayato-devices):
 
-## Screenshots & Evidence
+1. Copy `devices/devices/_template/` to `devices/devices/<codename>/`.
+2. Set `deviceinfo_codename`, `deviceinfo_boot_type` (`extlinux`, `uefi`, or `depthcharge`), `deviceinfo_arch`, and `deviceinfo_dtb` in `deviceinfo`.
+3. Choose `debian-arm64` (Debian `linux-image-arm64`) or `arm64-mainline` with composable Kconfig fragments (`chromebook-ec`, `qcom-laptop`, `rockchip-rk3588`, `rpi5`).
+4. Add board-specific overlays under `devices/devices/<codename>/files/` and hardware witnesses in `check-device.sh`.
 
-- Desktop, TUI launcher, themes, and hardware screenshots live in [`docs/screenshots/`](docs/screenshots/).
-- Real hardware boot & `check-system` captures live in [`reports/`](reports/).
-- Active design specs & release notes live in [`specs/`](specs/) and [`docs/releases/`](docs/releases/).
+## Evidence & Docs
+
+- **Screenshots:** [`docs/screenshots/`](docs/screenshots/)
+- **Hardware test checklist:** [`docs/test-checklist.md`](docs/test-checklist.md)
+- **Hardware reports:** [`reports/`](reports/)
+- **Design specs & release notes:** [`specs/`](specs/) and [`docs/releases/`](docs/releases/)
+- **Bundled user manual (on device):** `/usr/share/doc/hayato/01-welcome.md` through `13-streaming.md` (press `Alt+?`)
