@@ -1,6 +1,6 @@
 # Spec 025 — Tool audit: readable tokens, honest states, one header grammar
 
-- **Status**: in progress (Phases 0–3 implemented; snapshot net covers all 33 screens; merge gate: the selection cue and a staged check run)
+- **Status**: in progress (Phases 0–3 implemented; `check-system-2026-12-08-hayato.txt` green `599 OK, 5 WARN, 0 FAIL` on `0.7.1`; selection cue on device and `02-menus.md` outcome card/`Ctrl+I` doc still pending)
 - **Phase**: post-0.5 (polish of the ported framework)
 - **Depends on**: 002 (design system), 004 (theme engine), 007 (menu/ask), 009 (search), 010/011/012/017 (pickers and surfaces)
 - **Model**: `deepinfra/deepseek-ai/DeepSeek-V4.1-Flash-1017` (this session) — the audit is mostly

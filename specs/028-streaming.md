@@ -1,6 +1,6 @@
 # Spec 028 — Streaming (DLNA/UPnP TV casting)
 
-- **Status**: in progress (crate, CLI, manual chapter, installed binary and `check-desktop.sh` witness are in place; the LG hardware playback report is pending)
+- **Status**: shipped (standalone `/usr/bin/hayato-streaming` in `0.8.0` with Wyzie/SubDL/OpenSubtitles wizard, 2-pane `SubtitleSearch`, `subtitle_history`, `Playing` split, `^O` file picker, `--file`, 96 tests, 44 snapshots, `13-streaming.md`, and `session-tools.sh` witness; LG webOS hardware playback report pending)
 - **Phase**: 10 (plan §16)
 - **Depends on**: spec 002 (design system), 004 (theme engine), 005 (TaskView / ActionRunner), 020 (frictionless UX), 027 (LAN server + share/connect patterns)
 - **Model**: `claude-opus-5-5` (high) — new workspace crate, SSDP/SOAP/HTTP engine, session teardown; fallback `claude-sonnet-5-5` (specs/README.md §6)
@@ -688,7 +688,7 @@ Reconciles §6/§9 with what landed in `desktop/rust/crates/hayato-streaming`:
 - [ ] teardown: closing the window / `x` / `t` / `Esc` / `Ctrl+C` during a cast sends AVTransport
       `Stop` when the TV is reachable, kills ffmpeg, closes the listener; afterwards `ss -ltnup`
       shows no listener and `pgrep -f ffmpeg` is empty.
-- [ ] compatibility: `hayato streaming`, `hayato-streaming` and the All tools row all open the
+- [x] compatibility: `hayato streaming`, `hayato-streaming` and the All tools row all open the
       same Studio window; `hayato --help` lists `streaming`; every CLI subcommand in §5 exits with
       documented codes and `--json` is valid JSON.
 - [x] witness: `desktop/scripts/check-desktop.sh` fails if the crate is not in the workspace, the

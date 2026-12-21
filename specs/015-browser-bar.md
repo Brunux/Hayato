@@ -1,6 +1,6 @@
 # Spec 015 — Browser optimization: vertical tabs and compact density
 
-- **Status**: shipped (policies deployed, tests and witnesses verified; hardware report pending)
+- **Status**: dropped (superseded by the Chromium migration in `0.8.0`: `/etc/chromium.d/hayato` + `/etc/chromium/policies/recommended/hayato.json`; Firefox ESR is no longer shipped)
 - **Note**: The original prototype evaluated driving Firefox through Marionette (TCP port 2828)
   and hiding chrome with `userChrome.css`. That approach was **dropped** (§*Alternatives*, §*Risks*)
   because Marionette triggers an intrusive automated-testing banner, lacks multi-tab synchronization,

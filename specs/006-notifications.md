@@ -1,6 +1,6 @@
 # Spec 006 — Cards: notifications and in-window messages
 
-- **Status**: merged (PR #19)
+- **Status**: shipped (PR #19; code merged and released in `0.8.0` via `hayato-notify`; 3 interactive hardware observations pending in `reports/`)
 - **Phase**: 2
 - **Depends on**: 002, 003
 - **Model**: `opencode-go/claude-haiku-5-5` — a small, well-shaped surface over an existing

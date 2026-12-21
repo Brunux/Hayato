@@ -1,6 +1,6 @@
 # Spec 024 — Hybrid Matrix Release Pipeline & Umbrella Integration
 
-- **Status**: shipped (the matrix built the v0.7.0 release; the hardware report is pending)
+- **Status**: shipped (4-target matrix `google-asurada`/`google-kukui`/`arm64-uefi`/`arm64-extlinux` active in `release.yml` for `v0.7.0`–`v0.8.0`; non-Asurada boot reports pending)
 - **Phase**: 8
 - **Depends on**: spec 022, spec 023
 - **Model**: `claude-sonnet-5-5` (high) — multi-stage GitHub Actions release matrix, artifact tarball permission preservation, umbrella cross-profile checks, and submodule integration; fallback `claude-opus-5-5` (specs/README.md §6).

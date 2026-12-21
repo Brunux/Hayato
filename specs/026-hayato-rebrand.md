@@ -1,6 +1,6 @@
 # Spec 026 — The Hayato rebrand
 
-- **Status**: shipped (code, brand, theme and wallpapers on `brand/hayato`; image build and GitHub renames pending)
+- **Status**: merged (rebrand released in `v0.6.0`–`v0.8.0`, GitHub repos renamed to `Brunux/Hayato` + `hayato-{core,desktop,devices}`, 17 themes / 51 wallpapers, zero `lazyos` in `core`/`desktop`/`devices`, verified by `reports/check-system-2026-12-08-hayato.txt`)
 - **Phase**: 9
 - **Depends on**: spec 004 (theme engine), spec 021 (greeter), spec 024 (release matrix)
 - **Model**: built by `deepinfra/deepseek-ai/DeepSeek-V4.1-Flash-1017`; reviewer `claude-opus-5-5` (high)

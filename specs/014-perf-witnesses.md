@@ -1,6 +1,6 @@
 # Spec 014 — Performance, witnesses and the migration ledger
 
-- **Status**: shipped (PR #45; rofi, lib-rofi.sh, and bar-pick retired in full framework closure)
+- **Status**: in progress (PR #45 retired `rofi`, `lib-rofi.sh`, and `bar-pick`; 4 items remain unimplemented: `hayato bench` + `docs/optimization.md § UI`, `rust/benches/budget.toml`, `hayato check`, and `docs/migration.md`)
 - **Phase**: 5-6
 - **Depends on**: 007-013
 - **Model**: `claude-opus-5-5` (effort `high`) — budget design, a measurement harness, a

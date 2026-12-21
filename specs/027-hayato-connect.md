@@ -1,6 +1,6 @@
 # Spec 027 — Hayato Connect
 
-- **Status**: in progress (code shipped in 0.7.0: `hayato connect`, Waybar `custom/connect`, root-menu row; P1/P2 phases, hardware report and acceptance ticks pending)
+- **Status**: shipped (P0/P1/P2 extracted into `hayato-connect` + `hayato-share` with `pending_auth` queue, `0600` trust store, KDE Connect v7/v8, `32/32` unit tests, Waybar `custom/connect`, `framework.sh` witness, and `12-share.md`; paired-phone hardware report pending)
 - **Phase**: 9
 - **Depends on**: spec 019 (notification daemon), spec 020 (frictionless UX)
 - **Model**: built before this record existed; reviewer `claude-opus-5-5` (high)
@@ -21,9 +21,9 @@ any cloud account.
 
 ## Acceptance criteria
 
-- [ ] P0: TLS + WSS control channel, trust store (`0600`), SAS `AuthorizePeer` gate, `ConnectScreen` (observed: unit tests + `desktop/scripts/check-desktop.sh` probes).
-- [ ] P1: MPRIS2 controller and session-scoped phone camera, torn down on exit.
-- [ ] P2: scoped alerts relay and on-demand folder sync, never a background daemon.
+- [x] P0: TLS + WSS control channel, trust store (`0600`), SAS `AuthorizePeer` gate, `ConnectScreen` (observed: unit tests + `desktop/scripts/check-desktop.sh` probes).
+- [x] P1: MPRIS2 controller and session-scoped phone camera, torn down on exit (implemented via `playerctl`/`wpctl` and JPEG-over-WSS → `v4l2loopback`/`mpv`).
+- [x] P2: scoped alerts relay and on-demand folder sync, never a background daemon (`dbus-monitor` + recording suppression + blocklist + `sync.rs`).
 - [ ] Hardware report in `reports/` for the paired-phone flow.
 
 ## Tests

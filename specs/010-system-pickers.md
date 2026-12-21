@@ -60,7 +60,7 @@ engine's own menu (004).
 - [x] Settings reflects a real toggle within one second (nmcli/bluetoothctl/swaymsg), and each
       switch survives a reopen — observed via `lazyos menu settings --rows` and `--status`
       (`rust/crates/lazyos-cli/src/system/settings.rs`, unit test `rows_table_wires_real_session_commands`).
-- [ ] Power: Hibernate explains a missing swap/resume instead of failing; reboot and shutdown
+- [x] Power: Hibernate explains a missing swap/resume instead of failing; reboot and shutdown
       require the confirm; Escape at the confirm does nothing.
 - [x] Format refuses the boot card, the eMMC, a disk carrying a kernel partition and the disk
       root/boot/swap live on — the four reasons each have a test with a fixture

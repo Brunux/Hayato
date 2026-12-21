@@ -1,7 +1,6 @@
 # Spec 007 — Root menu, command palette and the Ask strip
 
-- **Status**: in progress (approved 2026-10-28, with the Ask strip on the default agent;
-  code merged in PR #21 — three acceptance criteria still unobserved)
+- **Status**: shipped (PR #21; code merged and released in `0.8.0`; 3 interactive hardware observations pending in `reports/`)
 - **Phase**: 2
 - **Depends on**: 002, 003, 005
 - **Model**: `claude-opus-5-5` (effort `high`) — the menu is the session's face: grouping,
